@@ -1,0 +1,14 @@
+{
+  "id": "picker",
+  "description": "Touch to equip a power during a course.",
+  "requires": [
+    "engine"
+  ],
+  "inputs": [
+    "romfs"
+  ],
+  "files": [
+    "Layout/PlaySceneInfoMeter.arc"
+  ],
+  "hooks": []
+}

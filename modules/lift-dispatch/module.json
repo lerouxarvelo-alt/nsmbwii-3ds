@@ -1,0 +1,15 @@
+{
+  "id": "lift-dispatch",
+  "description": "Route only labeled lifts to the physics and drawing code that owns them.",
+  "requires": [
+    "terrain",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x0029c404",
+    "0x0029c76c"
+  ],
+  "group": "library"
+}

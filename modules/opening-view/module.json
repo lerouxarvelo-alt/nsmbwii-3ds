@@ -1,0 +1,20 @@
+{
+  "id": "opening-view",
+  "description": "Match the World 1 castle, banks, hills, crystal caverns, hidden rooms and tower framing.",
+  "requires": [
+    "backdrops",
+    "map"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Distant_View/dv_WClear.bctex"
+  ],
+  "hooks": [
+    "0x0021df78",
+    "0x002e79a8",
+    "0x00456f48"
+  ]
+}

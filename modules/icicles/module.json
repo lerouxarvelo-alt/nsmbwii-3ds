@@ -1,0 +1,17 @@
+{
+  "id": "icicles",
+  "description": "Shaking, falling and breaking icicles with their original motion and impact effects.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "effects",
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiIceSpire*.bcres"
+  ],
+  "hooks": []
+}

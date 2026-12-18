@@ -1,0 +1,10 @@
+{
+  "id": "switch-events",
+  "description": "World 3 switch press and moving path to the changed courses.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

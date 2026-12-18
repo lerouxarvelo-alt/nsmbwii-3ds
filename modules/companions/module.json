@@ -1,0 +1,14 @@
+{
+  "id": "companions",
+  "description": "Three non-player partners in the credits. Carry, toss or compete for coins.",
+  "requires": [
+    "credits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Demo/Sheets/Cast.bin"
+  ],
+  "hooks": []
+}

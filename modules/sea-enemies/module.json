@@ -1,0 +1,16 @@
+{
+  "id": "sea-enemies",
+  "description": "Restore the original sizes, formations and Urchin behavior in the first reef.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x003c2fc4",
+    "0x003c2fe8",
+    "0x003c33a4",
+    "0x004288a8"
+  ]
+}

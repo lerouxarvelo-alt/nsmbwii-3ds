@@ -1,0 +1,32 @@
+{
+  "mount": {
+    "offset": 68068,
+    "size": 1024,
+    "sha256": "d8d298ebcc765daae4c393407ef2bb3401227f4d41dd10fbc5fdf3087f498e2e"
+  },
+  "register": {
+    "offset": 97708,
+    "size": 1024,
+    "sha256": "010c630ef5b4967d46352bb363608df499d999817fc53fbc918384ca5cd3c52e"
+  },
+  "direct": {
+    "offset": 114376,
+    "size": 1024,
+    "sha256": "9cf413f37b5da6c729575b5d9ba4c808b0f8ce04cfb7eb289e6910d369aa5abf"
+  },
+  "open": {
+    "offset": 261232,
+    "size": 1024,
+    "sha256": "1740b85706a631880ff3fe7297bfe41e610399545b82fadc6dc6263814b960c9"
+  },
+  "unmount": {
+    "offset": 267612,
+    "size": 1024,
+    "sha256": "cf8397864894589706f38afa21c74a3fef0a29fda30114a364332d429e3dca0f"
+  },
+  "space": {
+    "offset": 50072,
+    "size": 1024,
+    "sha256": "5fae0b0fe2b4d2bf982dc862a1fe672a2bc13637ce86f1e8324ee7ab14e5db7d"
+  }
+}

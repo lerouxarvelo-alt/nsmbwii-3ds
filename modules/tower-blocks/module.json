@@ -1,0 +1,16 @@
+{
+  "id": "tower-blocks",
+  "description": "Apply the original bevels and inset panels to the moving tower blocks.",
+  "requires": [
+    "objpol-draw"
+  ],
+  "inputs": [
+    "object",
+    "env",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiTower*.bcres"
+  ],
+  "hooks": []
+}

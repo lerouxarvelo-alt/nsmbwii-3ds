@@ -1,0 +1,13 @@
+{
+  "id": "switch-beat",
+  "description": "Use Wii warning timing for a solo P-Switch in the Wii campaign.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x002a8958"
+  ]
+}

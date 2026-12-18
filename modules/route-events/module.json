@@ -1,0 +1,10 @@
+{
+  "id": "route-events",
+  "description": "Rise, open or rotate the newly accessible landscape after a clear.",
+  "requires": [
+    "unlocks"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

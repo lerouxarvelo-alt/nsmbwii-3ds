@@ -1,0 +1,15 @@
+{
+  "id": "guide-rails",
+  "description": "Draw the original rail meshes along the source track, including bends and stops.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/TwinGuide*.bcres"
+  ],
+  "hooks": []
+}

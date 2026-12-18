@@ -1,0 +1,55 @@
+{
+  "code.bin": {
+    "base": "91747853caebc232daa6187e273b51b896de5961e73d935089f3343f826256f9",
+    "patched": "25f1a05ad191c489ffbbcc9764817ace8ae24f4fdb0590c270dc970907c6f1d4"
+  },
+  "exheader.bin": {
+    "base": "c0112fe5dc8f9ae1b416862d5646065e0af289f5b6948a3013ca078661772358",
+    "patched": "0344b8f0eaa7d6a409dd28287372d42a24f4a2bebcd29bb3605715886d229730"
+  },
+  "romfs/Effect/Common_Ctr.ptcl": {
+    "original": "Effect/Common_Ctr.ptcl",
+    "base": "992e85ffac599c5355346fe39fc9ed26f60ca543649a7cdb4567ad544828bb2d",
+    "patched": "1b9740564d907d3ef947ba9922d3d7c8fdbebda405ce38d01448466577b4f807"
+  },
+  "romfs/Layout/PlaySceneInfoMeter.arc": {
+    "original": "Layout/PlaySceneInfoMeter.arc",
+    "base": "33d52076ff2110051dccc8386f702d78dfea14b1c97fadd19d9107d58c6a6b7e",
+    "patched": "69947251e3345ab4d6dc3227bbfba77591bc1620859504d9c742f72e7333492d"
+  },
+  "romfs/Layout/StockIcon.arc": {
+    "original": "Layout/StockIcon.arc",
+    "base": "70d0e3ab5c0ae233addca6c55dcbf31e16aeced5720b9bff24e70c4e6ca147b2",
+    "patched": "62a19346dbad2197f64ea245eea57d667af1b5f54494fb786dc391c86a40e294"
+  },
+  "romfs/Layout/MapSceneTop.arc": {
+    "original": "Layout/MapSceneTop.arc",
+    "base": "051e741f9fdd20b8f01fce6b9ceeff1adf3ab43bf4f65c8091339a9b9834cb00",
+    "patched": "91fe9f6e639c03ba521dc36378b896e8f33cc229f5fbc2219f1ff211e6c77f65"
+  },
+  "romfs/Sound/BigRedSound.bcsar": {
+    "original": "Sound/BigRedSound.bcsar",
+    "base": "bb69104329f552bb38b3605141445ff3d5d6b164690580d1b3981febd071ae70",
+    "patched": "6a682b1e74e84886a787fccabd85c4011eab799267ba2a8cc06ff1854e6fc7ba"
+  },
+  "romfs/Model/Player/Mario.bcres": {
+    "original": "Model/Player/Mario.bcres",
+    "base": "af5c1e34531f6ebc75778c6f10b91f5da61c12f81cd4665d10896c106a995d03",
+    "patched": "50d4247ef206909eaf4a0684251228cc023d48cac15ecb7dd5a91d6d9cf0dd57"
+  },
+  "romfs/Model/Player/Luigi.bcres": {
+    "original": "Model/Player/Luigi.bcres",
+    "base": "66dc65189f5643a00c912786bea93b50a46c27a6d44a9bc1fdc17ea4067c074b",
+    "patched": "eabffba8085ff314536f21261e53251d9dd479f8360a538d4be5c6ab216d4570"
+  },
+  "romfs/Model/Item/FrostPenguin.bcres": {
+    "original": "Model/Item/I_fireflower.bcres",
+    "base": "34a46c34ca576326ba547e8171ca5fd82f49737f5c2fa00b15e266e85cf82074",
+    "patched": "fff80e7f02f61d963016e3af9791a5988a0aac45c8fbe07d6f6a9452e9167626"
+  },
+  "romfs/Model/Item/FrostPropeller.bcres": {
+    "original": "Model/Item/I_fireflower.bcres",
+    "base": "34a46c34ca576326ba547e8171ca5fd82f49737f5c2fa00b15e266e85cf82074",
+    "patched": "e3932d42cd62669d45fb671c9a157327141084da6e7ea98b61dc4ac2270b502e"
+  }
+}

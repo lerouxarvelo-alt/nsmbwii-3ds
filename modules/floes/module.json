@@ -1,0 +1,16 @@
+{
+  "id": "floes",
+  "description": "Fourteen route-driven solid ice shelves in World 3.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiFloe*.bcres"
+  ],
+  "hooks": []
+}

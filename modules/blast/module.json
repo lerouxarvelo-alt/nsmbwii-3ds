@@ -1,0 +1,14 @@
+{
+  "id": "blast",
+  "description": "Aim a cannon at moving extra-life balloons.",
+  "requires": [
+    "stock"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/House*.bcres"
+  ],
+  "hooks": []
+}

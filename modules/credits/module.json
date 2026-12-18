@@ -1,0 +1,14 @@
+{
+  "id": "credits",
+  "description": "Play the staff roll, break rising letters and save the best coin score.",
+  "requires": [
+    "ending",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [
+    "Sound/TwinStory/Credits.bcstm",
+    "Demo/Sheets/Staff.bin"
+  ],
+  "hooks": []
+}

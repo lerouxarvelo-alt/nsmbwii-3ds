@@ -1,0 +1,1 @@
+512 5D 11 6A 132 8A 350 tap 293 70 83 tap 255 70 43 tap 217 70 26 pic gc34 33 pic gr34 400 pic gs34 52LX 30 14RA 25RXA pic f34run 14RXA 12RXA pic f34stamp 18RXA pic f34split 24RXA 25RXA pic f34end 14LX 14LXA 15LXA 14LX 14LX 20LX pic f34split2 14LX 44RX 30RX pic f34chest 85 pic f34rescue 290 pic f34return 66 6X pic f34stock

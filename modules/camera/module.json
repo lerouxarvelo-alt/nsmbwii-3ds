@@ -1,0 +1,10 @@
+{
+  "id": "camera",
+  "description": "Smooth camera travel, entry zoom and map inspection.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

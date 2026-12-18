@@ -1,0 +1,12 @@
+{
+  "id": "rail-blocks",
+  "description": "Move question and brick blocks along the original rails and preserve their rewards.",
+  "requires": [
+    "blocks"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x002de098"
+  ]
+}

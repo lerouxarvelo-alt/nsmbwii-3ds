@@ -1,0 +1,18 @@
+{
+  "id": "coin-motion",
+  "description": "Attach individual coins to their hills, tracks and movement cues.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [],
+  "hooks": [
+    "0x00250b44",
+    "0x0044a494",
+    "0x0044baf0"
+  ]
+}

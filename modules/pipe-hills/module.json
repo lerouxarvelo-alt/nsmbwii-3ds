@@ -1,0 +1,16 @@
+{
+  "id": "pipe-hills",
+  "description": "Rotating pipe recesses with moving ramps, solid lips and bonus entrances.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiBurrow*.bcres"
+  ],
+  "hooks": []
+}

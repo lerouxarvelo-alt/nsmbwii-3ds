@@ -1,0 +1,10 @@
+{
+  "id": "sky-gate",
+  "description": "The upper castle entrance reached from the World 7 sky branch.",
+  "requires": [
+    "map-growth"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "remote-lifts",
+  "description": "Control the two moving rails in 8-5 with Up and Down.",
+  "requires": [
+    "terrain",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x0029b37c"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "music",
+  "description": "Play converted Wii music only during the second campaign.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [
+    "streams"
+  ],
+  "files": [
+    "Sound/Twin/*.bcstm"
+  ],
+  "hooks": [
+    "0x0019ad60",
+    "0x0019adf4",
+    "0x0028b790",
+    "0x0028b7b0"
+  ]
+}

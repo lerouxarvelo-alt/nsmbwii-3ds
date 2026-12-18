@@ -1,0 +1,12 @@
+{
+  "id": "avatars",
+  "description": "Stream a full resolution idle, walking and jumping sheet for the current map outfit.",
+  "requires": [
+    "hero-motion"
+  ],
+  "inputs": [],
+  "files": [
+    "Demo/Avatar/*.bin"
+  ],
+  "hooks": []
+}

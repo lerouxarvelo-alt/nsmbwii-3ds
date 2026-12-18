@@ -1,0 +1,19 @@
+{
+  "id": "rotors",
+  "description": "Ride the chains in the first tower, the spinning mushroom cubes in 1-5 and the gears in the first castle.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/TwinRotor*.bcres"
+  ],
+  "hooks": [
+    "0x00281fb4",
+    "0x002f4a20",
+    "0x003f6464"
+  ]
+}

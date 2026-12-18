@@ -1,0 +1,10 @@
+{
+  "id": "transit",
+  "description": "Walk through pipes, snow passes and shared junctions with matching camera moves.",
+  "requires": [
+    "hero-motion"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

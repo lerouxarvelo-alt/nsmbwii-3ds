@@ -1,0 +1,10 @@
+{
+  "id": "propeller",
+  "description": "Propeller launch, glide and drill.",
+  "requires": [
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "wakame",
+  "description": "Animate the rooted plants using the Wii model and its skeletal animation.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiWakame.bcres"
+  ],
+  "hooks": []
+}

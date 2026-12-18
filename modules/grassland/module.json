@@ -1,0 +1,8 @@
+{
+  "id": "grassland",
+  "description": "World 1 diorama, map markers and route board for the second campaign.",
+  "requires": ["world-one", "camera", "map-hud", "route-events", "scenery-motion", "map-action-detail", "hero-motion", "stock", "coin-hunt"],
+  "inputs": ["maps", "title"],
+  "files": ["Demo/Actor/G1.bin", "Demo/Actor/B1.bin"],
+  "hooks": []
+}

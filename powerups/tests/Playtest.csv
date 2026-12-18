@@ -1,0 +1,104 @@
+Profile ID,Game profile,Enemy or hazard,Response group,Response,Test coverage,Encounter,Frozen frames,Harmless frames,Model seen frames,Collision restored after thaw,Test target width,Test target height
+240,Kuribo,Goomba,Freeze,Ground ice,ARM + in-game fixture,pipe4,320,320,320,yes,16,16
+241,KuriboBone,Bone Goomba,Freeze,Ground ice,ARM + in-game fixture,b1,235,235,235,yes,16,16
+243,BeansKuribo,Mini Goomba,Freeze,Ground ice,ARM + in-game fixture,b1,235,235,235,yes,10,8
+244,Nokonoko,Koopa Troopa,Freeze,Ground ice,ARM + in-game fixture,pipe9,384,384,384,yes,18,24
+250,Karon,Dry Bones,Freeze,Ground ice,ARM + in-game fixture,b1,235,235,235,yes,18,24
+253,Met,Buzzy Beetle,Freeze,Ground ice,ARM + in-game fixture,b1,235,235,235,yes,16,15
+254,Togezo,Spiny,Freeze,Ground ice,ARM + in-game fixture,s2b,384,384,384,yes,16,12
+255,ReverseTogezo,Ceiling Spiny,Freeze,Ground ice,ARM + in-game fixture,tower,263,263,263,yes,18,15
+316,TogeMet,Spike Top,Freeze,Ground ice,ARM + in-game fixture,tower,263,263,263,yes,18,15
+257,Bomhei,Bob-omb,Freeze,Ground ice,ARM + in-game fixture,s2b,384,384,384,yes,16,16
+275,HammerBros,Hammer Bro,Freeze,Ground ice,ARM + in-game fixture,s2b,384,384,384,yes,20,32
+276,BoomerangBros,Boomerang Bro,Freeze,Ground ice,ARM + in-game fixture,s2b,384,384,384,yes,20,32
+277,FireBros,Fire Bro,Freeze,Ground ice,ARM + in-game fixture,s2b,384,384,384,yes,20,32
+330,Gamaguchi,Coin Coffer,Freeze,Ground ice,ARM + in-game fixture,coffer,104,104,104,yes,32,32
+242,PataKuribo,Paragoomba,Freeze,Hover then fall,ARM + in-game fixture,b3,210,210,210,yes,26,21
+245,Patapata,Koopa Paratroopa,Freeze,Hover then fall,ARM + in-game fixture,b3,220,220,220,yes,26,27
+248,PatapataRot,Circling Paratroopa,Freeze,Hover then fall,ARM + in-game fixture,s12,222,222,222,yes,26,27
+258,ParaBomhei,Para-Bob-omb,Freeze,Hover then fall,ARM + in-game fixture,b3,214,214,214,yes,26,21
+246,NetNokonokoLR,Climbing Koopa (horizontal),Freeze,Hover then fall,ARM + in-game fixture,s9,113,113,113,yes,18,24
+247,NetNokonokoUD,Climbing Koopa (vertical),Freeze,Hover then fall,ARM + in-game fixture,s9,113,113,113,yes,18,24
+256,Basabasa,Swoop,Freeze,Hover then fall,ARM + in-game fixture,b3,214,214,214,yes,24,19
+319,Crow,Crowber,Freeze,Hover then fall,ARM + in-game fixture,b3,304,304,304,yes,24,19
+273,JugemBody,Lakitu,Freeze,Hover then fall,ARM + in-game fixture,s9,85,85,85,yes,20,10
+270,Keronpa,Flame Chomp,Freeze,Hover then fall,ARM + in-game fixture,s9,113,113,113,yes,16,16
+320,Gasagoso,Scuttlebug,Freeze,Hover then fall,ARM + in-game fixture,b3,304,304,304,yes,32,24
+195,Killer,Bullet Bill,Freeze,Hover with pickup,ARM + in-game fixture,launcher,148,148,148,yes,24,14
+196,SearchKiller,Homing Bill,Freeze,Hover with pickup,ARM + in-game fixture,launcher,104,104,104,yes,20,12
+318,HimanBros,Sledge Bro,Freeze,Heavy solid ice,ARM + in-game fixture,a2,92,92,92,yes,28,42
+239,KuriboTower,Goomba Tower,Freeze,Heavy solid ice,ARM + in-game fixture,tower,263,263,263,yes,20,79
+279,JimenPakkun,Piranha Plant (ground),Freeze,Rooted ice,ARM + in-game fixture,a5,85,85,85,yes,16,39
+280,JimenBonePakkun,Bone Piranha Plant (ground),Freeze,Rooted ice,ARM + in-game fixture,a5,85,85,85,yes,16,39
+283,JimenFirePakkun,Fire Piranha Plant (ground),Freeze,Rooted ice,ARM + in-game fixture,coffer,104,104,104,yes,24,44
+285,DokanPakkunUp,Piranha Plant (pipe up),Freeze,Rooted ice,ARM + in-game fixture,pipe9,362,362,362,yes,16,31
+286,DokanPakkunDown,Piranha Plant (pipe down),Freeze,Rooted ice,ARM + in-game fixture,pipe2,212,212,212,yes,16,18
+287,DokanPakkunLeft,Piranha Plant (pipe left),Freeze,Rooted ice,ARM + in-game fixture,retest5,38,38,38,,6,16
+288,DokanPakkunRight,Piranha Plant (pipe right),Freeze,Rooted ice,ARM + in-game fixture,pipe6,85,85,85,yes,6,16
+292,DokanFirePakkunUp,Fire Piranha Plant (pipe up),Freeze,Rooted ice,ARM + in-game fixture,pipe11,201,201,201,yes,16,22
+293,DokanFirePakkunDown,Fire Piranha Plant (pipe down),Freeze,Rooted ice,ARM + in-game fixture,pipe2,212,212,212,yes,16,18
+294,DokanFirePakkunLeft,Fire Piranha Plant (pipe left),Freeze,Rooted ice,ARM + in-game fixture,retest5,34,34,34,,6,16
+295,DokanFirePakkunRight,Fire Piranha Plant (pipe right),Freeze,Rooted ice,ARM + in-game fixture,pipe10,52,52,52,,27,16
+289,DokanBonePakkunUp,Bone Piranha Plant (pipe up),Freeze,Rooted ice,ARM + in-game fixture,pipe7,384,384,384,,16,18
+290,DokanBonePakkunLeft,Bone Piranha Plant (pipe left),Freeze,Rooted ice,ARM + in-game fixture,pipe8,38,38,38,,6,16
+291,DokanBonePakkunRight,Bone Piranha Plant (pipe right),Freeze,Rooted ice,ARM + in-game fixture,pipe9,132,132,132,yes,31,16
+309,Sanbo,Pokey,Freeze,Segmented ice,ARM + in-game fixture,tower,263,263,263,yes,26,49
+305,Birikyu,Amp,Freeze,Fixed ice,ARM + in-game fixture,s11,156,156,156,yes,20,20
+306,BirikyuRot,Circling Amp,Freeze,Fixed ice,ARM + in-game fixture,s12,368,368,368,yes,20,20
+329,Chorobon,Fuzzy,Freeze,Fixed ice,ARM + in-game fixture,s11,156,156,156,yes,26,26
+261,Pukupuku,Cheep Cheep,Freeze,Buoyant in water,ARM + in-game fixture,w1,77,77,77,,16,12
+263,PukupukuJump,Jumping Cheep Cheep,Freeze,Buoyant in water,ARM + in-game fixture,w3,76,76,76,,8,8
+266,PukupukuRot,Circling Cheep Cheep,Freeze,Buoyant in water,ARM + in-game fixture,w5,175,175,175,yes,16,12
+297,PukupukuBig,Big Cheep Cheep,Freeze,Buoyant in water,ARM + in-game fixture,w1,129,129,129,yes,32,32
+264,PukupukuJumpCoin,Jumping coin fish,Freeze,Buoyant in water,ARM + in-game fixture,customwet,85,85,85,yes,18,15
+298,PukupukuCoin,Coin fish,Freeze,Buoyant in water,ARM + in-game fixture,w3,38,38,38,,16,12
+326,FishBone,Fish Bone,Freeze,Buoyant in water,ARM + in-game fixture,w1,56,56,56,,24,16
+296,Togepuku,Spiny Cheep Cheep,Freeze,Temporary float,ARM + in-game fixture,w1,188,188,188,yes,16,12
+323,Unira,Urchin,Freeze,Temporary float then sink,ARM + in-game fixture,w1,59,59,59,,28,28
+324,UniraKaiten,Rotating Urchin,Freeze,Temporary float then sink,ARM + in-game fixture,w3,69,69,69,,28,28
+325,UniraKaitenSync,Synchronized Urchin,Freeze,Temporary float then sink,ARM + in-game fixture,syncgrp,195,195,195,yes,34,33
+251,BigKaron,Big Dry Bones,Brief,Brief frost,ARM + in-game fixture,b4,13,13,13,yes,30,39
+281,JimenBigPakkun,Big Piranha Plant (ground),Brief,Brief frost,ARM + in-game fixture,retest5,13,13,13,yes,48,72
+284,JimenBigFirePakkun,Big Fire Piranha Plant (ground),Brief,Brief frost,ARM + in-game fixture,a5,13,13,13,yes,46,87
+282,JimenBigBonePakkun,Big Bone Piranha Plant (ground),Brief,Brief frost,ARM + in-game fixture,a5,13,13,13,yes,40,72
+278,Fugumannen,Porcupuffer,Brief,Brief frost,ARM + in-game fixture,puffer,13,13,13,yes,32,32
+302,Gesso,Blooper,Brief,Brief frost,ARM + in-game fixture,squid,13,13,13,yes,20,24
+303,GessoKodure,Blooper Nanny,Brief,Brief frost,ARM + in-game fixture,w2,13,13,13,yes,16,16
+304,GessoChild,Baby Blooper,Brief,Brief frost,ARM + in-game fixture,w2,13,13,13,yes,8,8
+194,MagnumKiller,Banzai Bill,Brief,Moves during frost,ARM + in-game fixture,s9,27,27,27,yes,80,56
+314,Hanachan,Wiggler,Brief,Short stun,ARM + in-game fixture,b4,27,27,27,yes,60,23
+315,Wanwan,Chain Chomp,Brief,Short stun,ARM + in-game fixture,s11,27,27,27,yes,22,22
+299,Teresa,Boo,Brief,Brief ghost frost,ARM + in-game fixture,s11,39,39,39,yes,20,20
+300,BigTeresa,Big Boo,Brief,Brief ghost frost,ARM + in-game fixture,s11,39,39,39,yes,62,62
+321,TeresaRot,Circling Boo,Brief,Brief ghost frost,ARM + in-game fixture,s12,39,39,39,yes,22,22
+313,FireSnake,Fire Snake,Cancel,Extinguish,ARM + in-game fixture,s10,0,0,0,,8,16
+311,Bubble,Lava Bubble,Cancel,Extinguish,ARM + in-game fixture,s10,0,0,0,,16,16
+312,BubbleSync,Synchronized Lava Bubble,Cancel,Extinguish,ARM + in-game fixture,syncgrp,0,0,0,,16,16
+348,FireBallBros,Fire Bro fireball,Cancel,Cancel projectile,ARM + in-game fixture,s2b,0,0,0,,6,6
+349,FireBallPakkun,Fire Piranha fireball,Cancel,Cancel projectile,ARM fixture,,,,,,,
+350,FireBallKeronpa,Flame Chomp fireball,Cancel,Cancel projectile,ARM + in-game fixture,s9,0,0,0,,8,8
+354,KokoopaMagic,Koopaling magic,Cancel,Cancel projectile,ARM fixture,,,,,,,
+355,LarryMagic,Larry magic,Cancel,Cancel projectile,ARM fixture,,,,,,,
+356,BuiBuiFire,Reznor fireball,Cancel,Cancel projectile,ARM fixture,,,,,,,
+357,KoopaFire,Bowser fire,Cancel,Cancel projectile,ARM fixture,,,,,,,
+259,Dossun,Thwomp,Immune,Resist shot,ARM + in-game fixture,s10,0,0,0,,32,38
+260,BigDossun,Big Thwomp,Immune,Resist shot,ARM + in-game fixture,s10,0,0,0,,72,76
+317,Bakubaku,Cheep Chomp,Immune,Resist shot,ARM + in-game fixture,w2,0,0,0,,40,40
+197,Battan,Whomp,Immune,Resist shot,ARM fixture,,,,,,,
+301,TeresaMega,Boohemoth,Immune,Resist shot,ARM fixture,,,,,,,
+331,IggyWanwan,Iggy's Chain Chomp,Immune,Resist shot,ARM fixture,,,,,,,
+336,Koopa,Bowser,Immune,Resist shot,ARM fixture,,,,,,,
+337,KoopaBone,Dry Bowser,Immune,Resist shot,ARM fixture,,,,,,,
+334,KoopaLast,Giant Bowser,Immune,Resist shot,ARM fixture,,,,,,,
+335,KoopaLastBone,Giant Dry Bowser,Immune,Resist shot,ARM fixture,,,,,,,
+338,Roy,Roy,Immune,Resist shot,ARM fixture,,,,,,,
+339,Wendy,Wendy,Immune,Resist shot,ARM fixture,,,,,,,
+340,Morton,Morton,Immune,Resist shot,ARM fixture,,,,,,,
+341,BuiBui,Reznor,Immune,Resist shot,ARM fixture,,,,,,,
+342,Iggy,Iggy,Immune,Resist shot,ARM fixture,,,,,,,
+343,Ludwig,Ludwig,Immune,Resist shot,ARM fixture,,,,,,,
+344,Larry,Larry,Immune,Resist shot,ARM fixture,,,,,,,
+345,Lemmy,Lemmy,Immune,Resist shot,ARM + in-game fixture,pipe4,0,0,0,,20,14
+327,Garigari,Grinder,Immune,Resist shot,ARM fixture,,,,,,,
+328,GarigariBig,Large Grinder,Immune,Resist shot,ARM fixture,,,,,,,
+199,FireBar,Fire Bar,Immune,Resist shot,ARM fixture,,,,,,,

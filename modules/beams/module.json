@@ -1,0 +1,17 @@
+{
+  "id": "beams",
+  "description": "Tilt the linked platforms in 1-2 and 2-4 with up and down.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage",
+    "env"
+  ],
+  "files": [
+    "Model/Item/WiiBeam*.bcres"
+  ],
+  "hooks": []
+}

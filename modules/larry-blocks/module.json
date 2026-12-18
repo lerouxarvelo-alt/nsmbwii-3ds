@@ -1,0 +1,29 @@
+{
+  "id": "larry-blocks",
+  "description": "Use the five independently moving platforms and magic entrance in the World 1 castle.",
+  "requires": [
+    "suits",
+    "towers",
+    "larry-clips",
+    "larry-shots",
+    "larry-shell",
+    "boss-outros"
+  ],
+  "inputs": [
+    "object",
+    "stage",
+    "romfs",
+    "effects"
+  ],
+  "files": [
+    "Model/Item/WiiLarryBlock*.bcres",
+    "Model/Item/WiiCastle*.bcres"
+  ],
+  "hooks": [
+    "0x003b85dc",
+    "0x003b91e8",
+    "0x003b9218",
+    "0x003b9248",
+    "0x003b95e8"
+  ]
+}

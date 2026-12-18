@@ -1,0 +1,20 @@
+{
+  "id": "water-art",
+  "description": "Use the original reef caustics and material motion in 1-4.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Map_obj/WiiReefHalf.bcres",
+    "Model/Map_obj/WiiReefFull.bcres"
+  ],
+  "hooks": [
+    "0x00252804",
+    "0x002528b8",
+    "0x00455978"
+  ]
+}

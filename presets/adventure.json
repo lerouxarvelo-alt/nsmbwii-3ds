@@ -1,0 +1,10 @@
+{
+  "description": "Second campaign with native Gold powers only.",
+  "features": [
+    "map",
+    "terrain",
+    "events",
+    "stock",
+    "unlocks"
+  ]
+}

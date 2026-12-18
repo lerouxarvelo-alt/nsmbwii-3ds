@@ -1,0 +1,12 @@
+{
+  "id": "scenery-motion",
+  "description": "Animate projected water, foliage, clouds, lava and distant light.",
+  "requires": [
+    "landscapes"
+  ],
+  "inputs": [],
+  "files": [
+    "Demo/Tide/*.bin"
+  ],
+  "hooks": []
+}

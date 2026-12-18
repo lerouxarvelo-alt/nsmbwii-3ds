@@ -1,0 +1,17 @@
+{
+  "id": "map-arrival",
+  "description": "Follow the departing airship and the jump to the World 1 tower on a new file.",
+  "requires": [
+    "camera",
+    "map-hud",
+    "map-action",
+    "hero-motion",
+    "avatars"
+  ],
+  "inputs": [
+    "maps",
+    "object"
+  ],
+  "files": [],
+  "hooks": []
+}

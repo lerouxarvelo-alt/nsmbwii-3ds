@@ -1,0 +1,15 @@
+{
+  "id": "exclusives",
+  "description": "Custom battles in the airships and final tower.",
+  "requires": [
+    "towers",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/TwinBoss*.bcres"
+  ],
+  "hooks": []
+}

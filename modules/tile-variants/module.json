@@ -1,0 +1,12 @@
+{
+  "id": "tile-variants",
+  "description": "Let the terrain renderer select the authored surface, soil, and side variations.",
+  "requires": [
+    "courses"
+  ],
+  "inputs": [
+    "stage"
+  ],
+  "files": [],
+  "hooks": []
+}

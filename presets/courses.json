@@ -1,0 +1,6 @@
+{
+  "description": "Export converted course data and tile sets without game code.",
+  "features": [
+    "courses"
+  ]
+}

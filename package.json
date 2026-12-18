@@ -1,0 +1,9 @@
+{
+  "name": "nsmbwii-3ds",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

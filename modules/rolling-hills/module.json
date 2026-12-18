@@ -1,0 +1,16 @@
+{
+  "id": "rolling-hills",
+  "description": "Rolling ground with the original radius, direction and moving surface.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiHill*.bcres"
+  ],
+  "hooks": []
+}

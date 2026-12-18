@@ -1,0 +1,125 @@
+{
+  "version": "0.1.0",
+  "title_id": "0004000000137E00",
+  "overlay_manifest_sha256": "7f1452061b57116e40b70c7f001c459da6711a676872cbe2d8d959543e52f680",
+  "file_count": 453,
+  "hook_count": 124,
+  "main_sessions": {
+    "castle-loss": 2277,
+    "castle-retry": 3365,
+    "clear": 93067,
+    "continue": 3374,
+    "hunt": 5330,
+    "hunt-equipped": 5330,
+    "moving-cap": 3729,
+    "opening": 6437,
+    "patrols": 27363,
+    "red-sites": 9760,
+    "rescue": 9153,
+    "rescue-2": 6924,
+    "rescue-3": 5534,
+    "rescue-5": 5666,
+    "rescue-6": 5246,
+    "restart": 1390,
+    "retry": 4747,
+    "retry-after-castle": 2476,
+    "secret": 14569,
+    "star": 4054,
+    "star-sites": 5900
+  },
+  "additional_sessions": {
+    "freeze": 3376,
+    "freeze-repeat": 3376,
+    "gold": 6134,
+    "reentry": 11985,
+    "reload": 1160
+  },
+  "total_controller_ticks": 251722,
+  "event_results": 17,
+  "journey": [
+    {
+      "tag": "first",
+      "stop": 1,
+      "total": 3,
+      "lives": 8,
+      "score": 49660,
+      "coins": 70,
+      "picker": false
+    },
+    {
+      "tag": "cave",
+      "stop": 2,
+      "total": 6,
+      "lives": 11,
+      "score": 89900,
+      "coins": 22,
+      "picker": false
+    },
+    {
+      "tag": "saddle",
+      "stop": 3,
+      "total": 9,
+      "lives": 11,
+      "score": 130570,
+      "coins": 96,
+      "picker": false
+    },
+    {
+      "tag": "tower",
+      "stop": 22,
+      "total": 12,
+      "lives": 15,
+      "score": 169770,
+      "coins": 34,
+      "picker": false
+    },
+    {
+      "tag": "reef",
+      "stop": 4,
+      "total": 15,
+      "lives": 18,
+      "score": 203620,
+      "coins": 57,
+      "picker": false
+    },
+    {
+      "tag": "contact",
+      "stop": 4,
+      "total": 15,
+      "lives": 18,
+      "score": 204220,
+      "coins": 57,
+      "picker": false
+    },
+    {
+      "tag": "garden",
+      "stop": 5,
+      "total": 18,
+      "lives": 18,
+      "score": 243870,
+      "coins": 98,
+      "picker": false
+    },
+    {
+      "tag": "wheel",
+      "stop": 6,
+      "total": 21,
+      "lives": 19,
+      "score": 284880,
+      "coins": 36,
+      "picker": false
+    },
+    {
+      "tag": "castle",
+      "stop": 24,
+      "total": 24,
+      "lives": 19,
+      "score": 330380,
+      "coins": 61,
+      "picker": false
+    }
+  ],
+  "map_free_block_bytes": 2390016,
+  "memory_samples": 34,
+  "verified_physical_install": false
+}

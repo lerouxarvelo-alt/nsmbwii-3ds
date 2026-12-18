@@ -1,0 +1,18 @@
+{
+  "id": "sea-bubbles",
+  "description": "Use the first reef\u2019s bubble jets, player breathing and water-contact effects.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [],
+  "hooks": [
+    "0x00250284",
+    "0x002905f0",
+    "0x002907d4"
+  ]
+}

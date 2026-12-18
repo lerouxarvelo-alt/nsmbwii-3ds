@@ -1,0 +1,10 @@
+{
+  "id": "map-growth",
+  "description": "Grow the mountain pipe sections and the connecting sky vines.",
+  "requires": [
+    "route-events"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "patrol-goomba",
+  "description": "Give the second and third World 1 patrol fights their splitting Goombas, stomp reactions and ice sizes.",
+  "requires": [
+    "rescue"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/WiiMarch*.bcres"
+  ],
+  "hooks": [
+    "0x001e5418",
+    "0x001e5538",
+    "0x003d6f68"
+  ]
+}

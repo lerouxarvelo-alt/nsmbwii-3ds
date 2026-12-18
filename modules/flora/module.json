@@ -1,0 +1,17 @@
+{
+  "id": "flora",
+  "description": "Animate the sea-cliff flowers and grass at the entrance to Wii 1-4.",
+  "requires": [
+    "map",
+    "suits",
+    "courses"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Demo/Sheets/Meadow.bin"
+  ],
+  "hooks": []
+}

@@ -1,0 +1,52 @@
+{
+  "id": "suits",
+  "description": "Shared suit rendering, reserve, and projectile callbacks.",
+  "requires": [
+    "engine"
+  ],
+  "inputs": [
+    "base",
+    "romfs"
+  ],
+  "files": [
+    "Sound/BigRedSound.bcsar",
+    "Model/Player/Mario.bcres",
+    "Model/Player/Luigi.bcres",
+    "Model/Item/Frost*.bcres",
+    "Effect/Common_Ctr.ptcl",
+    "Layout/StockIcon.arc",
+    "Layout/MapSceneTop.arc"
+  ],
+  "hooks": [
+    "0x0013a4b8",
+    "0x001b0568",
+    "0x001c55e8",
+    "0x001c6628",
+    "0x001d2bc4",
+    "0x001ef2f0",
+    "0x001f169c",
+    "0x001f79c4",
+    "0x001ff354",
+    "0x00213964",
+    "0x00213afc",
+    "0x00243e08",
+    "0x002675fc",
+    "0x0026773c",
+    "0x00268bcc",
+    "0x0026c3b4",
+    "0x0027033c",
+    "0x00270aac",
+    "0x00278f48",
+    "0x002934bc",
+    "0x002c85ac",
+    "0x002e3ae4",
+    "0x00350af8",
+    "0x0041bda8",
+    "0x0041e3a0",
+    "0x00429a1c",
+    "0x0042b368",
+    "0x0047d550",
+    "0x0049e160"
+  ],
+  "group": "runtime"
+}

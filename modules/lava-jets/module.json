@@ -1,0 +1,15 @@
+{
+  "id": "lava-jets",
+  "description": "Moving lava columns in volcanic and bonus courses.",
+  "requires": [
+    "terrain",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/WiiLavaJet.bcres"
+  ],
+  "hooks": []
+}

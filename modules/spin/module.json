@@ -1,0 +1,10 @@
+{
+  "id": "spin",
+  "description": "Use L or R on the ground or in midair.",
+  "requires": [
+    "engine"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

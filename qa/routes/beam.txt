@@ -1,0 +1,1 @@
+512 5D 11 6A 132 8A 350 7A 357 pic shaft0 54 pic shaft1 23U pic shaft2 45D pic shaft3 32 pic shaft4 20UR 24U pic shaft5 39UA pic shaft6 50 pic shaft7 save shaftEnd 16URX pic run0 12URX pic run1 10URX pic run2 26URXA pic run3 44RX pic run4 36RX pic run5 590 pic map0 260 pic map1 save beamCleared

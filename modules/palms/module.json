@@ -1,0 +1,16 @@
+{
+  "id": "palms",
+  "description": "Wii palm trees with three animated poses and a sloped one-way canopy.",
+  "requires": [
+    "lift-dispatch"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/WiiYashi*.bcres"
+  ],
+  "hooks": [
+    "0x0029c568"
+  ]
+}

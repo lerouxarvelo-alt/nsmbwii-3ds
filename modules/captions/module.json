@@ -1,0 +1,10 @@
+{
+  "id": "captions",
+  "description": "Render the opening message with the original English font.",
+  "requires": [
+    "opening"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

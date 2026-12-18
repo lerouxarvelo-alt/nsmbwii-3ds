@@ -1,0 +1,15 @@
+{
+  "id": "clampy",
+  "description": "Swim into a timed shell for its reward and get out before it snaps.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/WiiClamp*.bcres"
+  ],
+  "hooks": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "opening",
+  "description": "Play the opening on a new adventure file.",
+  "requires": [
+    "cinema"
+  ],
+  "inputs": [],
+  "files": [
+    "Demo/Opening.bin",
+    "Sound/TwinStory/Opening.bcstm"
+  ],
+  "hooks": []
+}

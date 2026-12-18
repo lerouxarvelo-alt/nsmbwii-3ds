@@ -1,0 +1,16 @@
+{
+  "id": "larry-shots",
+  "description": "Match Larry\u2019s first tower charges, shot direction and rate in the last phase.",
+  "requires": [
+    "towers"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x001e6660",
+    "0x003b7064",
+    "0x003b84b4",
+    "0x003b850c",
+    "0x003b927c"
+  ]
+}

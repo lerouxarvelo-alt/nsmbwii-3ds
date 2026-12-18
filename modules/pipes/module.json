@@ -1,0 +1,16 @@
+{
+  "id": "pipes",
+  "description": "Ride the rising pipes and slide between paired floor and ceiling pipes.",
+  "requires": [
+    "objpol-draw"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/WiiPipe*.bcres"
+  ],
+  "hooks": [
+    "0x003dda50"
+  ]
+}

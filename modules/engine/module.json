@@ -1,0 +1,16 @@
+{
+  "id": "engine",
+  "description": "Single-player frame and teardown callbacks.",
+  "requires": [],
+  "inputs": [
+    "gold",
+    "headers"
+  ],
+  "files": [],
+  "hooks": [
+    "0x00100000",
+    "0x002637a8",
+    "0x0042bc7c"
+  ],
+  "group": "runtime"
+}

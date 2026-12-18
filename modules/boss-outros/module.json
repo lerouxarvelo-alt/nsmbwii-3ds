@@ -1,0 +1,12 @@
+{
+  "id": "boss-outros",
+  "description": "Use the native victory and exit without replaying the original rescue scene.",
+  "requires": [
+    "towers"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x004060ac"
+  ]
+}

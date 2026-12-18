@@ -1,0 +1,10 @@
+{
+  "id": "towers",
+  "description": "Stage-specific tower battles with reachable keys.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

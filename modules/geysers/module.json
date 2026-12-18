@@ -1,0 +1,14 @@
+{
+  "id": "geysers",
+  "description": "Animate sand pillars and their moving collision surfaces.",
+  "requires": [
+    "lift-dispatch"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/WiiSand.bcres"
+  ],
+  "hooks": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "crystal-pow",
+  "description": "Release linked cave coins onto moving crystal surfaces during a POW shock.",
+  "requires": [
+    "crystals",
+    "pow-blocks"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x002e1d20"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pow-blocks",
+  "description": "Pick up a blue POW, throw it and knock down enemies, coins and marked Star Coins.",
+  "requires": [
+    "cubes"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/TwinPow.bcres"
+  ],
+  "hooks": []
+}

@@ -1,0 +1,3139 @@
+# NSMB Wii 3DS World 1 v0.1.0 by lerouxarvelo-alt
+# Writes only to a fresh SD staging folder and a previously empty Luma slot.
+set PREVIEW_MODE "NSMB Wii 3DS - World 1\nUSA digital Gold Edition\nSD installation"
+set ERRORMSG "Installation stopped. Game and saves are unchanged."
+set DEST "0:/luma/titles/0004000000137E00"
+set CONTENT "A:/title/00040000/00137E00/content"
+set WORK "0:/gm9/out/World1-$[DATESTAMP]-$[TIMESTAMP]"
+set SRC "$[WORK]/input"
+set NEW "$[WORK]/overlay"
+set PATCH "0:/gm9/in/World1/"
+if exist "$[DEST]"
+    goto occupied
+end
+if exist "$[WORK]"
+    goto collision
+end
+if not isdir "$[CONTENT]"
+    goto unsupported
+end
+set APP "none"
+for "$[CONTENT]" *.app
+    if imgmount "$[FORPATH]"
+        if sha "G:/extheader.bin" C0112FE5DC8F9AE1B416862D5646065E0AF289F5B6948A3013CA078661772358
+            set APP "$[FORPATH]"
+        end
+        imgumount
+    end
+next
+if chk "$[APP]" "none"
+    goto unsupported
+end
+if not ask "Install World 1 on USA Gold?\nAllow 512 MiB free before download.\nThis takes time. Keep power on."
+    goto done
+end
+# Check every download before extracting anything.
+if not sha "$[PATCH]World1-0.1.0-01.bpm" BA364FDD5AAF62B27CE7CB4211E94476F913B567B90D5B5FBB9BF5357C59F481
+    goto damaged
+end
+if not sha "$[PATCH]World1-0.1.0-02.bpm" D0331DD9DAADBB86A453389551F68BBFD1C6937F22EF878B6460F44A876FCECB
+    goto damaged
+end
+if not sha "$[PATCH]World1-0.1.0-03.bpm" 47A6705A279E57CAE414E58501F9610672100F95C40A648F729D6D21CA073591
+    goto damaged
+end
+if not sha "$[PATCH]World1-0.1.0-04.bpm" 1C865B0F318154B60B81D70E70729B716CF62F9E0F9F9F00318BCCE9D3872A0A
+    goto damaged
+end
+if not sha "$[PATCH]World1-0.1.0-05.bpm" 8037963FB45660C53B37CBA30CE5C7A22E9B40711AF2D54B72E40274681F74E7
+    goto damaged
+end
+if exist "$[WORK]"
+    goto collision
+end
+if not mkdir "$[WORK]"
+    goto space
+end
+if not mkdir "$[SRC]"
+    goto badsource
+end
+if not mkdir "$[NEW]"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Course"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Demo"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Demo/Actor"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Demo/Avatar"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Demo/Map"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Demo/Sheets"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Demo/Tide"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Effect"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Layout"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Model"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Model/Distant_View"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Model/Item"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Model/Map_obj"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Model/Player"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Sound"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Sound/Twin"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Sound/TwinStory"
+    goto badsource
+end
+if not mkdir "$[SRC]/romfs/Unit"
+    goto badsource
+end
+if not extrcode "$[APP]" "$[SRC]/code.bin"
+    goto badsource
+end
+if not sha "$[SRC]/code.bin" 91747853CAEBC232DAA6187E273B51B896DE5961E73D935089F3343F826256F9
+    goto badsource
+end
+if not imgmount "$[APP]"
+    goto badsource
+end
+# Verify each distinct Gold file. A manual may share the content folder.
+set G0 "G:/extheader.bin"
+if not sha "$[G0]" C0112FE5DC8F9AE1B416862D5646065E0AF289F5B6948A3013CA078661772358
+    goto unmount
+end
+set G1 "G:/romfs/Course/1-1.sarc"
+if not sha "$[G1]" 7BE852B5C1B69DEAA875D74517CBF179227B58D77D9210E1C87706A706F58D88
+    goto unmount
+end
+set G2 "G:/romfs/Course/1-2.sarc"
+if not sha "$[G2]" 2B7C4DAF113B274F4F82EB4580D1CBEC0321C16C2F332D1578A986D72EC8EA0C
+    goto unmount
+end
+set G3 "G:/romfs/Course/1-20.sarc"
+if not sha "$[G3]" 1F57C167FB2B22015FD863218642756370AA0EF1B87A27F4B64F041396F28C34
+    goto unmount
+end
+set G4 "G:/romfs/Course/1-22.sarc"
+if not sha "$[G4]" D199C9205E2D268556AB9846E8027792CDE32E2D3CC8EB12CB03EE8A00AABF8B
+    goto unmount
+end
+set G5 "G:/romfs/Course/1-24.sarc"
+if not sha "$[G5]" 25D5A6EDF5A6B06DE7D293114933A83AAC9A7A3610C9366B53AFDF9DBC785E55
+    goto unmount
+end
+set G6 "G:/romfs/Course/1-29.sarc"
+if not sha "$[G6]" 3D7379FB5358FBC4758637F9893F6F6AEC25F8AAB46AA9B9EA38EF0F899AD186
+    goto unmount
+end
+set G7 "G:/romfs/Course/1-3.sarc"
+if not sha "$[G7]" EF91DC681991FA8E8A3A3C200B6690F659ECAFE0FFA413214509A4E08756F362
+    goto unmount
+end
+set G8 "G:/romfs/Course/1-4.sarc"
+if not sha "$[G8]" 0EC7052DCF3E5645837CE517597EE2ACC8C022F77D0FD58579CA8124EA05906D
+    goto unmount
+end
+set G9 "G:/romfs/Course/1-5.sarc"
+if not sha "$[G9]" D681E2366668DFB345DDB449B1ED88DEAE32D72AB037CC5C6E203AF250421FC0
+    goto unmount
+end
+set G10 "G:/romfs/Course/1-6.sarc"
+if not sha "$[G10]" D199C9205E2D268556AB9846E8027792CDE32E2D3CC8EB12CB03EE8A00AABF8B
+    goto unmount
+end
+set G11 "G:/romfs/Effect/Common_Ctr.ptcl"
+if not sha "$[G11]" 992E85FFAC599C5355346FE39FC9ED26F60CA543649A7CDB4567AD544828BB2D
+    goto unmount
+end
+set G12 "G:/romfs/Layout/FileSelect.arc"
+if not sha "$[G12]" A421E3A7D8CD94186F4CB15322F3ADDA05B2FD23491F7FB1C78319A2D1F205C9
+    goto unmount
+end
+set G13 "G:/romfs/Layout/MapSceneTop.arc"
+if not sha "$[G13]" 051E741F9FDD20B8F01FCE6B9CEEFF1ADF3AB43BF4F65C8091339A9B9834CB00
+    goto unmount
+end
+set G14 "G:/romfs/Layout/NumberSelect.arc"
+if not sha "$[G14]" 4A2EBC03CFE4D6CAA75B8BFC6A8F0D57AAE4851A6DED25DE4C532F3A8600C158
+    goto unmount
+end
+set G15 "G:/romfs/Layout/PlaySceneInfoMeter.arc"
+if not sha "$[G15]" 33D52076FF2110051DCCC8386F702D78DFEA14B1C97FADD19D9107D58C6A6B7E
+    goto unmount
+end
+set G16 "G:/romfs/Layout/StockIcon.arc"
+if not sha "$[G16]" 70D0E3AB5C0AE233ADDCA6C55DCBF31E16AECED5720B9BFF24E70C4E6CA147B2
+    goto unmount
+end
+set G17 "G:/romfs/Model/Distant_View/dv_Chika.bcres"
+if not sha "$[G17]" 0F552713B0AD2B7430D338A010D946E942F2AFA5A6353ACAFE222689574B440F
+    goto unmount
+end
+set G18 "G:/romfs/Model/Distant_View/dv_Jungle.bcres"
+if not sha "$[G18]" A36381AEF10D4C2324CDA42C67905F4A94151320767E3753130DCA28069A0C86
+    goto unmount
+end
+set G19 "G:/romfs/Model/Distant_View/dv_Kaigan.bcres"
+if not sha "$[G19]" 3C21D1C8C159D6D1BAEF525221D0FA2C645DA9D7C512EC490F364870499DF960
+    goto unmount
+end
+set G20 "G:/romfs/Model/Distant_View/dv_Nohara.bcres"
+if not sha "$[G20]" 82BC8E36ABC631C7EEF91AC0B53092BA8CC01D68742FEEBC5866018C308A3704
+    goto unmount
+end
+set G21 "G:/romfs/Model/Distant_View/dv_Nohara_Castle.bcres"
+if not sha "$[G21]" E57EA37D425042D23608FC6096B7132EDB9721C1E8D27A6C02E635E1180B529F
+    goto unmount
+end
+set G22 "G:/romfs/Model/Distant_View/dv_Sabaku.bcres"
+if not sha "$[G22]" 99417E26E1B5E542184017A5FFC24216612BB6858AB1925C2B57ADB405C9789E
+    goto unmount
+end
+set G23 "G:/romfs/Model/Distant_View/dv_Setsugen.bcres"
+if not sha "$[G23]" 4BE23A9CD781FBE2894FD466A4B6B813AFD4ABC99B7C879E7B7241699A5D3670
+    goto unmount
+end
+set G24 "G:/romfs/Model/Distant_View/dv_Shiro.bcres"
+if not sha "$[G24]" B159ACA794E10E9E820D15665D275525064C66DABE6AB998A9004345DFB8C4A1
+    goto unmount
+end
+set G25 "G:/romfs/Model/Distant_View/dv_Sora.bcres"
+if not sha "$[G25]" F9523C87AD1812B03920C9FDFB2EAB3B941A86BB9575EB1C7671E1E645369768
+    goto unmount
+end
+set G26 "G:/romfs/Model/Distant_View/dv_Suichu.bcres"
+if not sha "$[G26]" 81E2BB5B0EE0A3E856DEF718E8D35C6FFFBDD87F57F325F114B256CE30537E86
+    goto unmount
+end
+set G27 "G:/romfs/Model/Distant_View/dv_Toride.bcres"
+if not sha "$[G27]" 19A19B917DA687A13CE3474B64DDD9B47B3D30E0E5535411093E38131C39F61F
+    goto unmount
+end
+set G28 "G:/romfs/Model/Distant_View/dv_noise.bctex"
+if not sha "$[G28]" 6F7B8A7E34429764018D823A8C52C93A20B88CFEC7BD6019D5527D2E3893DE23
+    goto unmount
+end
+set G29 "G:/romfs/Model/Item/I_fireflower.bcres"
+if not sha "$[G29]" 34A46C34CA576326BA547E8171CA5FD82F49737F5C2FA00B15E266E85CF82074
+    goto unmount
+end
+set G30 "G:/romfs/Model/Map_obj/obj_waterfull.bcres"
+if not sha "$[G30]" 0BB792D2C9A9D2438005B6C3795A925C4D7C236BDE97066D60F3B46A94F0FEEB
+    goto unmount
+end
+set G31 "G:/romfs/Model/Map_obj/obj_waterhalf.bcres"
+if not sha "$[G31]" EE5F75968D27D8C2F530E6415AA19D78E62A83A76A91BE070F4BC3EA21214BDE
+    goto unmount
+end
+set G32 "G:/romfs/Model/Player/Luigi.bcres"
+if not sha "$[G32]" 66DC65189F5643A00C912786BEA93B50A46C27A6D44A9BC1FDC17EA4067C074B
+    goto unmount
+end
+set G33 "G:/romfs/Model/Player/Mario.bcres"
+if not sha "$[G33]" AF5C1E34531F6EBC75778C6F10B91F5DA61C12F81CD4665D10896C106A995D03
+    goto unmount
+end
+set G34 "G:/romfs/Sound/BigRedSound.bcsar"
+if not sha "$[G34]" BB69104329F552BB38B3605141445FF3D5D6B164690580D1B3981FEBD071AE70
+    goto unmount
+end
+set G35 "G:/romfs/Sound/stream/STRM_BGM_NULL.bcstm"
+if not sha "$[G35]" 0F8BF22BA90ED4FB74551887D05C956885508D80EFE07F23466DF00D392A18DA
+    goto unmount
+end
+set G36 "G:/romfs/Unit/M_Nohara.sarc"
+if not sha "$[G36]" 9F398C351A3338F0D6601028376F91335062684FEBE6883FFE8CADD9D023265F
+    goto unmount
+end
+set G37 "G:/romfs/Unit/S1_Kinoko.sarc"
+if not sha "$[G37]" 8FB63269280727D75CAC2714CA0C1207B53F25F97FFFAB3509FF910467C65F27
+    goto unmount
+end
+set G38 "G:/romfs/Unit/S2_Kinoko_variation.sarc"
+if not sha "$[G38]" 3636F134020EEA0975E817383EF8E4A6F2D10071953551E22AC5CCF80C49E041
+    goto unmount
+end
+# GM9's BPM reader requires the same relative paths in both directories.
+set D "$[SRC]"
+if not cp "$[G0]" "$[D]/exheader.bin"
+    goto unmount
+end
+set D "$[SRC]/romfs/Course"
+if not cp "$[G1]" "$[D]/F01-01.sarc"
+    goto unmount
+end
+if not cp "$[G2]" "$[D]/F01-02.sarc"
+    goto unmount
+end
+if not cp "$[G7]" "$[D]/F01-03.sarc"
+    goto unmount
+end
+if not cp "$[G9]" "$[D]/F01-05.sarc"
+    goto unmount
+end
+if not cp "$[G10]" "$[D]/F01-06.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-01.sarc"
+    goto unmount
+end
+if not cp "$[G2]" "$[D]/W01-02.sarc"
+    goto unmount
+end
+if not cp "$[G7]" "$[D]/W01-03.sarc"
+    goto unmount
+end
+if not cp "$[G8]" "$[D]/W01-04.sarc"
+    goto unmount
+end
+if not cp "$[G9]" "$[D]/W01-05.sarc"
+    goto unmount
+end
+if not cp "$[G10]" "$[D]/W01-06.sarc"
+    goto unmount
+end
+if not cp "$[G3]" "$[D]/W01-20.sarc"
+    goto unmount
+end
+if not cp "$[G4]" "$[D]/W01-22.sarc"
+    goto unmount
+end
+if not cp "$[G5]" "$[D]/W01-24.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-26.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-27.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-28.sarc"
+    goto unmount
+end
+if not cp "$[G6]" "$[D]/W01-29.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-33.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-34.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-35.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-36.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-40.sarc"
+    goto unmount
+end
+if not cp "$[G1]" "$[D]/W01-41.sarc"
+    goto unmount
+end
+set D "$[SRC]/romfs/Demo/Actor"
+if not cp "$[G13]" "$[D]/B1.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/G1.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/W1.bin"
+    goto unmount
+end
+set D "$[SRC]/romfs/Demo/Avatar"
+if not cp "$[G13]" "$[D]/L0.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/L1.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/L2.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/L3.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/L4.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/L5.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/M0.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/M1.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/M2.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/M3.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/M4.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/M5.bin"
+    goto unmount
+end
+set D "$[SRC]/romfs/Demo/Map"
+if not cp "$[G13]" "$[D]/W1.bin"
+    goto unmount
+end
+set D "$[SRC]/romfs/Demo"
+if not cp "$[G13]" "$[D]/Opening.bin"
+    goto unmount
+end
+set D "$[SRC]/romfs/Demo/Sheets"
+if not cp "$[G13]" "$[D]/Houses.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/Meadow.bin"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/SkyGarden.bin"
+    goto unmount
+end
+set D "$[SRC]/romfs/Demo/Tide"
+if not cp "$[G13]" "$[D]/R1.bin"
+    goto unmount
+end
+set D "$[SRC]/romfs/Effect"
+if not cp "$[G11]" "$[D]/Common_Ctr.ptcl"
+    goto unmount
+end
+set D "$[SRC]/romfs/Layout"
+if not cp "$[G12]" "$[D]/FileSelect.arc"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/MapSceneTop.arc"
+    goto unmount
+end
+if not cp "$[G14]" "$[D]/NumberSelect.arc"
+    goto unmount
+end
+if not cp "$[G15]" "$[D]/PlaySceneInfoMeter.arc"
+    goto unmount
+end
+if not cp "$[G16]" "$[D]/StockIcon.arc"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/WiiBoard.arc"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/WiiLuigi01.arc"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/WiiMovie.arc"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/WiiStory.arc"
+    goto unmount
+end
+if not cp "$[G13]" "$[D]/WiiWorld01.arc"
+    goto unmount
+end
+set D "$[SRC]/romfs/Model/Distant_View"
+if not cp "$[G20]" "$[D]/dv_WAir.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WAtoll.bcres"
+    goto unmount
+end
+if not cp "$[G19]" "$[D]/dv_WBeach.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WBrickCourt.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WCastleFire.bcres"
+    goto unmount
+end
+if not cp "$[G17]" "$[D]/dv_WCave.bcres"
+    goto unmount
+end
+if not cp "$[G28]" "$[D]/dv_WClear.bctex"
+    goto unmount
+end
+if not cp "$[G25]" "$[D]/dv_WCloud.bcres"
+    goto unmount
+end
+if not cp "$[G26]" "$[D]/dv_WCoral.bcres"
+    goto unmount
+end
+if not cp "$[G17]" "$[D]/dv_WDeep.bcres"
+    goto unmount
+end
+if not cp "$[G22]" "$[D]/dv_WDunes.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WEntry.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WField.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WFirePeaks.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WGrass.bcres"
+    goto unmount
+end
+if not cp "$[G18]" "$[D]/dv_WGrove.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WIslet.bcres"
+    goto unmount
+end
+if not cp "$[G24]" "$[D]/dv_WKeep.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WPlain.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WReefs.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WRok.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WShore.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WSix.bcres"
+    goto unmount
+end
+if not cp "$[G25]" "$[D]/dv_WSky.bcres"
+    goto unmount
+end
+if not cp "$[G23]" "$[D]/dv_WSnowTop.bcres"
+    goto unmount
+end
+if not cp "$[G21]" "$[D]/dv_WStart_Castle.bcres"
+    goto unmount
+end
+if not cp "$[G27]" "$[D]/dv_WStone.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WStoneCourt.bcres"
+    goto unmount
+end
+if not cp "$[G20]" "$[D]/dv_WVein.bcres"
+    goto unmount
+end
+set D "$[SRC]/romfs/Model/Item"
+if not cp "$[G29]" "$[D]/FrostPenguin.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/FrostPropeller.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/HouseBadge.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/HouseCradle.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/HouseOrb1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/HouseOrb2.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/HouseOrb3.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/HouseOrb4.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/HouseTube.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/RescueBox.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/RescueOrb.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/RescuePrize.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/RescueToad.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/RescueTop.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinBossBall.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinBossBlock.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinBossCar.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinBossHull.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinBossJunior.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinBossMage.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinButton0.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinButton1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinButton2.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinDeck.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinDial0.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinDial1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinDial2.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinEmblem0.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinEmblem1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinEmblem2.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide000.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide001.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide002.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide003.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide004.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide005.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide006.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide007.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide008.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide009.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide010.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide011.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide012.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide013.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide014.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide015.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide016.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide017.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide018.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide019.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide020.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide021.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide022.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide023.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide024.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide025.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide026.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide027.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide028.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide029.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide030.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide031.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide032.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide033.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide034.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide035.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide036.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide037.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide038.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide039.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide040.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide041.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide042.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide043.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide044.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide045.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide046.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide047.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide048.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide049.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide050.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide051.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide052.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide053.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide054.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide055.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide056.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide057.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide058.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide059.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide060.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide061.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide062.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide063.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide064.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide065.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide066.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide067.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide068.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide069.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide070.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide071.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide072.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide073.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide074.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide075.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide076.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide077.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide078.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide079.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide080.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide081.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide082.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide083.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide084.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide085.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide086.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide087.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide088.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide089.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide090.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide091.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide092.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide093.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide094.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide095.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide096.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide097.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide098.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide099.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide100.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide101.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide102.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide103.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide104.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide105.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide106.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide107.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide108.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide109.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide110.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide111.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide112.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide113.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide114.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide115.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide116.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide117.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide118.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide119.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide120.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide121.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide122.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide123.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide124.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide125.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide126.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide127.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide128.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide129.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide130.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide131.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide132.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide133.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide134.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide135.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide136.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide137.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide138.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide139.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide140.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide141.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide142.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide143.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinGuide144.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinPow.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRim0.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRim1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRim2.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorAnchor.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorChain14.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorChain23.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorChain33.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorCubeL.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorCubeS.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorDeckM.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorDeckS.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorGearL.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/TwinRotorGearS.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WheelIce.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiArrowPost0.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiArrowPost1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiArrowPost2.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiArrowPost3.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiArrowPost4.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiArrowPost5.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiArrowPost6.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiArrowPost7.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBeam0.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBeam1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBerry.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBolt.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBoltCap.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBoltStem.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBurrowEight.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBurrowEightRim.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBurrowMeadow.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBurrowMeadowRim.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBurrowPipe.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBurrowPipes.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBurrowRock.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBurrowRockFloor.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiBurrowRockRim.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCapGreen.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCapOrange.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCapRed.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCastleBroom.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCastleMage.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiClampEye.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiClampLower.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiClampTongue.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiClampUpper.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCloudBlock.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCloudEyes.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCrystalL.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCrystalM.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCrystalR.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiCrystalS.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiFloe00.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiFloe02.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiFloe04.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiFloe05.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiFloe06.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiFloe07.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiFloe10.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHeavy.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillCave.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillL.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillLavaL.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillLavaLBase.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillLavaM.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillLavaMBase.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillLavaS.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillLavaSBase.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillM.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillS.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiHillTest.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiIceSpire0.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiIceSpire1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiIceSpire2.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiIceSpire3.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiIceSpire4.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiIceSpire5.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiIceTrain.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiLarryBlockL.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiLarryBlockM.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiLavaJet.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiMarchA.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiMarchB.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiMarchC.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiMarchD.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiPipeTop0.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiPipeTop1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiPipeTop2.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiPipeTop3.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiPipeTube0.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiPipeTube1.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiPipeTube2.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiPipeTube3.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiPrize.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiRay.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiSanboB.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiSanboH.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiSanboOB.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiSanboOH.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiSand.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub00.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub01.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub10.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub11.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub20.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub21.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub30.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub31.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub40.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub41.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub50.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub51.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub60.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiShrub61.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower0407.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower0416.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower0502.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower0702.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower0703.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower0705.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower0706.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower0803.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower1002.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower1003.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiTower1302.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiWakame.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiWing.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiYashiA.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiYashiB.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiYashiC.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiYashiD.bcres"
+    goto unmount
+end
+if not cp "$[G29]" "$[D]/WiiYoshi.bcres"
+    goto unmount
+end
+set D "$[SRC]/romfs/Model/Map_obj"
+if not cp "$[G30]" "$[D]/WiiReefFull.bcres"
+    goto unmount
+end
+if not cp "$[G31]" "$[D]/WiiReefHalf.bcres"
+    goto unmount
+end
+set D "$[SRC]/romfs/Model/Player"
+if not cp "$[G32]" "$[D]/Luigi.bcres"
+    goto unmount
+end
+if not cp "$[G33]" "$[D]/Mario.bcres"
+    goto unmount
+end
+set D "$[SRC]/romfs/Sound"
+if not cp "$[G34]" "$[D]/BigRedSound.bcsar"
+    goto unmount
+end
+set D "$[SRC]/romfs/Sound/Twin"
+if not cp "$[G35]" "$[D]/A07.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/A46.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C01.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C02.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C03.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C04.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C05.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C06.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C07.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C08.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C17.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C18.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C19.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C1A.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C1B.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C1C.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C1F.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C20.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C21.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C22.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C2D.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C2E.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C2F.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C32.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C3E.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C3F.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C42.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C43.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C44.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C45.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C46.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C47.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C4A.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C4B.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C52.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C53.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C5B.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/C5C.bcstm"
+    goto unmount
+end
+if not cp "$[G35]" "$[D]/P01.bcstm"
+    goto unmount
+end
+set D "$[SRC]/romfs/Sound/TwinStory"
+if not cp "$[G35]" "$[D]/Opening.bcstm"
+    goto unmount
+end
+set D "$[SRC]/romfs/Unit"
+if not cp "$[G36]" "$[D]/M_WC00.sarc"
+    goto unmount
+end
+if not cp "$[G36]" "$[D]/M_WC02.sarc"
+    goto unmount
+end
+if not cp "$[G36]" "$[D]/M_WC13.sarc"
+    goto unmount
+end
+if not cp "$[G36]" "$[D]/M_WC17.sarc"
+    goto unmount
+end
+if not cp "$[G36]" "$[D]/M_WC22.sarc"
+    goto unmount
+end
+if not cp "$[G36]" "$[D]/M_WC25.sarc"
+    goto unmount
+end
+if not cp "$[G36]" "$[D]/M_WC26.sarc"
+    goto unmount
+end
+if not cp "$[G36]" "$[D]/M_WC27.sarc"
+    goto unmount
+end
+if not cp "$[G36]" "$[D]/M_WC28.sarc"
+    goto unmount
+end
+if not cp "$[G37]" "$[D]/S1_WC41.sarc"
+    goto unmount
+end
+if not cp "$[G37]" "$[D]/S1_WC52.sarc"
+    goto unmount
+end
+if not cp "$[G37]" "$[D]/S1_WC55.sarc"
+    goto unmount
+end
+if not cp "$[G38]" "$[D]/S2_WC59.sarc"
+    goto unmount
+end
+imgumount
+if not applybpm "$[PATCH]World1-0.1.0-01.bpm" "$[SRC]" "$[NEW]"
+    goto badpatch
+end
+if not applybpm "$[PATCH]World1-0.1.0-02.bpm" "$[SRC]" "$[NEW]"
+    goto badpatch
+end
+if not applybpm "$[PATCH]World1-0.1.0-03.bpm" "$[SRC]" "$[NEW]"
+    goto badpatch
+end
+if not applybpm "$[PATCH]World1-0.1.0-04.bpm" "$[SRC]" "$[NEW]"
+    goto badpatch
+end
+if not applybpm "$[PATCH]World1-0.1.0-05.bpm" "$[SRC]" "$[NEW]"
+    goto badpatch
+end
+# Check every final file before exposing the overlay to Luma.
+set D "$[NEW]"
+if not sha "$[D]/code.bin" 45FF741E93C6ED13771A93A86463A17CE3C0ACAD51DF8A15ADE87087ABF33029
+    goto badpatch
+end
+if not sha "$[D]/exheader.bin" 8076308B63FEB6AEBC1DC52047875BEF988F785252B3FA3A9AFD5D62B8E79697
+    goto badpatch
+end
+set D "$[NEW]/romfs/Course"
+if not sha "$[D]/F01-01.sarc" 68E34B5269D96BAFFBD6694092AF5A3222BB6E56052F7F3941175F528015B2A3
+    goto badpatch
+end
+if not sha "$[D]/F01-02.sarc" F5975CBF78242939A23F6F2E252E4947BE9C000407E715F1CF4242B153999004
+    goto badpatch
+end
+if not sha "$[D]/F01-03.sarc" 733E9313FEF0C6B0424BF456E3E1132EB230C18547AC0D2F29370DC8F3AE5141
+    goto badpatch
+end
+if not sha "$[D]/F01-05.sarc" ED74CCDEE0C0E2B676EE0F74EB6D31986529D63B3A7B78118219A6C915A15CC4
+    goto badpatch
+end
+if not sha "$[D]/F01-06.sarc" B50A330191254537696C4B92F18108A96DE345E2D72D2B4057EAD8AE0A608BB3
+    goto badpatch
+end
+if not sha "$[D]/W01-01.sarc" 581DFD1D85C21A7CB168AE440AB6668A9BF7D0395098FDCF95AD645E69BB649F
+    goto badpatch
+end
+if not sha "$[D]/W01-02.sarc" C866F48FCF4A9351ACC6E023F8DF383E807AF586EA281EE936E10CAF56D30466
+    goto badpatch
+end
+if not sha "$[D]/W01-03.sarc" E2E2263D11F425C8A1F8BC6A0226BCBC7581BA5C39FD58417755F6E8CF623E3C
+    goto badpatch
+end
+if not sha "$[D]/W01-04.sarc" F98A52ACD35F7B0A4C4BB2B45655BEFE9AD4151B154748899A670B679BCBA3F5
+    goto badpatch
+end
+if not sha "$[D]/W01-05.sarc" E64B063A67865A8A362159F72F7E67772959A04767F444208F2590B1812F1532
+    goto badpatch
+end
+if not sha "$[D]/W01-06.sarc" FB164B921D50D98806DC4DCF72AE732F480E71751B4E38E2DEC314C7CA4F4C50
+    goto badpatch
+end
+if not sha "$[D]/W01-20.sarc" AF2EBEFF6405E8FEEE779E2B5C4C5F73196729701D42BE300965545CBD71BC5B
+    goto badpatch
+end
+if not sha "$[D]/W01-22.sarc" 8A5583BF069D3E303B52A504BB1D6624870ED6752BE8E107DAD40DAB1DE2E23C
+    goto badpatch
+end
+if not sha "$[D]/W01-24.sarc" 47003E792D82A1B3CBD5DA735F82B0762FFFA87C0FBD74EC2BA1B008ECF16165
+    goto badpatch
+end
+if not sha "$[D]/W01-26.sarc" 2F6DB9C29504A0222D3FBCA48B678CF78C23EBFD09EC39355209CEC40AD0D970
+    goto badpatch
+end
+if not sha "$[D]/W01-27.sarc" 5B77B5A60DAD965CF22B026E19A76D21D861719C33209F40CB928A75D5A45A9B
+    goto badpatch
+end
+if not sha "$[D]/W01-28.sarc" D4176603DBE1BE50F4A08659AA89FB9406F724D6D4720A6C1844D4A22AC72EA5
+    goto badpatch
+end
+if not sha "$[D]/W01-29.sarc" 5B77B5A60DAD965CF22B026E19A76D21D861719C33209F40CB928A75D5A45A9B
+    goto badpatch
+end
+if not sha "$[D]/W01-33.sarc" 877E9C2995EA773E6C585AF836CDA1E365E0395F15720C62F347DEF69868E540
+    goto badpatch
+end
+if not sha "$[D]/W01-34.sarc" 890F0C856F4A62CFD35E5633EDA9AB4C5625A67D013E54A6D265901F13CAD4E4
+    goto badpatch
+end
+if not sha "$[D]/W01-35.sarc" 51B1E110A0D14FA386DD6005286EBBF27ED9358ED956A43FDBCE339079848FA7
+    goto badpatch
+end
+if not sha "$[D]/W01-36.sarc" 12457C911093586846CDD53B40651B9B499A3AC2E6B2F03590DF0941B11C468A
+    goto badpatch
+end
+if not sha "$[D]/W01-40.sarc" 2B7330DB265B1B5B8A880F44202BBB7060D21EF1F57D309098D017C184BFA161
+    goto badpatch
+end
+if not sha "$[D]/W01-41.sarc" 23E1C8973CA7EB6610B07918486ED94C5A41F52B24B60DB75042BA6BD643953E
+    goto badpatch
+end
+set D "$[NEW]/romfs/Demo/Actor"
+if not sha "$[D]/B1.bin" 5E89431DFFEAB687AA2815D86A3AF89B8D61E258FD21F8F55F11934C0D5C4812
+    goto badpatch
+end
+if not sha "$[D]/G1.bin" 86DBB3627868E8BD1215E7F19F283DCB117FA7E3CCA6A897F8A0BA6B55E950CF
+    goto badpatch
+end
+if not sha "$[D]/W1.bin" C677B8886C8BDAE5D4E24CDB89429EA474C15D4DF65FA4028657196F59AD4FBB
+    goto badpatch
+end
+set D "$[NEW]/romfs/Demo/Avatar"
+if not sha "$[D]/L0.bin" ABBE34B836370E60E448AF59D0A8E33AC79A5DC87688C799382B55B99364DF35
+    goto badpatch
+end
+if not sha "$[D]/L1.bin" 78583B3AB4F2288255D1C04C1AA7A2B58C34AB8B617B74C17E0E4981E41ED151
+    goto badpatch
+end
+if not sha "$[D]/L2.bin" 782CA40EDA91A2FAFFCBE8DFAD113246B84AFAC33770A397B76636240B3DE868
+    goto badpatch
+end
+if not sha "$[D]/L3.bin" 86AF1E94D19E2E8E7EBB70D9D3451B224E35E986D9C0AEEAD3165A0521930298
+    goto badpatch
+end
+if not sha "$[D]/L4.bin" 049496444E108782312184B715B35865A6AE012813F445A1258E2367873C0B36
+    goto badpatch
+end
+if not sha "$[D]/L5.bin" 4201F79E7D35CCA4D42A807E17C0413C6CF53BEE428FE5FE0EDB6E9175F9E966
+    goto badpatch
+end
+if not sha "$[D]/M0.bin" 6073A997C2162678AA5EF86B0B937CAC0D75E6CCDE6A36C0890D7718E11CF704
+    goto badpatch
+end
+if not sha "$[D]/M1.bin" 1909C93D8B369086C160622B62B0685F2FA7A47E9823C416CEF4CD0EA8F1A2E0
+    goto badpatch
+end
+if not sha "$[D]/M2.bin" FFE0700CB9F1763C058929E3B9F545665A3F20486996CCCDA0C935EE23A802E2
+    goto badpatch
+end
+if not sha "$[D]/M3.bin" 078E7D9C2896E86D7782A0A5CE6A141909D570B6876CC6E0DEA6E92B08E138B9
+    goto badpatch
+end
+if not sha "$[D]/M4.bin" 87B4FF06043535E8F4CBD4C0EBD7468FF51E77566071EEFEADF17229CA06860F
+    goto badpatch
+end
+if not sha "$[D]/M5.bin" 02B893A39CEF690D4331450BBA9601EE141B10C9D276C231EDC120CB727906FF
+    goto badpatch
+end
+set D "$[NEW]/romfs/Demo/Map"
+if not sha "$[D]/W1.bin" 7605A24F4ECA0DEE80358DDA05E3EBA2B22C9D7F3D80F58BC9E7A34D6423EE84
+    goto badpatch
+end
+set D "$[NEW]/romfs/Demo"
+if not sha "$[D]/Opening.bin" D6165B5D2B3DCAA120B5463605904C1A7FB40EDE520EB176C9BC281FAB20D477
+    goto badpatch
+end
+set D "$[NEW]/romfs/Demo/Sheets"
+if not sha "$[D]/Houses.bin" 64C7616313296D42B096A4E76D7765036765E1708227FEB99C8CDB603B0EA731
+    goto badpatch
+end
+if not sha "$[D]/Meadow.bin" 26BCE507B1FF485934A50766201D8D6597DB83915BE02407B8B5F250CB174715
+    goto badpatch
+end
+if not sha "$[D]/SkyGarden.bin" F2E1499C0E4F3349F54570312E8681E92DC3CA934D0094520C770FCE3CFCE44D
+    goto badpatch
+end
+set D "$[NEW]/romfs/Demo/Tide"
+if not sha "$[D]/R1.bin" FAA557884C085FB2E97D683735CCA168503983339EB08787836ECFF0762EBBB6
+    goto badpatch
+end
+set D "$[NEW]/romfs/Effect"
+if not sha "$[D]/Common_Ctr.ptcl" 1B9740564D907D3EF947BA9922D3D7C8FDBEBDA405CE38D01448466577B4F807
+    goto badpatch
+end
+set D "$[NEW]/romfs/Layout"
+if not sha "$[D]/FileSelect.arc" 69C5F96A93D663E9070EE6F2A45BE0851A7694AAEDCEF48A8897C9E812BACDC2
+    goto badpatch
+end
+if not sha "$[D]/MapSceneTop.arc" 91FE9F6E639C03BA521DC36378B896E8F33CC229F5FBC2219F1FF211E6C77F65
+    goto badpatch
+end
+if not sha "$[D]/NumberSelect.arc" 7D27F8ABBA9ABCB5D94B18CA4585ED2A8D98D6E2B5983DDF90F182AF74E8C43E
+    goto badpatch
+end
+if not sha "$[D]/PlaySceneInfoMeter.arc" 24B684CDC6309826F271820200C885E658BE29258CC1482E0433090D22EA153B
+    goto badpatch
+end
+if not sha "$[D]/StockIcon.arc" 62A19346DBAD2197F64EA245EEA57D667AF1B5F54494FB786DC391C86A40E294
+    goto badpatch
+end
+if not sha "$[D]/WiiBoard.arc" C36C63453BFADE9C7C6B12029C7729EC989FDD3E9F883839CB66485EAAB0CD8C
+    goto badpatch
+end
+if not sha "$[D]/WiiLuigi01.arc" 74718DA8FE356787B7D79E73705ADB74BF8A0B24943026FCCF7CDED3AADFDA1A
+    goto badpatch
+end
+if not sha "$[D]/WiiMovie.arc" 1711DB23946AC6BD9029151E1ABB5B2D021F0AFB72C91D5C0BE0AF4C8762CE40
+    goto badpatch
+end
+if not sha "$[D]/WiiStory.arc" 4F2654F6B35A324769ADA121A13D027CE1BE6E8A2EBE3C2CAC5B54DC17B41068
+    goto badpatch
+end
+if not sha "$[D]/WiiWorld01.arc" 6279898D50B6DDE7F2FCC5CFB7E7666C36DCEDE8E3F27F703CA2DF83615BA9EF
+    goto badpatch
+end
+set D "$[NEW]/romfs/Model/Distant_View"
+if not sha "$[D]/dv_WAir.bcres" 52AA01055E71DC1C5A7EEEB796BEAC463686F11EF122D535C04EB96BDC3FA8D8
+    goto badpatch
+end
+if not sha "$[D]/dv_WAtoll.bcres" E859BCFB3F25AAC03D98CCCA4BA62A7E0A858A873E95E98EE50E6FBD2423CEEA
+    goto badpatch
+end
+if not sha "$[D]/dv_WBeach.bcres" 05BB2ECFDA70D899E018AACE6CD0433DBC206B1BE54BF511940AE81573C6DD8A
+    goto badpatch
+end
+if not sha "$[D]/dv_WBrickCourt.bcres" 9BFEDC3576606C71F1AE6F504DC2B2F5E39F7CC356C15A47BD1229055DE2FAAB
+    goto badpatch
+end
+if not sha "$[D]/dv_WCastleFire.bcres" EB76AE6300CDC017383E26E7649FC3D48C8453A239E99B287598CB954C16C4B8
+    goto badpatch
+end
+if not sha "$[D]/dv_WCave.bcres" 484C72895CE1978820D450E82386F4B0A5DBFE5207BC5AB0E5481626EDD8D9FA
+    goto badpatch
+end
+if not sha "$[D]/dv_WClear.bctex" A3430C8C48C18D140817876157CCB37182C020E7E846FDC215EC7B6FF552EFF2
+    goto badpatch
+end
+if not sha "$[D]/dv_WCloud.bcres" F7AA11B363E9BF3B5489D7BC244E238E61437009EBEA11A40FAB828AA78A9C6A
+    goto badpatch
+end
+if not sha "$[D]/dv_WCoral.bcres" D4783069075BFB3198A3FFDD6A9B984F9B33197B1015F6378C796B4DB17B9C85
+    goto badpatch
+end
+if not sha "$[D]/dv_WDeep.bcres" E9E4F8A79CB59C58DA86F7E9B9B25766EBB2B9B71DBF138B5A8887E6A6D353FA
+    goto badpatch
+end
+if not sha "$[D]/dv_WDunes.bcres" C54D159E06D168983DE94CF790F7DDA877D8FFBC79B499E69BDBF20A74EEABC7
+    goto badpatch
+end
+if not sha "$[D]/dv_WEntry.bcres" 47CD3193F8CD1AC1503408C2829D130AF3C57C1C9788353D13AEAF41C86EA420
+    goto badpatch
+end
+if not sha "$[D]/dv_WField.bcres" 8981804A42FB2648C6DBA1A3EC58E0A230A80954B8BE9B5073FF8DDC49CA7E38
+    goto badpatch
+end
+if not sha "$[D]/dv_WFirePeaks.bcres" FB8C5047BD61047756449B6C0B47F991A6F783EC9715322D9BAAE8FF31FAC831
+    goto badpatch
+end
+if not sha "$[D]/dv_WGrass.bcres" CD9AB2B91CDE13BA04D93486B8A93004933659A9D956099FC2894F529A205A1D
+    goto badpatch
+end
+if not sha "$[D]/dv_WGrove.bcres" F07274749C1DB77B6AF82AB22C21D1D2E310792FA18ECA9EF6B0FCAB8530A2DC
+    goto badpatch
+end
+if not sha "$[D]/dv_WIslet.bcres" A2AE92A03C259B93F7B82F9A1DA24D3D02DDB14B069BB0F3E13C6D6A93EAD97B
+    goto badpatch
+end
+if not sha "$[D]/dv_WKeep.bcres" DB253AF0F63092D45CCDD0C8B92C4B9535FD6456016FF69F34C430892EC72806
+    goto badpatch
+end
+if not sha "$[D]/dv_WPlain.bcres" 6F0163644A3C1848266648419E87C0A1C3A257B35A4B8A7743684E3C7B56DB8D
+    goto badpatch
+end
+if not sha "$[D]/dv_WReefs.bcres" 2139CBCC4F60E84F062CC481BEA240BC26FD67AEE026168D10613D9668A6BB10
+    goto badpatch
+end
+if not sha "$[D]/dv_WRok.bcres" AB8069B88402D7C9154E0A1392090F9D0F875662B3D4C7B8839C27ADEEADFAF9
+    goto badpatch
+end
+if not sha "$[D]/dv_WShore.bcres" D70B30716AC2587EBDC5B2720CAC6B53A2C60D94923D8DAC2E3E33002F6FFEA7
+    goto badpatch
+end
+if not sha "$[D]/dv_WSix.bcres" 493FF797B4CF9D84E345FACCBB7B129B1B2C8F82C45CBC8B9DEEC051F27C1261
+    goto badpatch
+end
+if not sha "$[D]/dv_WSky.bcres" 274E22FCFCE35A1EF8B32BA8C0894C13C84CEA4A40486B9B13F29C714B707323
+    goto badpatch
+end
+if not sha "$[D]/dv_WSnowTop.bcres" 57028283F45057924015C04FEE1951D64F140B0546EBB8D5E0C667CD37AA242E
+    goto badpatch
+end
+if not sha "$[D]/dv_WStart_Castle.bcres" 94221DDD7563DE4BD9FA460DFB1A1D8020A2C58F30C01C165D31F64ABC13D787
+    goto badpatch
+end
+if not sha "$[D]/dv_WStone.bcres" 982FB3AA055FB3BA4C52D4A33448AA1A69059FAEE3CC6933F595F5760910C5E2
+    goto badpatch
+end
+if not sha "$[D]/dv_WStoneCourt.bcres" 4AACD032E5EFD1AA13839A6095C10183E7B53FC70BF0AC4702E1C640124740AC
+    goto badpatch
+end
+if not sha "$[D]/dv_WVein.bcres" B3332E1B79C72E3359C30056695DA19AD372CCF83A5AB5D88B8FCDCFC32FC29B
+    goto badpatch
+end
+set D "$[NEW]/romfs/Model/Item"
+if not sha "$[D]/FrostPenguin.bcres" FFF80E7F02F61D963016E3AF9791A5988A0AAC45C8FBE07D6F6A9452E9167626
+    goto badpatch
+end
+if not sha "$[D]/FrostPropeller.bcres" E3932D42CD62669D45FB671C9A157327141084DA6E7EA98B61DC4AC2270B502E
+    goto badpatch
+end
+if not sha "$[D]/HouseBadge.bcres" ACCB9B04D0B1184D91891F381F82CC7678EE25CE8257A5CB7D010D647634615A
+    goto badpatch
+end
+if not sha "$[D]/HouseCradle.bcres" 1BB0B69D7C44A4DD6E662479A2683FE404508D92C16445E5F8F1C67C7F788FFE
+    goto badpatch
+end
+if not sha "$[D]/HouseOrb1.bcres" 8679AD202DC87FE3E0116148BDE18E1CC6116A06C779408D05E90D22975247EC
+    goto badpatch
+end
+if not sha "$[D]/HouseOrb2.bcres" 60589FE6DB1B0FB192DF1C63E2F3A980F6B8145069140843663C6C16FD363F0D
+    goto badpatch
+end
+if not sha "$[D]/HouseOrb3.bcres" B89624A199F872018A2FA36A452307D717A0C9DEFC10EFF1E1329B6386FCD9C8
+    goto badpatch
+end
+if not sha "$[D]/HouseOrb4.bcres" D11F7D60A30BFBD60870D905D51E3ADC7A65366F88C97E2FE5050CA95B8F19C1
+    goto badpatch
+end
+if not sha "$[D]/HouseTube.bcres" 8EA2872EED6346A64942E54A4AD3A58AB8ED400057CB86F25DBC14FA3C8CBB60
+    goto badpatch
+end
+if not sha "$[D]/RescueBox.bcres" 3181962051E9E34BF6326F39AD5F281D709B5170898D388C4D09F9A1B2D640CC
+    goto badpatch
+end
+if not sha "$[D]/RescueOrb.bcres" 5473EBBBE0617528C21A2512BFFE1926FAB0E14A1AB1050B7FD5B1E8B1590D40
+    goto badpatch
+end
+if not sha "$[D]/RescuePrize.bcres" 8F070EA26304A31874A8445492057DEADEB5A8E23F4A50F87E94A84D7577BCAC
+    goto badpatch
+end
+if not sha "$[D]/RescueToad.bcres" B0886AA87B0F974C18BBACDE4864FE5E4F87EA6745AB91A63721C5B17B50C06D
+    goto badpatch
+end
+if not sha "$[D]/RescueTop.bcres" 330D2F2D57E5EBDEC7EF6CC4EBBCC0D8C15B833FBF40EAE1E35AA4DA9F1B1FA6
+    goto badpatch
+end
+if not sha "$[D]/TwinBossBall.bcres" 63C38FB50B9BA8E83E91B2DD022BA9374B0D47728CCC7FDFA4FD81608D264FBD
+    goto badpatch
+end
+if not sha "$[D]/TwinBossBlock.bcres" 33EB1CEEB0AB2C106F5DB58597942DB9B6CE8CA5B2541EA205EA2BE41DE0EB92
+    goto badpatch
+end
+if not sha "$[D]/TwinBossCar.bcres" E3A2B4B63EAF1DF5F9316467DCBA4F8DFC4718F2E322A2E661FEC780AC008CF6
+    goto badpatch
+end
+if not sha "$[D]/TwinBossHull.bcres" 22CB48992E2C77DAA72A7C49D703B90711412ED6E5BFCDB122607F63FD4E8B4F
+    goto badpatch
+end
+if not sha "$[D]/TwinBossJunior.bcres" 6D427487E12B5A6E41FCA0771395067B307D72CF8A5DD79437E9C855BE8CF84A
+    goto badpatch
+end
+if not sha "$[D]/TwinBossMage.bcres" 5489D7C7AB55435BF1F9BB1B85DE3F4E2C4D6E591ACE9FB279C58471D2071850
+    goto badpatch
+end
+if not sha "$[D]/TwinButton0.bcres" A117560E92A8F282943542C2E2469D859CC5B3825F458A6F7EEF4A01EFBCC400
+    goto badpatch
+end
+if not sha "$[D]/TwinButton1.bcres" 2159DA16CC14025BC0C47EC58DB822BE7991AD853ED56330C10FAD8730ABA5C4
+    goto badpatch
+end
+if not sha "$[D]/TwinButton2.bcres" 4A79947633509CB9CC5859EB92A8243285D3E73A3DBCA9E048186389A028EC88
+    goto badpatch
+end
+if not sha "$[D]/TwinDeck.bcres" CD64598AB212F9B6D4919791F7EFE087B10D4B41CB45C714B491A99133DAE057
+    goto badpatch
+end
+if not sha "$[D]/TwinDial0.bcres" 76E5192FB88B3C39B2A9DB088A65427096F340259715689C9649940DDB64F6C3
+    goto badpatch
+end
+if not sha "$[D]/TwinDial1.bcres" 450E38EDD55CB70DB44986FB5907440DE1CE8C6929D175EFC931AE35BEC54122
+    goto badpatch
+end
+if not sha "$[D]/TwinDial2.bcres" 88D3600F5A9F8D5C7CBBE924E8099783297FD4B00E030DD247F4B638C30D68C9
+    goto badpatch
+end
+if not sha "$[D]/TwinEmblem0.bcres" 85282757F9034EACE9B8F8ED09054BF87ABB64897DDDB0C06302CC84FDC97C3F
+    goto badpatch
+end
+if not sha "$[D]/TwinEmblem1.bcres" 40661DCED14F588D654DD9E7CC2A61CCC096F19172A9DF7813C7D4B43EC68FBB
+    goto badpatch
+end
+if not sha "$[D]/TwinEmblem2.bcres" 97171EC52A5C1C5EEB8C41E5F49D8CD26C167D955B614337483F02A6ADE9DA4C
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide000.bcres" 241C8A7C303D064657B5AC7881FB5BF8D3849EA6E00CF5F792E453C8E3322371
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide001.bcres" A9203E41C0658E1FB22F200B311542306F65FB9EDF3531263C4B7DB735836329
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide002.bcres" 879A8BBB211B6E7DA124844B90C01E37DF08FE68C997A6716930910616875AB7
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide003.bcres" 62C8442E96725FBCDD9419422BFD548C9819A31CBD2AD99FF391F73E73E1188A
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide004.bcres" 27FB48DFD3ECF869D2218FB5257ADC9DC3788CD68804F277006779430B3E5745
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide005.bcres" A1DEA500B0CC946D8B24959079B08CD3109D9975D7FD89FAD9EA47BE91F97ABF
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide006.bcres" 90564146E17A13A33BEE710A981C0FC20B9AAE8E702BEEFCB839B0ED6F22C10B
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide007.bcres" 64A377F7C234B804CCF7C9FF5DCE9CB4A30881A45FB4091E408D7C22F12D3283
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide008.bcres" 056A8EF19ED7BA3C66D927410F64E64E161D39F684373FF09B4179E3C8C9282D
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide009.bcres" CF77AD216F03D07D640BE6B143D2F65B72453D0E1E57358F20FA46C3A0E2FE2D
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide010.bcres" 49C066B0D8C2590E5569DD63EDEAC0E0ABB5A69A89E5C451EA6FE1685FC20828
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide011.bcres" A4B1B13091180073E1894734E53017C87D05605A968CB729A56F01640590F413
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide012.bcres" C7C69DA29B0BAEBE48C28A967642A735CF89D520C827B602527CF87994CED917
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide013.bcres" BB2E4A3BE8678D570821169E64A555AD50A8F8ABF3FFE2DB6FEE436924A03034
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide014.bcres" B20B02583F54EAB8213D80AFE59597C42E7CE4299C0F61C439627B480CD8CAE3
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide015.bcres" FDA438F8A7CD4C6024AA8B52B2018DF05E5426682F323FD7763ED993ED64C859
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide016.bcres" F6D6AE4ACEFD6DFBA26CD64BBCA810E2FA4523AF68A726D3B0B720C1BBF6C9E5
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide017.bcres" 82685C97C02B84A11DAC9250B69999FAB1AF9D07867FB78093B5D1430466C16F
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide018.bcres" 4B59ABB65BF6A39C68BD8C27D2B0B1474CBF70BC166DAE020AB45AA30B73E15E
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide019.bcres" A46E2755EFB0D86425AC84302CCEC149F39B9763E18DDD11EA8F2A35E32DC9F6
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide020.bcres" B76A5D08484DEA8689F8417DEBEC07D5D98D8CAD14A5E8B31ECDEAA5A60EB633
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide021.bcres" 285249DD26FC5D74B864F54D0E609631B441CFB956C80238FB077748E6B41B45
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide022.bcres" 140903E7A3CBDD455273F433DF53EFEA60A81F3FB39C44026BEB2797F83818A4
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide023.bcres" B45EE925C2D496528FFFBFBCDF0CBBB69E9DD32173B8FA40857864C6AC9A5A6D
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide024.bcres" 7D437B9EE52E860AF56204F1EB6435439275921653F288023914BADA532E836A
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide025.bcres" 46FA1C3566A862DF63BA7F9C443C9613D655238E0345119DB56860D07CFC2402
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide026.bcres" 70A44CF1AABB302BD0ABA5D03399CFD3C31E526B2B736C6A5A4635AC957C19C2
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide027.bcres" 115986AF13AD42C32BDE80C8617DC8E4F00279B8C0F6EC8160DD3A1F43934DAD
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide028.bcres" 96FD9C91A87E7F5867301E6854DA89BE42ADD7975A2511728B0F99E1DAA847F4
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide029.bcres" 5411D01F9524E31F15E03E3AA6CF17D90B26319FD1450286DEEEA2E94D4B6C78
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide030.bcres" BFF8CB8A1DC98CFC0D0AE16D6E5DE3DE9B75BD87CEADE42FBEEB704C3D939EF8
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide031.bcres" CEEE070B8FF4FAC800C34080801BE080EF53AC94E48CD4AB44C67822670DCA8C
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide032.bcres" 15517CE679C16214230D1FDE3DB0F75A7B7942414C24F1A78E6403A52D4C697C
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide033.bcres" B73CFF8E3CB61E7A5D7256B2DBD857DE23D0B04B6E6225CFE53A0019BF498368
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide034.bcres" 94AEDCEEF7519F730C7954CF2D623C04314F909E7281CC51AC6E405AFFA4E0B0
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide035.bcres" B1A7B050710B95BABAF305DE036317E21CFEDBBA31D5F536C321B040AEE9F9B8
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide036.bcres" 1FB5257C32ABA3C742920E1310CDEB3BE8C905249ACC5AD9677EBCF604853F33
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide037.bcres" 3544FC5BF3845D6559DB007B43283AA153682F1DD636D1F82562596A7349B18E
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide038.bcres" 475A8D26D6BE55ECD1F24690708DA2FCDDD28B1A21CADF1044397BC1DD6B7C01
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide039.bcres" 87AC7C73888F9421CD1C2496413ECCFB2607555B5F655DFAA1121CE661201A71
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide040.bcres" 4513D27798B7C0735E535B768E0DB0A6320574707511E095F325CE13FB1B05E7
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide041.bcres" B1F174B33971A6623D862A5D118D4CCBB619E609DB94CB8902E8668DA1DDDC9E
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide042.bcres" A7B1AD8D90B31863E1AB77E3D94073A911ACAFA67541B8289EE66102280FF4FD
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide043.bcres" FD300217C9E20E38308F6516408E9C7C8E883ECD6BAFA45992D3A7B30CDAC927
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide044.bcres" A1631033A69FE319103EC496C7BB31B8E752C92F47D9FB744D9C7F0BF1703D78
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide045.bcres" F7E6A19D6DFB75B5061ECF6FAF0189A7099C182F6E9920B57E1B71A759E4B1D7
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide046.bcres" B20B02583F54EAB8213D80AFE59597C42E7CE4299C0F61C439627B480CD8CAE3
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide047.bcres" 06A87A1428D6149AEF9B68659A65C58DD2ED341070F233B60214CCF35E2BBF6E
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide048.bcres" ED69366FE594A7307F8DD9DE2724CB2C860416FB16D23C7B3D927B39C109ACC7
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide049.bcres" 8C0F0642ED47F7781D194BEAE146342DADB7A4D8095536A2791EE6C7E3B89BD2
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide050.bcres" B9243133C254A0CAAE3C58D88FBCB182B6D072D520CB0B7459F9A51A72CC72F7
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide051.bcres" 9757C0B5829C3B46D74A25B80CA9108568F43FEB541DBE55D3D7545A58210163
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide052.bcres" 47A747C3B0AEA8B8480786895ED52806DED31A8AE4920472CDA4B488DDEBEF6A
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide053.bcres" C08B2CD33C7CD607D898D97105AA532AB4C88041BC0C5635C675E4676861493E
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide054.bcres" 28E1A44BB03299454820ED030916D9166F8A509AFA21542D5E4D840389F991E4
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide055.bcres" 8B29AF5E53953453EE66BA4CA10ABCCECE73ED108F9FA5310874B5B54ABE0D74
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide056.bcres" 854944AAF7B154765C10A46E72CD60F8F7FF2C77E0A9EBC3CC93BB11027F62BD
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide057.bcres" 17AD0C1C5DD0749BF53FF52B16B995BB570CA08001E7B1BD0388649E72EC19FD
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide058.bcres" 888E77D10FA3998D51AA522F40DBE3A1CB795C31FD1D218C50335E0DAC123F54
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide059.bcres" 2E6B8EC505B3B69E64E3835C103AB4626A3A73FAB5370FC8ED50EC050E6A5F10
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide060.bcres" 271D156B06AE96254D8D7584299B7BBC08A68AAA6421F8EFBAD41E92D364D73A
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide061.bcres" 52221516E68930CBEE5279D926AF48048B9F6381E86BA3613CCD586A34F9B20D
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide062.bcres" 366ADAFA1FD503582345F9191AA9FD7E6924231ECC789DDBCC665BF559AF3EA2
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide063.bcres" 90564146E17A13A33BEE710A981C0FC20B9AAE8E702BEEFCB839B0ED6F22C10B
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide064.bcres" A9F3C030F6C0EADDEE380DB186363DA024BB3531A56AD3885B1E16E60B0BE7DC
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide065.bcres" 7628D34241A520EB44682D9F611F1535D9A0CEF983713EAB97A00288A66AE076
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide066.bcres" 00B7CA157CC5AF4143A0A8A57C0E0DD99C278F0FDA60AC6AFB1C362DE9E3B93D
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide067.bcres" 8FEA6F89B3CFD1E9D9B0EFB457E2DF574BC7957F62FE6AD4B391AFC0A5E4B5F4
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide068.bcres" 48867819A0AB276898BCB17A54CD6112FE7D6CD190578F294BFF22B02119B28C
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide069.bcres" 8E2291A6E9C0A71632C0B272B867E9890004D89F881A33E2029E8D1EFE46C74A
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide070.bcres" 790C6842FF6F88C4786E13663BB2AC5039D447524120DD04CD9FC95970920BC1
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide071.bcres" 00E365258085DC3ED4151BD21D59B700EB3D4F17FE3667C7803D186202A70F1E
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide072.bcres" DB85A00A29F2B032B615691DD04B713549C6ED23E4E7EAF6B9E28AC4D589BD37
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide073.bcres" 46AB2D0BA2A0EC08BC0AA951553D7E2D62EE63D23B01D6B826A57FB784D45DA8
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide074.bcres" 09EE9FC0E0CAEC1BA24CA4807EF21E422D132F23295CCBC944811966AB96FAE2
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide075.bcres" 7177DB717C81BF8888F5D3D5933C8626CCE179BDEA1BA64009F9F6B8F0BD7265
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide076.bcres" 1DB29E7F77A2BFB744A62A84ABE432C5951B15310DA9724A035AEF86C520CAED
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide077.bcres" C808DFD971E7EAC0C8A9D4A1E3312CF3C2C9A7D9C65694D774E2B20842069C06
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide078.bcres" 517E439189CF817EA0DF5637B36A5CF007505B9E6C1EF2861D8D1511A0ED1C69
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide079.bcres" 7F7242EA211B851FA431D923D7267724458EFF2AE1DF8D5A9F3248D6650E4E49
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide080.bcres" A5BB5B40187D606D1A5A06296C5236F3396BD1033DF8DCCC446A8DBC9F0DC75A
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide081.bcres" 1FC7BC5203D7B7F8D22F0B77A437BB3E4373225FA894833359BB8EA57579ED69
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide082.bcres" 78A08FAFA1183C794B20E84AF65244BADF27C5810F208E7F1B7B9BD22C5C8C6E
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide083.bcres" 6E174034C3D640FE47083DACB9C5F9BFBAE3963381A57F5CB87B4AA80C07352D
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide084.bcres" C2848F02764E1C86234155B6C5E2566178C0B5F271E88ECCFAAC04D4E5DDE966
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide085.bcres" 0D80625C8F946F300560FCC692501B85CC01AD9B0B7F07446A132B50D4F1C1E8
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide086.bcres" B5E69C09AC699DED06E9F43A11A6C7701A16F1A822A3F9DFEC6FC414E4C49857
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide087.bcres" AD82D5F286FF92FAFE0CE772E2DC66043F5D753988AD9423886E2EE34D758F95
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide088.bcres" 9631C3249D512AB6B2C11A2216E5D7B54C817C3B6D6FDD2708C15311AA8BD4E4
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide089.bcres" 53270217C3B2062B9128D2C78EC0A9B57CACF9DB4C6C66AB6130D65EB2C2E88C
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide090.bcres" E1E150CC9DF8AF7B17FDA978E81470967A14228038BD22DEE2426122149ED3B3
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide091.bcres" EBCD6CE87ADB8DF4D555A47DEF0100B0CE516CD23703B9AC3D77ACFAC6B5CB50
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide092.bcres" 1A5764E113C3DA62A40E1926F00583DE086695F7A2931474C23D879CB9A6A0B4
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide093.bcres" 4CB278D26AC479E82931EBA68A7677BF0CDF839A6EF4161756872CA00B20E1AA
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide094.bcres" FE65E5318D2990A93634240C6D25784083EB3EDBD4633D85035903C840D48BAB
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide095.bcres" 70C0DEF68F12A14536531F660C69A4D81D137ED197B90C9A5BE944E055B7E387
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide096.bcres" 473647C0888A9F1F829F6D75AD633423DB7F0AB405B898744F582D29F2CEDF0F
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide097.bcres" 054EAD81EC9AB69AD83585B0F018DC2BE64374A17E790A6AB8F70485F5FC461F
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide098.bcres" CDD974DC8B059B5CFE3407735F8D3C589E0A4D233F5E094F42E62BB695C8DF77
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide099.bcres" 063C60FF9625918297DE1B4327FD1E691DBB21C8D78BFEC26FAD22A9898E0A02
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide100.bcres" 2E73D467B2D543C80C0F79B665657C7EBB0B28D435E00D8FD7C8190C0AC2DF04
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide101.bcres" 2A9776D6348B20EF586C41B2A7DB244CDF49C1E93EC769305A97606F77D6D4D8
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide102.bcres" 192866639481377C99C55F3F17CCB56606F0E6F50E5E5B3DD2235CF050A183DD
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide103.bcres" 9F39092A608AFA3AB03E438F0B9357B5B1AF67C0CCBC76D01C1C4A755B2FEF6D
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide104.bcres" FCD780529A5B2ABDE70830CE5927E81C3659657463E5D6A08C5656FE03CBE32A
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide105.bcres" 4208DE2A97B83DFC45BFC5728C0631AD7AF5EAAB56A669AF181834463B6FDE8B
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide106.bcres" 61C4834659B6AEACC361B1B9AE88E123FCF8674D8F74B06A59A3BA53CA5E53A0
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide107.bcres" BC4E160D8CD8449277573966B4D808871FEC2100B7CBD833C532811CE36A3F79
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide108.bcres" 4256DA0F817295EA5696A6EE2C9E5C27AC6A5E6AB0DC6DCA966137CBFD027B81
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide109.bcres" AF55D139A5A2920ED2B316141469862619F5A411B7463767A7EAAEC4E98C9E31
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide110.bcres" 55B546DC5C9202A1C1CBE0229B22334E8DE1C989C1DD2C97C2322D17893D160D
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide111.bcres" 82DBC1ABEEC717CA1B4DD80E457FF77D85C470EB3C987EA975DB233D8CEE6C31
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide112.bcres" 815A648089C02BA97504564D1F05A0D43361719EF74F9FE9C562887075441D57
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide113.bcres" 8EF28A8F5899D32C2AAB25F12F69B7F6F07A59975CEF6861426DDFFFD754DC92
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide114.bcres" 9DA577B4CA115BA2B378DD417D4AB77489620A5E713210300BA63F353BBEFAF8
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide115.bcres" CDFF566A2819DDA80B8CDF69992381AB10A4B7F110D16134A130A3D784042ED4
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide116.bcres" FFD372AB1C7CC993DBDA2E46BE14E941C01101CE84E4512507112585E459AAF7
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide117.bcres" B8E23C6B91BC21323F24DB6A4D886D61CA9372E9C9F48B9D304AD6FBD80E07D6
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide118.bcres" D40557AD8D42DD5B3B1F3CF4B43280D0E660C849FB0ECA4E6EAE88B581A2DF00
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide119.bcres" 6048DC7A17A102D04DA04A37BCAEC97BEFC08C45612648C9D40E19EDC6FE62B9
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide120.bcres" D4F3B1C9FD2A908810F6A57603CCD7BDDDFF32C5DA063C4E4DCEAB7BEF4E513F
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide121.bcres" D4D331BD9881A315954E949E9F4F2BA28B5E67F6963FF67F7A4D4065DD3CDD71
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide122.bcres" 99744635439B6FF418C5A6A7A7C1539CFC60E7B24EE9A2779E86D55B85DC9876
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide123.bcres" 05D74480ACA97CAC3FA6DE6A0D01D1CBB40C622B9B6F1775E4F55E7F0B1FD81F
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide124.bcres" 9948E579C3BEC4F208A9284386B865C0D4D29DCE12533941921EA9FB3050A9EB
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide125.bcres" 6A0D6D86E606BF637A33B1A23FCB93813FAFFD1A90B348621C4F771A6C1F88E5
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide126.bcres" 0A82D17EEEDEAA3FE1850628068D6B51E9E3DB4D3F31A101D59E432854F75678
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide127.bcres" BE8365A9CF24F4C1A4FD57A0CA0A3A7AC23C6ECC3D54F2023B1612276245FB75
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide128.bcres" 5D6CB94191F95BCA86105AAABB3C8532BF3DFE55A4EA2C874B05F99AEACB9F58
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide129.bcres" 8694E024756829D86F020465682D617F3A28A4A9524820F2E2AA7EC6087CC649
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide130.bcres" 4E55C3BB5D091F63A75246891E1BBBA84EFD2841432B878CE656F497D819166C
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide131.bcres" 0E84D20D61CA8154B862A43C4DA069EC2388DFB69C8095185E29DF0F335926F5
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide132.bcres" 00B0CA6AF3C32A2C6A8E61BFB81B91A856FC3F20F7007FE5EE1C07854D3DC53F
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide133.bcres" DE15149868C24D177282F36F7732EAA0264249B011F27C1A4D51F2A338D4FEF2
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide134.bcres" 99952CF812101600FC62444858E98F4598F806502727D1ED42F60C1072E34773
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide135.bcres" B2EFDD24426E4C8F718410ABE05892E9968FB2692A8EE91EF8C8DBB1B37E5D78
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide136.bcres" 74BF4CDBC07180AD0034334E448025855404D47A9955C27BFC1DCF0FEF22ED34
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide137.bcres" B49B9E7E05E8D0DC387E16136743F7D3A157837EE341455CEBA45BE19B57356B
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide138.bcres" 3FFD983F214256BF6C65BA1A6D6E198E7A4BF13D2A0FD1951B2B947B03ECDB9E
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide139.bcres" 89E723CA9A5C4FB05BADB9628BA64C0A06DC1761CE6AB6FBB64B14E7B0FAA508
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide140.bcres" 8F57E69A673D707FA60660B0D3BB2BDAFD8E946C0FA0BAA65537B4F73E1D26B6
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide141.bcres" 234217646AB673BC5FF5D2483B31DEE8587DD9BF50CE238262E79F838943CB61
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide142.bcres" CA775238842784F90AE3CC220AE1F44B0E16A02116F252707090266283FA155E
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide143.bcres" FCDBC0A2D2113A6A0638FDCFA00A79264CF4F2D1E3FCE55AF614050CADBA1F2F
+    goto badpatch
+end
+if not sha "$[D]/TwinGuide144.bcres" 637A9F3644E74FA69BEAA0F17A8DAEF9DE0C5FAF53225E6AADDA8B9F873B32D6
+    goto badpatch
+end
+if not sha "$[D]/TwinPow.bcres" 2B63AEC53A38AB6C34200344FD539A6E670D496CA0FF334652F98F3F6A8F8886
+    goto badpatch
+end
+if not sha "$[D]/TwinRim0.bcres" 9DD8FEB13511065FED35D13E27E31DCD7EFCC85A6A29FBFE9B61C443807B6B7B
+    goto badpatch
+end
+if not sha "$[D]/TwinRim1.bcres" 6122BA858E2A98356D98BB07D2689814353ABF7BE6E9A72A8DD379D3F2FEF465
+    goto badpatch
+end
+if not sha "$[D]/TwinRim2.bcres" 06DD91F122D91B6D896E007017647392C1B77C3DDFD6679422D0607F0E2381B7
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorAnchor.bcres" 5B24BF3E302972A5FF81FBCAE0D80ECFB6C4FCFC06A52E3B12CE1EE14EF0D268
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorChain14.bcres" 69D55B96A1091B8D04F5FCF8E2861CC6CF27B6D533ABF5AF3AD0C350608D0DD4
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorChain23.bcres" 4E83293646010245EF692A7FFB196A97B2C3164A372C4EEEA112148C2F8D6BDA
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorChain33.bcres" 1AA41F5AB7B1C07658EF34622DE931F2BC07613A5CBD3C64F2F3B1A3A711D553
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorCubeL.bcres" EEFF26632DB4729F40ABAE3E4E2AD7A553B7B2ED0830579BE781F91B64DC90CA
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorCubeS.bcres" 74F34825D5FA844D576B1BA4ECB200FD7FB58A6EE128137709C6D95A41C23BC7
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorDeckM.bcres" 16C9D636D69B137FB2A858759927D1A48F060A432C2F39CB8E471270D799F275
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorDeckS.bcres" ADC58F01F3D58C83A46E4A80A8FD88C508269D30965CFCD203AC41B91EC9DEF5
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorGearL.bcres" F261BE35E8F0F17FC9B3466CC9782F94A80B69C135905AE361C2BFBB0D6881AF
+    goto badpatch
+end
+if not sha "$[D]/TwinRotorGearS.bcres" 70B9047FCB661831ECEFBB3987B621B54013F61A8174E03092CD65CD5B790732
+    goto badpatch
+end
+if not sha "$[D]/WheelIce.bcres" 6B211B6166B1251F5B7B70A63E61152A58F2EF1518BAA9DBB78F3529A7AEFF21
+    goto badpatch
+end
+if not sha "$[D]/WiiArrowPost0.bcres" 71E35B55106496DBACB9C1E0DAAE97DEB852102F6A5A20D9AD8B71F78CE936DE
+    goto badpatch
+end
+if not sha "$[D]/WiiArrowPost1.bcres" 825932D6E91F9648486AA6717D8466CA1614B62F9E10959401311DFB722B360C
+    goto badpatch
+end
+if not sha "$[D]/WiiArrowPost2.bcres" 43B9423DE3E85989D53ABCD9FC9CE2AEEE38516A4AA2FD4D5CE1292DC6615DFA
+    goto badpatch
+end
+if not sha "$[D]/WiiArrowPost3.bcres" 21B27986213C1467066307387A7AD3C7EC3C61B7F2089EC268D1235842D0528B
+    goto badpatch
+end
+if not sha "$[D]/WiiArrowPost4.bcres" 00285066E0B3CF8C575107126393DAAA74D77B232EC34BD8FE114428DA68B833
+    goto badpatch
+end
+if not sha "$[D]/WiiArrowPost5.bcres" CC41E69EA7278766345052170F9B76723082B3FE62BE8F0567CEA37F016B17DC
+    goto badpatch
+end
+if not sha "$[D]/WiiArrowPost6.bcres" B2C0D21481E3307C08F8AE899DEB1FC67EECE8F45E2BB5FF97668301A980DE8E
+    goto badpatch
+end
+if not sha "$[D]/WiiArrowPost7.bcres" A0EA313D777D0792E94590A382714AB337F9322DCB312914AF388A242932CD4B
+    goto badpatch
+end
+if not sha "$[D]/WiiBeam0.bcres" 8D8BE5DF322279DB90642340B5DF84C31B595800D91108A44BF2AF6409D81BEB
+    goto badpatch
+end
+if not sha "$[D]/WiiBeam1.bcres" 8D8BE5DF322279DB90642340B5DF84C31B595800D91108A44BF2AF6409D81BEB
+    goto badpatch
+end
+if not sha "$[D]/WiiBerry.bcres" 943B5810551524376E05185844A4257047BBC58445CB3E571106D57B97A005EA
+    goto badpatch
+end
+if not sha "$[D]/WiiBolt.bcres" 9C2E3F212095C546773F57A3D7E9F979B6B329146EB36681A4B518BF6D3DA869
+    goto badpatch
+end
+if not sha "$[D]/WiiBoltCap.bcres" 2106EE1E97DA0CB6E658F0DB30D10E85C212B22940922AA301B0C37D3A7793B1
+    goto badpatch
+end
+if not sha "$[D]/WiiBoltStem.bcres" 157355DE66D75A8E6A85C20D3E4EBE28EB6400E9919BCF94BE3A8B4FE3C33684
+    goto badpatch
+end
+if not sha "$[D]/WiiBurrowEight.bcres" 09DF8C0BB4489E1B09227F6C1F901113D21D0F1B534F8A240E149DED97A1ED80
+    goto badpatch
+end
+if not sha "$[D]/WiiBurrowEightRim.bcres" 5193CC21B412D73073FA01938E8302F670C37ED0AFB0411D1C2D7CFA804F8DAF
+    goto badpatch
+end
+if not sha "$[D]/WiiBurrowMeadow.bcres" D335E607239658AF6F87E483B3D6F682F249C3F5B003CF3929B147700BA789A5
+    goto badpatch
+end
+if not sha "$[D]/WiiBurrowMeadowRim.bcres" 6AEA3E1E43EF0A1E67986A46B1181A3E8B83B4E9D49A6E4A06F4BC2B95AF8165
+    goto badpatch
+end
+if not sha "$[D]/WiiBurrowPipe.bcres" A1E3210B205AB25ECCB63DCB98AC68B8D5AF3A05F81F3EE98C8C9E417EFFF610
+    goto badpatch
+end
+if not sha "$[D]/WiiBurrowPipes.bcres" 73E46B7934F6268FE4887937E364D48319F3B2A4D6AEA82DA43273E7BD7176CB
+    goto badpatch
+end
+if not sha "$[D]/WiiBurrowRock.bcres" 36612D3C63BEFC60B631CD1B125EF97F660265F7A56C53CFD1FFDE86A1C309DB
+    goto badpatch
+end
+if not sha "$[D]/WiiBurrowRockFloor.bcres" BD4624FB1EB208F28A3E0017543F682C7A1E7FAF7BB318ED201BC090B7C6FBAC
+    goto badpatch
+end
+if not sha "$[D]/WiiBurrowRockRim.bcres" F7DF039AD28E51D6DFD7C2020F873825329DE9D18DECDAEA98E77BEC13165302
+    goto badpatch
+end
+if not sha "$[D]/WiiCapGreen.bcres" 56ED1C4517DC94534B19414B819BB684F2DFA8C3B0FFB54F2D53317374A45370
+    goto badpatch
+end
+if not sha "$[D]/WiiCapOrange.bcres" 0E7713A5141473C26DDB902184D27B9EFEC1FBDF9A8E16C0377CB4738FAE3671
+    goto badpatch
+end
+if not sha "$[D]/WiiCapRed.bcres" 32DA5CE50FA8C1D069CCA740B3B5DF885B1EF7C50569022546DC225B6379ED58
+    goto badpatch
+end
+if not sha "$[D]/WiiCastleBroom.bcres" 3E7DFADACDCC4DFC235011C5181E2645D097702B4523211F3DC3CA2CEA6D4835
+    goto badpatch
+end
+if not sha "$[D]/WiiCastleMage.bcres" 828B42A0F7600E5F81B723F3525152B41935C79CC7AB83A8B0A9D02C2012F2DE
+    goto badpatch
+end
+if not sha "$[D]/WiiClampEye.bcres" 7D5CDC5D3CCF41621B08D85F7DE6ABE7B0DA80A8DF5C703B908EFC8BF58BB774
+    goto badpatch
+end
+if not sha "$[D]/WiiClampLower.bcres" 8FC6387F891038FEB4AD5BF1CC5B2BDD144FE0B435F889653FCB1CE7D98A43A5
+    goto badpatch
+end
+if not sha "$[D]/WiiClampTongue.bcres" 4483E61A7ADD59BCC47EC48E34379558E0D4E63A575122F79EAD583B0CB2AAEE
+    goto badpatch
+end
+if not sha "$[D]/WiiClampUpper.bcres" 58BF903C9B12C901AA4E97A1A7A9AB47F0757FAF53D7098BEA843613528CD18C
+    goto badpatch
+end
+if not sha "$[D]/WiiCloudBlock.bcres" 740C560245195291EB4EC235B07C838C84D1E79E836205B96D86B5A7D5707B79
+    goto badpatch
+end
+if not sha "$[D]/WiiCloudEyes.bcres" 82B8BB6F7F49E527D88AB516FBACC6AD99F8D201DD2F784FB5533FFA6C87D1A4
+    goto badpatch
+end
+if not sha "$[D]/WiiCrystalL.bcres" 654B5854A4C3EA2010F1FF3E672E04ABA595CC6C1EB7860994A7020E7D2E3601
+    goto badpatch
+end
+if not sha "$[D]/WiiCrystalM.bcres" FDC30D32B1D7226C2FCBD650EDFB2C7CA52F0D0F5C3F2FB72DC049F45704489F
+    goto badpatch
+end
+if not sha "$[D]/WiiCrystalR.bcres" FDC30D32B1D7226C2FCBD650EDFB2C7CA52F0D0F5C3F2FB72DC049F45704489F
+    goto badpatch
+end
+if not sha "$[D]/WiiCrystalS.bcres" ED7EEC1BDCFA87129E8B7D76871FDEE87C9E485FA8CB3487A04ACA4281B31F40
+    goto badpatch
+end
+if not sha "$[D]/WiiFloe00.bcres" 5128695DCD1A07F5A2FCB653E4331A20FD578D8291B32DFDAFB5866225290D6A
+    goto badpatch
+end
+if not sha "$[D]/WiiFloe02.bcres" 5446683DDA1510BEEF1E69F2C6A4D5B34ADB80C1984753622206F7D515224BED
+    goto badpatch
+end
+if not sha "$[D]/WiiFloe04.bcres" 5B9A93F83E02392BB932408CDD68C7381ED70963937FC7F82E4380D300824CCD
+    goto badpatch
+end
+if not sha "$[D]/WiiFloe05.bcres" AE0BAEEC8C2B9BC4567C1A5B8315922382094C5BA63C20809194F4BEC442DA67
+    goto badpatch
+end
+if not sha "$[D]/WiiFloe06.bcres" F68D3F353207B8075CDA8DA9062B5586BE85C6919D9B1C113E36D7313075C110
+    goto badpatch
+end
+if not sha "$[D]/WiiFloe07.bcres" 37B486026FD2D910AE65ADF51EBCDEE872A0BD656B31FC149C826A01B9D4ACCA
+    goto badpatch
+end
+if not sha "$[D]/WiiFloe10.bcres" 5E7630FD3A2D3C5E3F622971A5F9B634E40FF5B935F5F43A65E425A2176D9DB5
+    goto badpatch
+end
+if not sha "$[D]/WiiHeavy.bcres" 98DD0117BA471F3DB92BD4C6E858603C8CE1ADA45F64B1C3C1F7B143ED8D8314
+    goto badpatch
+end
+if not sha "$[D]/WiiHillCave.bcres" 502DB22423E7E9DDAFEB01E764C5BC860B45AB89A4479035AE6B6A67E34EABA8
+    goto badpatch
+end
+if not sha "$[D]/WiiHillL.bcres" 58DEAAD14405BC25B2943339A44486F1C797A81AE7B4F49705EEBCF586FBBD31
+    goto badpatch
+end
+if not sha "$[D]/WiiHillLavaL.bcres" E2CA35A63BA8DEB14BC9D444C2343385B0AFAC631048582C14FDAB28093CB887
+    goto badpatch
+end
+if not sha "$[D]/WiiHillLavaLBase.bcres" 34592FAD65A73DA1F038C405DE587D6D3031124D3C5BEFF5FD390BBAF0C9210F
+    goto badpatch
+end
+if not sha "$[D]/WiiHillLavaM.bcres" 5DAAFC50834029897F25588CC1F9CA7A020362971F240D20E9D0F5DC243917AF
+    goto badpatch
+end
+if not sha "$[D]/WiiHillLavaMBase.bcres" 881D176841E71D2BA032033823F4F84B51BF2092885315DDCC02A6EAB222688E
+    goto badpatch
+end
+if not sha "$[D]/WiiHillLavaS.bcres" EFBD0127E5FF034C69953EB36FFBAF514272BF52718DB6908565877275970E8A
+    goto badpatch
+end
+if not sha "$[D]/WiiHillLavaSBase.bcres" B52964CD6810110138C93FFB856F4F9A5004892E66ECBB7A19263C3251740FDE
+    goto badpatch
+end
+if not sha "$[D]/WiiHillM.bcres" 5B23EB81CE7606F32A266C8E400B1484E0AE89925CAE1504612F579F309527C8
+    goto badpatch
+end
+if not sha "$[D]/WiiHillS.bcres" D325B2AC8F91FD1E050A4B603FE16F2DD36C1F675E407E4B10A903FCE866AD13
+    goto badpatch
+end
+if not sha "$[D]/WiiHillTest.bcres" 1E2B90244DF0ABD8AFDC923E8F4B3049213C6ED7DCAC70DB14D31BE13E72D7DA
+    goto badpatch
+end
+if not sha "$[D]/WiiIceSpire0.bcres" ABFB82720582425488303721DAAB8DEDF9506B8941A26B6DC0FE55A79271F93D
+    goto badpatch
+end
+if not sha "$[D]/WiiIceSpire1.bcres" 9906B059C2976D1A3B870F63AC97E18DF13F794BC8C8EB82810DB88379845503
+    goto badpatch
+end
+if not sha "$[D]/WiiIceSpire2.bcres" 51CC20B92E1EB68230025B1829BC4A389014BC909CF93210E98B29AA4F9C12D0
+    goto badpatch
+end
+if not sha "$[D]/WiiIceSpire3.bcres" 33E54645BEB9F82FE868EBD609D69E206F407D9915F36D3CE06E69E47D95E081
+    goto badpatch
+end
+if not sha "$[D]/WiiIceSpire4.bcres" D0CB16220289FB6F69A241CC86AF763F7F4E217611701239B120DD7EFC75986D
+    goto badpatch
+end
+if not sha "$[D]/WiiIceSpire5.bcres" 221017F7A58D94ADFF836197E027E6E19AE87565462910233AAF9657EBFBE1CA
+    goto badpatch
+end
+if not sha "$[D]/WiiIceTrain.bcres" F168706D829E7D94856B42BA047771F0EBF9252F1C0CB2624AFC0B6301D9DAC0
+    goto badpatch
+end
+if not sha "$[D]/WiiLarryBlockL.bcres" 97E83A12BE72741F1A0A124C6A86576175D8A5292780654180B1B3E7FC31A1F5
+    goto badpatch
+end
+if not sha "$[D]/WiiLarryBlockM.bcres" 08471D2247C75C42FAB9460991B6FF61BBA74ECDE111DC8565E01171051797A0
+    goto badpatch
+end
+if not sha "$[D]/WiiLavaJet.bcres" B33D687E55864DF462942FB94F23BA71A8AC3A8CFF729D2B4C86DF7FAC59A344
+    goto badpatch
+end
+if not sha "$[D]/WiiMarchA.bcres" CEA7F50523B13FBDE916A4124E193D92C17D9AAD640789E4CF259B101D121ECD
+    goto badpatch
+end
+if not sha "$[D]/WiiMarchB.bcres" 2509C5CC78111E64F8E400AA644F1FFCC06A560C8BA2F75923F05AFB8C034A8D
+    goto badpatch
+end
+if not sha "$[D]/WiiMarchC.bcres" 2509C5CC78111E64F8E400AA644F1FFCC06A560C8BA2F75923F05AFB8C034A8D
+    goto badpatch
+end
+if not sha "$[D]/WiiMarchD.bcres" 2509C5CC78111E64F8E400AA644F1FFCC06A560C8BA2F75923F05AFB8C034A8D
+    goto badpatch
+end
+if not sha "$[D]/WiiPipeTop0.bcres" 95815008C2D733816B0B76F883D66D2EA2950CD2AD033B9E2E85A516876C89E7
+    goto badpatch
+end
+if not sha "$[D]/WiiPipeTop1.bcres" 39F533EBFF90ADB16DB60726A9B49C5887E1BFC6BAAE3CECF27A0428EF9A04C4
+    goto badpatch
+end
+if not sha "$[D]/WiiPipeTop2.bcres" 94E2350DE4D0939568C907805145AB0DDB6D0982D73A30215098645162765D57
+    goto badpatch
+end
+if not sha "$[D]/WiiPipeTop3.bcres" 77438D0D036135313EDB937EE1B7C6ABB6E38FE093A7472ECE2552918B6E264F
+    goto badpatch
+end
+if not sha "$[D]/WiiPipeTube0.bcres" 8FEDD1B320CA380F50CEB08B5AAE16B9023301815A5EC09E393102FDC4C359D1
+    goto badpatch
+end
+if not sha "$[D]/WiiPipeTube1.bcres" 7064DAFB709DA227A6D2079104F88F09EB68D0C2DFD0563B21636E6C328E8A17
+    goto badpatch
+end
+if not sha "$[D]/WiiPipeTube2.bcres" 06D14FB46688A9C1EBCE96AC1537750C054A6DB9CE60F5F06E00A6A6FB234089
+    goto badpatch
+end
+if not sha "$[D]/WiiPipeTube3.bcres" 4D1A2012E5F56FB6F9E953BE0B307CE5A43D8FD7792294DE417DB55044D66F1E
+    goto badpatch
+end
+if not sha "$[D]/WiiPrize.bcres" 7658205D25069B5CD5BCFEE0E328298FDAD38F7E3C3DF483B54D660B3B78CD4E
+    goto badpatch
+end
+if not sha "$[D]/WiiRay.bcres" 3D228C738568E720E2D64A2ED68E3EC5EB8148B5C261478A0E4603CBE8759691
+    goto badpatch
+end
+if not sha "$[D]/WiiSanboB.bcres" DA1C24240DDE8B55B3517C58F8F9FE48DCAE358964428B1AC24AA2211D3DFFA7
+    goto badpatch
+end
+if not sha "$[D]/WiiSanboH.bcres" 50C0C0AE143BA535857391F32A865EABE03AA4294C1CC788852DBBD95C28BA7E
+    goto badpatch
+end
+if not sha "$[D]/WiiSanboOB.bcres" 32D8B6428BFC7F270CD0366241B16099FFD7B5CEFB43D62E0483130F555D263F
+    goto badpatch
+end
+if not sha "$[D]/WiiSanboOH.bcres" F551910BD419F9E8D8BB06A35F74DFF050D1F12BB1F3798A087D0820806BADB4
+    goto badpatch
+end
+if not sha "$[D]/WiiSand.bcres" B65421B4B7AE7A30C89C4C87F8C1ABCBFE452D88CA4F83A8B64AD178CE25E699
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub00.bcres" F5C231D2F6AF52D669BCF246B312E4A5879417034B9994BB4E7F36006F287E42
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub01.bcres" CC4F3D2FB1D5F21BF0579B43FA3D985F7962A951C3146D033E2DB4E8F1EC708C
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub10.bcres" C4630716AB3A572649C61834C59483CC8B8F2C5BFB4A3BC6E42B5AA514403963
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub11.bcres" 0FB5D0E77D787C7142B9271CA3489E40170A249CD0FEA3133660F15A0670BBA6
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub20.bcres" B9FB49D54605EA673E78CE36477C28F9FC9CF2703E7CAA46B8B86DF3B3869358
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub21.bcres" 5FC8F8874FE5EF5AAB7F219117EFCE0D82B76F6581DFC01D48B72B801BE5DBE7
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub30.bcres" E35671D57F39BD34DAFEDF15AD63D768806BA18E28E6815230F8358F7A45C312
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub31.bcres" DE0C35CEB9CC07DF8756770CDFD58FE211D63CDCE231D6F2BC6999582C81FA79
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub40.bcres" 1B0CA1D3EAA3D2B8332B38E84037DBD375EA644AF411C33AE61FA7B7003B5979
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub41.bcres" 7308A5E7FC08A6FAA7FBD7F46275D99B5E98994221DC7C73937E17216A03293F
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub50.bcres" D207752ADCF052045DFE7B5D9DDADD0053904836BBBE32651F2B561357AE236E
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub51.bcres" EE6570947BF8D74E12ECD5B197810984535C55B31CE82A60C98A88CBE8B225E6
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub60.bcres" 315E48B349A783AAA028097449515F98FF5DA802B60248418A8EA5B5E146EB97
+    goto badpatch
+end
+if not sha "$[D]/WiiShrub61.bcres" 907A07CCF92ABFB0BD75F8195A1CF1901E3D0E1E64F2AC418174F3889297C22F
+    goto badpatch
+end
+if not sha "$[D]/WiiTower0407.bcres" 2C45AF3F6688615738F7F05020A3AC3CAA70DD2394E5000B27ECE7E03D92E6B1
+    goto badpatch
+end
+if not sha "$[D]/WiiTower0416.bcres" BDA2792118276C5300C11EE05036C07E5AFCDAEC367B843CDB7F6C1E4E48A7BD
+    goto badpatch
+end
+if not sha "$[D]/WiiTower0502.bcres" 7DEE361C9AF2C9ABF54604BC58CD12DB47BCEB00E30FA0B07CF123BBDA6D3557
+    goto badpatch
+end
+if not sha "$[D]/WiiTower0702.bcres" 8EC242B4AAEB6313CF50F71665BD4A1AFFF76DEC534F8EB4651A854307ED7C1A
+    goto badpatch
+end
+if not sha "$[D]/WiiTower0703.bcres" F5AFE2524F2A6B18FAD38780072C91C4616E0ADB5CAE401DBAD09807D244471B
+    goto badpatch
+end
+if not sha "$[D]/WiiTower0705.bcres" 91AC4CD7D464F9A667C8970F42A6E9AF84C5B11395B61CE2BCF000B9FA621235
+    goto badpatch
+end
+if not sha "$[D]/WiiTower0706.bcres" F78497B5B06907236EB83D7F615D157C6135DFD72988E18A51083F9E2D2E7A13
+    goto badpatch
+end
+if not sha "$[D]/WiiTower0803.bcres" 35F20653F522F1DE0B70D5B69CF82916A647713536EC0D1D8F4DC139694D2215
+    goto badpatch
+end
+if not sha "$[D]/WiiTower1002.bcres" F166C5B4DAAC876DF74AAC2D785311843131363DD234911CDFF168ED34307A7E
+    goto badpatch
+end
+if not sha "$[D]/WiiTower1003.bcres" ED69D466B39B786C753B2038A263C3ED964AF37974F6BFB16E11E08559B7219A
+    goto badpatch
+end
+if not sha "$[D]/WiiTower1302.bcres" E6E9AC21E884027C7A9E4C25CF05280E174BE090ACD808E81DF24B87626A183C
+    goto badpatch
+end
+if not sha "$[D]/WiiWakame.bcres" 29869C8AACF0678DAE439D06D5AEA46F0AC595A719207CDDD696BF38833BE4F2
+    goto badpatch
+end
+if not sha "$[D]/WiiWing.bcres" 4BA2A4FA62A102447782134C1EC0609BD0C5DFA0B3A8E885D8F882F5C12DFC98
+    goto badpatch
+end
+if not sha "$[D]/WiiYashiA.bcres" C08332D1B6DF79C82DCA265A7ED619EBB0FAD45CA34143A9ED94784B82239021
+    goto badpatch
+end
+if not sha "$[D]/WiiYashiB.bcres" F83AF0B37514B416604BA0F9E9D9AFEEF7136054E34F12E636716C198B614A04
+    goto badpatch
+end
+if not sha "$[D]/WiiYashiC.bcres" B4B41E3329C830A2CDF32489158D27E88C3CAC3514BC4F55EF355DE4E8EF5D5F
+    goto badpatch
+end
+if not sha "$[D]/WiiYashiD.bcres" 841092D52470776A2241E91934E7FE1AF4A5CCC99D270BEE40ACABB465513E92
+    goto badpatch
+end
+if not sha "$[D]/WiiYoshi.bcres" 16ADC5CF27D63F5DE072B9A6436A36ADA3892AC9E712FD9D1B07D8A962AB7320
+    goto badpatch
+end
+set D "$[NEW]/romfs/Model/Map_obj"
+if not sha "$[D]/WiiReefFull.bcres" FA86B5C899049C9A2D37C6613AA1A5101DB32969F8EC8054D70D9E055E9E2F78
+    goto badpatch
+end
+if not sha "$[D]/WiiReefHalf.bcres" 850BB5033424532B1D182C3EEA04EFB2EA17C10CD6698D505DBF420ED3ED9191
+    goto badpatch
+end
+set D "$[NEW]/romfs/Model/Player"
+if not sha "$[D]/Luigi.bcres" EABFFBA8085FF314536F21261E53251D9DD479F8360A538D4BE5C6AB216D4570
+    goto badpatch
+end
+if not sha "$[D]/Mario.bcres" 50D4247EF206909EAF4A0684251228CC023D48CAC15ECB7DD5A91D6D9CF0DD57
+    goto badpatch
+end
+set D "$[NEW]/romfs/Sound"
+if not sha "$[D]/BigRedSound.bcsar" 7EDEB3B24D5F9A08D8240126C8D45E757D2EDF1058F32105D78152CB0B2757E3
+    goto badpatch
+end
+set D "$[NEW]/romfs/Sound/Twin"
+if not sha "$[D]/A07.bcstm" B52F2825788747AA36B4654D3514FC9D00271BDAB72F1C9D95E32BE15824F0BD
+    goto badpatch
+end
+if not sha "$[D]/A46.bcstm" 710EB8A20EB01B8392FAF37BA8026304A0E456AE74B26B9133250709BC2311C5
+    goto badpatch
+end
+if not sha "$[D]/C01.bcstm" AAC5BFC961043B59EE57F8CF64CAA04D8BFD7A95B677EA095962A8398700F6DC
+    goto badpatch
+end
+if not sha "$[D]/C02.bcstm" 3A9740A922212B7589F2202D9F4423F33B93E18C47841C9A0C44B4E4EAA28E03
+    goto badpatch
+end
+if not sha "$[D]/C03.bcstm" B5D104381D34C1717D2CD0BEA6FDE53BE030C2757D926AFC632317319465850C
+    goto badpatch
+end
+if not sha "$[D]/C04.bcstm" 89FB0F30485326401ADF5F8E393A8F17A100B6E1F765327859D69E56820DD729
+    goto badpatch
+end
+if not sha "$[D]/C05.bcstm" 48ADB243E99B8C26F3DE12A4074F4799EF0BFF310D9750A400A2E2E050D228FF
+    goto badpatch
+end
+if not sha "$[D]/C06.bcstm" 58E1F883B05E6DF9B7DCB75B4E0CA8B39E753B22253D3868739960EEA4A8E2B6
+    goto badpatch
+end
+if not sha "$[D]/C07.bcstm" 76C8579EBB1E499111127DB5CE37888EBC895BF82D6255A7CF4D20FBC7AE284D
+    goto badpatch
+end
+if not sha "$[D]/C08.bcstm" E2E9FEDC67B40D32CB5B7432782C8E462B39E91F97DE20616BF4C7C36235B8D7
+    goto badpatch
+end
+if not sha "$[D]/C17.bcstm" 5A256C3BC2910C9CD9910EA5E9028B4AF199270410E646E33BA54F8271C2CADE
+    goto badpatch
+end
+if not sha "$[D]/C18.bcstm" D2180430CC38B4C5958E698F7599EE8EE20FF2A4FDEF64A40F1E60941F3DE90B
+    goto badpatch
+end
+if not sha "$[D]/C19.bcstm" 158253869D0F631A3BAB00267BD2B145FAD7C3007513F04218B46582C0FA3CCF
+    goto badpatch
+end
+if not sha "$[D]/C1A.bcstm" 53FB2E7DBDBC2D85CBCE9D22649B913C81CAEA1EE71789F40F59E214ECB17C40
+    goto badpatch
+end
+if not sha "$[D]/C1B.bcstm" 2E9D9D75390F16F0B8E34C5132EC7534F9CC509C05133B7FBE0F54C6C6196888
+    goto badpatch
+end
+if not sha "$[D]/C1C.bcstm" FCB59D98510D661A53A0B3224B374C630B0724D13D89740CBF75020E6D3DA5E0
+    goto badpatch
+end
+if not sha "$[D]/C1F.bcstm" C5F2C5464C33105F92490BB408CD7AE9415F840AD0C3619B06C962C67DBF2589
+    goto badpatch
+end
+if not sha "$[D]/C20.bcstm" D79AD4755697CBE1F8312172B9E4A6582155C826C1BD830383C2AC9E2D8429BC
+    goto badpatch
+end
+if not sha "$[D]/C21.bcstm" D8C846F9350C5F14049D7FFC532953726AC15AB52E5E4A28AC80DD83A65232ED
+    goto badpatch
+end
+if not sha "$[D]/C22.bcstm" CB1E3DD5AAA96FB31E88337A97379785D755B31A125973EF375B48FE05E8E04E
+    goto badpatch
+end
+if not sha "$[D]/C2D.bcstm" DCC3C1DE5E63EF4B56F542E9FA12EB8A7D6A5351AF7B7EF25BBB544BCA4BE16E
+    goto badpatch
+end
+if not sha "$[D]/C2E.bcstm" 8AB850A79845C80F6CA3D143B5DF5181C0A5EEF29059700CFB46093C882D6B19
+    goto badpatch
+end
+if not sha "$[D]/C2F.bcstm" 81790F6032AFF1523561986E4EDFFB7F38955FEEE046809CDE696D8CEC6B4020
+    goto badpatch
+end
+if not sha "$[D]/C32.bcstm" 95AC54DE04EC9A52440370649DB1CAC7CE8F2B6FF9D34FE35DFCB74483842864
+    goto badpatch
+end
+if not sha "$[D]/C3E.bcstm" 8C18A05442A74D365A7CCFA223581894664EBF0FADF482985E8E305896785DA8
+    goto badpatch
+end
+if not sha "$[D]/C3F.bcstm" 60E41F78D3D33C0BE99A18F32FF5E6EC722A57A7F6B5AB0D1C6EDE46BA834056
+    goto badpatch
+end
+if not sha "$[D]/C42.bcstm" 18EDFEEC328A7DF76708368C39D56C6464025795068D4520A3FE448866A025E0
+    goto badpatch
+end
+if not sha "$[D]/C43.bcstm" B6529F4BCC5BF2186FF97A5F420E52ED20C527CFC82B9CC30B1AC33BC39A2CDB
+    goto badpatch
+end
+if not sha "$[D]/C44.bcstm" 8204F3DCC0BBC2B3B7D62BBBC8423383BA2616D132511E4E209FAB31CDF43F10
+    goto badpatch
+end
+if not sha "$[D]/C45.bcstm" A0249CE433F9C4CB512413AB96F881A2B8600D4E9BD4A8C1AEF979E82EFE03F0
+    goto badpatch
+end
+if not sha "$[D]/C46.bcstm" A618D39511976499E6593A76321734ED29BEE9207CAE3C5857E7A3F01BE419CE
+    goto badpatch
+end
+if not sha "$[D]/C47.bcstm" 34082279B3075F35BB4CBB98266F424984143D2D7DDBCDC6151809F0CC1D199D
+    goto badpatch
+end
+if not sha "$[D]/C4A.bcstm" CF2166F7A4C7C2F214E4BC13D1770EF1FA4E5CABD36060B90C14F8CF5E1E4151
+    goto badpatch
+end
+if not sha "$[D]/C4B.bcstm" BF1FD4437602A9ADE2E8934A93A507B7BEE1ED1E80227A58E44ED2DA4763A9BF
+    goto badpatch
+end
+if not sha "$[D]/C52.bcstm" 5149B5276F5C1ECB2A4F99C5FB36900C703644214C7A91B35B45C3B99FE77A9D
+    goto badpatch
+end
+if not sha "$[D]/C53.bcstm" CCA7C2ED83A46A2919ED1923D2238CA8D2EB76B69AC5831050C28B1A08C8CF53
+    goto badpatch
+end
+if not sha "$[D]/C5B.bcstm" 242E7EF56BC38A5945E4D691393F43D457D9BA4EF7BAEEBAAAB2732FCC67937C
+    goto badpatch
+end
+if not sha "$[D]/C5C.bcstm" 7256BA7A9C120B4036F6EA2F7FFD2A5100C1CCCE0DCF59B772EA64B36E8A9329
+    goto badpatch
+end
+if not sha "$[D]/P01.bcstm" 67076873615B5C4115E0ED86EF4920F1ECCF35CCA412D9CF5778CD01C9DB0C69
+    goto badpatch
+end
+set D "$[NEW]/romfs/Sound/TwinStory"
+if not sha "$[D]/Opening.bcstm" 7C1C24F42AF8156E779A3D75150900088C77A9B6B8F0F509BEB1E5FF27C4CB23
+    goto badpatch
+end
+set D "$[NEW]/romfs/Unit"
+if not sha "$[D]/M_WC00.sarc" B9DAE5A1FAE567B1A235E7035B66D8114D33FA36AFE0FB6AB92F22A1694A90A3
+    goto badpatch
+end
+if not sha "$[D]/M_WC02.sarc" 81FD00352185E4772908A3D7AF5F54127731D371FCE61E585C150A5C4E1FE7B4
+    goto badpatch
+end
+if not sha "$[D]/M_WC13.sarc" 651AB3C295D738FAE31BB009ADB5C05ADF6F27E1D4F16C6434C0B12BADAB30F8
+    goto badpatch
+end
+if not sha "$[D]/M_WC17.sarc" 1409DCD0390577AA0F9D08E875258473ACA8A63DFC8687FE0BC4046F81A21058
+    goto badpatch
+end
+if not sha "$[D]/M_WC22.sarc" 192FE9F66EB7E61F8D29F8DC6EC90BE359F7292FDE9B4400DAE8926BCF622526
+    goto badpatch
+end
+if not sha "$[D]/M_WC25.sarc" 308BC79F3B4B63A766094615805ADD139510828284CF1A8F93F89AECF2469FC8
+    goto badpatch
+end
+if not sha "$[D]/M_WC26.sarc" 1BCA3110C953CADF365FD7ECAB81E04C070D5EFBB2CC7B5E4A79A3E0DE200EC3
+    goto badpatch
+end
+if not sha "$[D]/M_WC27.sarc" A1FC64D5CD3E3833A5F39F5B43ED388624DDF83C4369B2F8E72C18686D2EFD2C
+    goto badpatch
+end
+if not sha "$[D]/M_WC28.sarc" EFAAB002FC9CE43AB39645132CDC910C547F066707355AB1B6B07069463F852C
+    goto badpatch
+end
+if not sha "$[D]/S1_WC41.sarc" 7A9F2BD059974F41BC028D785E20A83BDA9B437006B3AE09CC56DE286064E0F1
+    goto badpatch
+end
+if not sha "$[D]/S1_WC52.sarc" F75AB5A8EBAED2413CF3D694D3AA564BA40AA784F9BD136639179BD6C858C90A
+    goto badpatch
+end
+if not sha "$[D]/S1_WC55.sarc" 66F2940544B772F8DC2B05DB38638C654A69BA95D6FF74E325D83D544E5400AF
+    goto badpatch
+end
+if not sha "$[D]/S2_WC59.sarc" CC69D5BA79C35468F12DCD5CE37277D2ADCEE02E4043924B6B4BAA63C9B59220
+    goto badpatch
+end
+if not isdir "0:/luma/titles"
+    if not mkdir "0:/luma/titles"
+        goto conflict
+    end
+end
+if exist "$[DEST]"
+    goto conflict
+end
+if not mv -n "$[NEW]" "$[DEST]"
+    goto conflict
+end
+rm -o -s "$[WORK]"
+echo "World 1 installed!\nEnable game patching in Luma3DS.\nOpen Gold and choose Wii Save."
+goto done
+@occupied
+echo "Gold already has a Luma folder.\nBack it up and move it aside first.\nNo files replaced."
+goto done
+@collision
+echo "Temporary folder already exists.\nRun the script again."
+goto done
+@unsupported
+echo "USA digital Gold was not found.\nCheck your installed game."
+goto done
+@damaged
+echo "Missing or damaged patch.\nDownload all parts and try again."
+goto done
+@space
+echo "Could not create a folder.\nCheck the SD card and free space."
+goto done
+@unmount
+imgumount
+@badsource
+echo "Could not verify the game files.\nCheck USA Gold and SD free space."
+goto cleanup
+@badpatch
+echo "Patch or output check failed.\nNo overlay was installed."
+goto cleanup
+@conflict
+echo "Could not activate the overlay.\nCheck SD space and other mods."
+@cleanup
+rm -o -s "$[WORK]"
+@done
+# End of installer. Original game material belongs to its respective owners.
+# MIT License
+#
+# Copyright (c) 2026 lerouxarvelo-alt and contributors
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+# MIT License
+#
+# Copyright (c) 2025 Gimzie
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.

@@ -1,0 +1,10 @@
+{
+  "id": "map-audio",
+  "description": "Play route, surface, house and switch sounds on the map.",
+  "requires": [
+    "ambient"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

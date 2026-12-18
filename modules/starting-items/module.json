@@ -1,0 +1,10 @@
+{
+  "id": "starting-items",
+  "description": "Optional demo pickups at the 1-1 front entrance only. Independent of the Any Item menu.",
+  "requires": [
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

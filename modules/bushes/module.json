@@ -1,0 +1,16 @@
+{
+  "id": "bushes",
+  "description": "Place both swaying leaf groups of each fruit bush behind the berries.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiShrub*.bcres"
+  ],
+  "hooks": []
+}

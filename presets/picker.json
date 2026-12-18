@@ -1,0 +1,6 @@
+{
+  "description": "Touch picker for the native forms and Star.",
+  "features": [
+    "picker"
+  ]
+}

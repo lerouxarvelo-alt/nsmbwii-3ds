@@ -1,0 +1,13 @@
+{
+  "id": "thaw",
+  "description": "Melt frozen coins and Munchers on the ice course.",
+  "requires": [
+    "terrain",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [],
+  "hooks": []
+}

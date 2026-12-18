@@ -1,0 +1,14 @@
+{
+  "id": "mist",
+  "description": "Animate light cloud banks in their original course locations.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [],
+  "hooks": []
+}

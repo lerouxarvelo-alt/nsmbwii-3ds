@@ -1,0 +1,12 @@
+{
+  "id": "terrain",
+  "description": "Slope physics and tilt-platform controls.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x001e8a5c"
+  ]
+}

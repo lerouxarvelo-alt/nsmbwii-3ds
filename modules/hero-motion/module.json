@@ -1,0 +1,10 @@
+{
+  "id": "hero-motion",
+  "description": "Display the walking, jumping, idle and costume poses on both map avatars.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

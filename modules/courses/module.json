@@ -1,0 +1,17 @@
+{
+  "id": "courses",
+  "description": "Compile numbered Wii courses, tile sets and switch variants.",
+  "requires": [],
+  "inputs": [
+    "stage",
+    "romfs"
+  ],
+  "files": [
+    "Course/W*.sarc",
+    "Course/X*.sarc",
+    "Unit/M_WC*.sarc",
+    "Unit/S1_WC*.sarc",
+    "Unit/S2_WC*.sarc"
+  ],
+  "hooks": []
+}

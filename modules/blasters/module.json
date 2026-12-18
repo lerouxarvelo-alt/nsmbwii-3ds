@@ -1,0 +1,14 @@
+{
+  "id": "blasters",
+  "description": "Activate moving Bill Blasters in the original 3DS launcher controller.",
+  "requires": [
+    "terrain",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x0025b908",
+    "0x0025c940"
+  ]
+}

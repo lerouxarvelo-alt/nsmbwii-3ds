@@ -1,0 +1,16 @@
+{
+  "id": "ice-snake",
+  "description": "Moving ice platforms with a warning and a tipping tail.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiIceTrain*.bcres"
+  ],
+  "hooks": []
+}

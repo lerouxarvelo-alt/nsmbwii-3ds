@@ -1,0 +1,13 @@
+{
+  "id": "ambient",
+  "description": "Additional sound cues for the map, encounters and environment.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "rsar"
+  ],
+  "files": [],
+  "hooks": []
+}

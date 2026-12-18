@@ -1,0 +1,12 @@
+{
+  "id": "larry-shell",
+  "description": "Use the first tower shell speed, turns and recovery timing.",
+  "requires": [
+    "towers"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x003b8b68"
+  ]
+}

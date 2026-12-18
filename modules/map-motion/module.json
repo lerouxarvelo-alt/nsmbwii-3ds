@@ -1,0 +1,11 @@
+{
+  "id": "map-motion",
+  "description": "Animate castle doors, flags, ships and the final bridge.",
+  "requires": [
+    "events",
+    "unlocks"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

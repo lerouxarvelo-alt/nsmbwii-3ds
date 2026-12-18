@@ -1,0 +1,16 @@
+{
+  "id": "rescue",
+  "description": "Gather eight balloons in an ambush and free a friend from a chest.",
+  "requires": [
+    "events",
+    "stock",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/Rescue*.bcres"
+  ],
+  "hooks": []
+}

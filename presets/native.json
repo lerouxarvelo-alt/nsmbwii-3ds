@@ -1,0 +1,7 @@
+{
+  "description": "Two independent mechanics for the original game.",
+  "features": [
+    "picker",
+    "spin"
+  ]
+}

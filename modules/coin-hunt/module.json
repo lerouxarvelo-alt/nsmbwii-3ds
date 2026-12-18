@@ -1,0 +1,10 @@
+{
+  "id": "coin-hunt",
+  "description": "Five single-player Coin Battle courses with independent bests and Star Coins.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

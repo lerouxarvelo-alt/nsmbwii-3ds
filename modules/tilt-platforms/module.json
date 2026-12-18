@@ -1,0 +1,22 @@
+{
+  "id": "tilt-platforms",
+  "description": "Hit a control block in 7-4. Tap Up or Down to send platforms to the other end.",
+  "requires": [
+    "remote-lifts",
+    "guide-rails"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/TwinDeck.bcres",
+    "Model/Item/TwinDial*.bcres",
+    "Model/Item/TwinButton*.bcres",
+    "Model/Item/TwinRim*.bcres",
+    "Model/Item/TwinEmblem*.bcres"
+  ],
+  "hooks": [
+    "0x0029afac",
+    "0x0029b160"
+  ]
+}

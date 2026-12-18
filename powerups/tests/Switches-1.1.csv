@@ -1,0 +1,91 @@
+Trial,Start,Requested,Power ID,Form ID,Rendered power ID,Rendered form ID,Frames after tap,Verified both ends
+1,Propeller,Gold,6,0,6,0,75,Pass
+2,Gold,Mega,5,0,5,0,135,Pass
+3,Mega,Gold,6,0,6,0,135,Pass
+4,Gold,Invincibility Leaf,7,0,7,0,75,Pass
+5,Invincibility Leaf,Gold,6,0,6,0,75,Pass
+6,Gold,Super Leaf,4,0,4,0,75,Pass
+7,Super Leaf,Gold,6,0,6,0,75,Pass
+8,Gold,Mini,3,0,3,0,75,Pass
+9,Mini,Gold,6,0,6,0,75,Pass
+10,Gold,Penguin,2,2,2,2,75,Pass
+11,Penguin,Gold,6,0,6,0,75,Pass
+12,Gold,Propeller,2,3,2,3,75,Pass
+13,Propeller,Mega,5,0,5,0,135,Pass
+14,Mega,Invincibility Leaf,7,0,7,0,135,Pass
+15,Invincibility Leaf,Mega,5,0,5,0,135,Pass
+16,Mega,Super Leaf,4,0,4,0,135,Pass
+17,Super Leaf,Mega,5,0,5,0,135,Pass
+18,Mega,Mini,3,0,3,0,135,Pass
+19,Mini,Mega,5,0,5,0,135,Pass
+20,Mega,Penguin,2,2,2,2,135,Pass
+21,Penguin,Mega,5,0,5,0,135,Pass
+22,Mega,Propeller,2,3,2,3,135,Pass
+23,Propeller,Invincibility Leaf,7,0,7,0,75,Pass
+24,Invincibility Leaf,Super Leaf,4,0,4,0,75,Pass
+25,Super Leaf,Invincibility Leaf,7,0,7,0,75,Pass
+26,Invincibility Leaf,Mini,3,0,3,0,75,Pass
+27,Mini,Invincibility Leaf,7,0,7,0,75,Pass
+28,Invincibility Leaf,Penguin,2,2,2,2,75,Pass
+29,Penguin,Invincibility Leaf,7,0,7,0,75,Pass
+30,Invincibility Leaf,Propeller,2,3,2,3,75,Pass
+31,Propeller,Super Leaf,4,0,4,0,75,Pass
+32,Super Leaf,Mini,3,0,3,0,75,Pass
+33,Mini,Super Leaf,4,0,4,0,75,Pass
+34,Super Leaf,Penguin,2,2,2,2,75,Pass
+35,Penguin,Super Leaf,4,0,4,0,75,Pass
+36,Super Leaf,Propeller,2,3,2,3,75,Pass
+37,Propeller,Mini,3,0,3,0,75,Pass
+38,Mini,Penguin,2,2,2,2,75,Pass
+39,Penguin,Mini,3,0,3,0,75,Pass
+40,Mini,Propeller,2,3,2,3,75,Pass
+41,Propeller,Penguin,2,2,2,2,75,Pass
+42,Penguin,Propeller,2,3,2,3,75,Pass
+43,Propeller,Fire,2,0,2,0,75,Pass
+44,Fire,Gold,6,0,6,0,75,Pass
+45,Gold,Fire,2,0,2,0,75,Pass
+46,Fire,Mega,5,0,5,0,135,Pass
+47,Mega,Fire,2,0,2,0,135,Pass
+48,Fire,Invincibility Leaf,7,0,7,0,75,Pass
+49,Invincibility Leaf,Fire,2,0,2,0,75,Pass
+50,Fire,Super Leaf,4,0,4,0,75,Pass
+51,Super Leaf,Fire,2,0,2,0,75,Pass
+52,Fire,Mini,3,0,3,0,75,Pass
+53,Mini,Fire,2,0,2,0,75,Pass
+54,Fire,Penguin,2,2,2,2,75,Pass
+55,Penguin,Fire,2,0,2,0,75,Pass
+56,Fire,Propeller,2,3,2,3,75,Pass
+57,Propeller,Ice,2,1,2,1,75,Pass
+58,Ice,Gold,6,0,6,0,75,Pass
+59,Gold,Ice,2,1,2,1,75,Pass
+60,Ice,Mega,5,0,5,0,135,Pass
+61,Mega,Ice,2,1,2,1,135,Pass
+62,Ice,Invincibility Leaf,7,0,7,0,75,Pass
+63,Invincibility Leaf,Ice,2,1,2,1,75,Pass
+64,Ice,Super Leaf,4,0,4,0,75,Pass
+65,Super Leaf,Ice,2,1,2,1,75,Pass
+66,Ice,Mini,3,0,3,0,75,Pass
+67,Mini,Ice,2,1,2,1,75,Pass
+68,Ice,Penguin,2,2,2,2,75,Pass
+69,Penguin,Ice,2,1,2,1,75,Pass
+70,Ice,Propeller,2,3,2,3,75,Pass
+71,Propeller,Super,1,0,1,0,75,Pass
+72,Super,Gold,6,0,6,0,75,Pass
+73,Gold,Super,1,0,1,0,75,Pass
+74,Super,Mega,5,0,5,0,135,Pass
+75,Mega,Super,1,0,1,0,135,Pass
+76,Super,Invincibility Leaf,7,0,7,0,75,Pass
+77,Invincibility Leaf,Super,1,0,1,0,75,Pass
+78,Super,Super Leaf,4,0,4,0,75,Pass
+79,Super Leaf,Super,1,0,1,0,75,Pass
+80,Super,Mini,3,0,3,0,75,Pass
+81,Mini,Super,1,0,1,0,75,Pass
+82,Super,Penguin,2,2,2,2,75,Pass
+83,Penguin,Super,1,0,1,0,75,Pass
+84,Super,Fire,2,0,2,0,75,Pass
+85,Fire,Ice,2,1,2,1,75,Pass
+86,Ice,Fire,2,0,2,0,75,Pass
+87,Fire,Super,1,0,1,0,75,Pass
+88,Super,Ice,2,1,2,1,75,Pass
+89,Ice,Super,1,0,1,0,75,Pass
+90,Super,Propeller,2,3,2,3,75,Pass

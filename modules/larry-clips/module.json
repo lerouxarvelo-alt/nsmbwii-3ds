@@ -1,0 +1,17 @@
+{
+  "id": "larry-clips",
+  "description": "Use the original first tower greeting and local joint transforms.",
+  "requires": [
+    "towers"
+  ],
+  "inputs": [
+    "object",
+    "romfs"
+  ],
+  "files": [],
+  "hooks": [
+    "0x003b8320",
+    "0x003b83c4",
+    "0x003b97b4"
+  ]
+}

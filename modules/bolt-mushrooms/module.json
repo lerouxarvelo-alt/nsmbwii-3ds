@@ -1,0 +1,16 @@
+{
+  "id": "bolt-mushrooms",
+  "description": "Spin the metal screws to raise and lower linked mushroom caps and coins.",
+  "requires": [
+    "coin-motion",
+    "spin"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiBolt*.bcres"
+  ],
+  "hooks": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "events",
+  "description": "Patrol encounters, ambush arenas and moving map details.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

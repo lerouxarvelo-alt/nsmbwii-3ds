@@ -1,0 +1,10 @@
+{
+  "id": "penguin",
+  "description": "Penguin movement, swimming and ice attacks.",
+  "requires": [
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

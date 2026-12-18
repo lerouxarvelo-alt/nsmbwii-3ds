@@ -1,0 +1,15 @@
+{
+  "id": "ring-prizes",
+  "description": "Use the suit specified by each Red Ring, respecting native extra lives.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "stage"
+  ],
+  "files": [],
+  "hooks": [
+    "0x0029372c"
+  ]
+}

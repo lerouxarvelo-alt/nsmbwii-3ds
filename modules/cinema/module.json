@@ -1,0 +1,15 @@
+{
+  "id": "cinema",
+  "description": "Stream skippable handheld scenes with synchronized sound.",
+  "requires": [
+    "music"
+  ],
+  "inputs": [
+    "movie",
+    "title",
+    "rsar"
+  ],
+  "files": [],
+  "hooks": [],
+  "group": "runtime"
+}

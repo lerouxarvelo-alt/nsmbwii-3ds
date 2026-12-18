@@ -1,0 +1,16 @@
+{
+  "id": "signs",
+  "description": "Place each original sign at its post base with the correct arrow pose.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiArrowPost*.bcres"
+  ],
+  "hooks": []
+}

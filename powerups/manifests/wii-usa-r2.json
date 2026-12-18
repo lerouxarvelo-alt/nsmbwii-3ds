@@ -1,0 +1,34 @@
+{
+  "Effect/effect_wnmario.breft": [
+    1198432,
+    "68361bb1c344a8d5ea44fc7aec80dcccc794319f7fc6e2294d15ed39c3dbc586"
+  ],
+  "Layout/stockItem/stockItem.arc": [
+    125728,
+    "1af4d0001102d3deef88eb8f659cc5c206e9932c5eae517feed1723c147d626c"
+  ],
+  "Object/I_penguin.arc": [
+    23520,
+    "0dec2758ebb6ac10d304c7d4e57bdcd85435a4f60d0dd6ea32351825dfc44342"
+  ],
+  "Object/I_propeller.arc": [
+    35936,
+    "c719e179901da21a2c69df5f06b7491ad6ad497e918c7815d5d28eeb5fdcf5ea"
+  ],
+  "Object/Luigi.arc": [
+    388064,
+    "51ce8151a39b98409f451198a5ef698974ede2b0fe416e1b5837c281f1b7eb6b"
+  ],
+  "Object/Mario.arc": [
+    378848,
+    "40c34040fda37c142fa2304a132ddfb4772ff0df0fb8068b57e7879472a1fbf6"
+  ],
+  "Object/P_rcha.arc": [
+    711776,
+    "93806f8418a099220e888dc259ec6a26a94c4608ab9c59f83a96f63b0fe6e5b8"
+  ],
+  "Sound/wii_mj2d_sound.brsar": [
+    16108736,
+    "88df0066f72e2dc15428b7ffd942a3ab8bc04818262a12200cce6c85de3b67b7"
+  ]
+}

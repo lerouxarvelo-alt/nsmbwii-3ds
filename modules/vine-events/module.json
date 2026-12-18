@@ -1,0 +1,10 @@
+{
+  "id": "vine-events",
+  "description": "Animate the changing paths in World 5 and walk the open branches.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cloud-blocks",
+  "description": "Open a Wii cloud block to release coin Lakitu, then dislodge him and pilot his cloud.",
+  "requires": [
+    "map",
+    "terrain",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/WiiCloud*.bcres"
+  ],
+  "hooks": [
+    "0x0043dafc",
+    "0x0043f478"
+  ]
+}

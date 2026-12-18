@@ -1,0 +1,8 @@
+{
+  "id": "house-events",
+  "description": "Consume completed World 1 houses, restore them on Game Over and play their departure animation.",
+  "requires": ["grassland", "friends", "map-audio"],
+  "inputs": ["effects"],
+  "files": [],
+  "hooks": []
+}

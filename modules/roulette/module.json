@@ -1,0 +1,16 @@
+{
+  "id": "roulette",
+  "description": "Show and award the source power-up in Roulette Blocks.",
+  "requires": [
+    "blocks"
+  ],
+  "inputs": [
+    "romfs"
+  ],
+  "files": [
+    "Model/Item/WheelIce.bcres"
+  ],
+  "hooks": [
+    "0x00247cec"
+  ]
+}

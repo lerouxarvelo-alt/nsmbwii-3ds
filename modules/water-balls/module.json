@@ -1,0 +1,15 @@
+{
+  "id": "water-balls",
+  "description": "Move, swim through and jump between floating water volumes.",
+  "requires": [
+    "terrain",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [],
+  "hooks": [
+    "0x002182a4"
+  ]
+}

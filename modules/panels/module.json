@@ -1,0 +1,12 @@
+{
+  "id": "panels",
+  "description": "Climb the wire fence, flip panels and bank matched pairs.",
+  "requires": [
+    "stock"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [],
+  "hooks": []
+}

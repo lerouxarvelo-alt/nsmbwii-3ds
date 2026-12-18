@@ -1,0 +1,10 @@
+{
+  "id": "ice",
+  "description": "Ice Flower, frozen enemies, carrying and throwing.",
+  "requires": [
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

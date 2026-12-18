@@ -1,0 +1,41 @@
+{
+  "id": "map",
+  "description": "Campaign selector, separate Wii saves, map and progression.",
+  "requires": [
+    "engine",
+    "courses"
+  ],
+  "inputs": [
+    "maps",
+    "object",
+    "romfs"
+  ],
+  "files": [
+    "Layout/NumberSelect.arc",
+    "Layout/FileSelect.arc",
+    "Layout/Wii*.arc"
+  ],
+  "hooks": [
+    "0x00200e44",
+    "0x00249eb4",
+    "0x00249ecc",
+    "0x0024ac44",
+    "0x002f7ea4",
+    "0x002f8380",
+    "0x002f84d4",
+    "0x0035deb0",
+    "0x00360620",
+    "0x00362c90",
+    "0x00371ff8",
+    "0x00372000",
+    "0x0038c260",
+    "0x003f759c",
+    "0x003f7de4",
+    "0x003f8528",
+    "0x003f8540",
+    "0x003f85dc",
+    "0x003f8600",
+    "0x003fa280",
+    "0x003fa9d8"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "description": "The original campaign with the extended power set.",
+  "features": [
+    "picker",
+    "spin",
+    "ice",
+    "penguin",
+    "propeller"
+  ]
+}

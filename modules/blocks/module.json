@@ -1,0 +1,13 @@
+{
+  "id": "blocks",
+  "description": "Translate advanced block rewards into the enabled suits.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x0029358c"
+  ]
+}

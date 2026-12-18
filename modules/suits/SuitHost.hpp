@@ -1,0 +1,16 @@
+#pragma once
+// Ordered integration points. Each feature owns the implementation of its hooks.
+#include "Environment.hpp"
+#include "Runtime.hpp"
+#include "ReserveHooks.hpp"
+#include "Lifecycle.hpp"
+#include "MapRig.hpp"
+#include "Physics.hpp"
+#include "Controls.hpp"
+#include "PoseHooks.hpp"
+#include "Projectiles.hpp"
+#include "ReserveHud.hpp"
+#include "SuitPicker.hpp"
+#include "PlayerUpdate.hpp"
+#include "Effects.hpp"
+#include "ActorHooks.hpp"

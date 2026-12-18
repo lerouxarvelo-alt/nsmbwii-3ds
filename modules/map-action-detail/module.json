@@ -1,0 +1,12 @@
+{
+  "id": "map-action-detail",
+  "description": "Stream sharper map patrols and flags in one 64 KiB texture.",
+  "requires": [
+    "map-action"
+  ],
+  "inputs": [],
+  "files": [
+    "Demo/Actor/W*.bin"
+  ],
+  "hooks": []
+}

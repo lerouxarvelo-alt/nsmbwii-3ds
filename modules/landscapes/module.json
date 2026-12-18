@@ -1,0 +1,12 @@
+{
+  "id": "landscapes",
+  "description": "Load the current map at twice its base resolution.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [
+    "Demo/Map/*.bin"
+  ],
+  "hooks": []
+}

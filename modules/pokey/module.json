@@ -1,0 +1,18 @@
+{
+  "id": "pokey",
+  "description": "Preserve each Pokey\u2019s height, segment speed and fruit timing. Supports Yoshi.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Item/WiiSanbo*.bcres"
+  ],
+  "hooks": [
+    "0x003bef10",
+    "0x003befbc"
+  ]
+}

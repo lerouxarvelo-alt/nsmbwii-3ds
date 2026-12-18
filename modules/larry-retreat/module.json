@@ -1,0 +1,11 @@
+{
+  "id": "larry-retreat",
+  "description": "Keep the time bonus and play the original tower escape without a key.",
+  "requires": [
+    "boss-outros",
+    "larry-clips"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

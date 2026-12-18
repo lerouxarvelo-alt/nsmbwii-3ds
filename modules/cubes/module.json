@@ -1,0 +1,11 @@
+{
+  "id": "cubes",
+  "description": "Carry and throw loose ice blocks, or melt them with fire.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

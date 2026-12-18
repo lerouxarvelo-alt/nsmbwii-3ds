@@ -1,0 +1,10 @@
+{
+  "id": "beam-motion",
+  "description": "Use the console motion sensor for tilt after landing on a platform.",
+  "requires": [
+    "beams"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

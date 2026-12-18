@@ -1,0 +1,18 @@
+{
+  "id": "friends",
+  "description": "Rescue a stranded Toad and open bonus houses on the map.",
+  "requires": [
+    "rescue",
+    "blocks",
+    "panels",
+    "blast"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Course/F*.sarc",
+    "Course/H*.sarc"
+  ],
+  "hooks": []
+}

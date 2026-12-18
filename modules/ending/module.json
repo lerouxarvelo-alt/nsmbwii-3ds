@@ -1,0 +1,15 @@
+{
+  "id": "ending",
+  "description": "Show the rescue and post-credits scenes after a final castle clear.",
+  "requires": [
+    "cinema"
+  ],
+  "inputs": [],
+  "files": [
+    "Demo/Ending.bin",
+    "Demo/Epilogue.bin",
+    "Sound/TwinStory/Ending.bcstm",
+    "Sound/TwinStory/Epilogue.bcstm"
+  ],
+  "hooks": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mount",
+  "description": "Ride, flutter, use the tongue, throw shells and gather berries.",
+  "requires": [
+    "blocks"
+  ],
+  "inputs": [
+    "object",
+    "rsar"
+  ],
+  "files": [
+    "Model/Item/WiiYoshi.bcres",
+    "Model/Item/WiiBerry.bcres",
+    "Model/Item/WiiPrize.bcres"
+  ],
+  "hooks": [
+    "0x0027c758"
+  ]
+}

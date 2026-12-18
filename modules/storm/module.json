@@ -1,0 +1,13 @@
+{
+  "id": "storm",
+  "description": "Winds push and release the player in the desert.",
+  "requires": [
+    "terrain",
+    "suits"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [],
+  "hooks": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "backdrops",
+  "description": "Use Wii scenery on native Gold distant models.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [
+    "object"
+  ],
+  "files": [
+    "Model/Distant_View/dv_W*.bcres"
+  ],
+  "hooks": [
+    "0x001c7c1c"
+  ]
+}

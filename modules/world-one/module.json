@@ -1,0 +1,11 @@
+{
+  "id": "world-one",
+  "description": "Limit the second campaign to World 1. Keep the same journal format for later builds.",
+  "requires": [
+    "map",
+    "courses"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

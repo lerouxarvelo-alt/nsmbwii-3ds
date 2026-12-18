@@ -1,0 +1,1 @@
+512 5D 11 6A 132 8A 350 7A 357 pic s00 55 pic s01 1q 10 pic s02 12 1q 24 pic s03 1q 24 pic s04 1q 24 pic s05 1q 24 pic s06 25RXA 54RX 26L pic s07 50 152 98 pic s08 152 16RX 28RXA 19RX 30L 28 pic s09 7RA 7R 31 pic s10 1r 16 pic s11 7 1r 24 1r 24 pic s12 1r 24 1r 24 pic s13 30 15RX 26RXA 20RX 24L 52 pic s14 12RX 28RXA 16RX 28L pic s15 104 pic s16 save s16

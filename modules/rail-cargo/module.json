@@ -1,0 +1,11 @@
+{
+  "id": "rail-cargo",
+  "description": "Carry frozen enemies along the ride surface of a moving rail, including the third tower.",
+  "requires": [
+    "map",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

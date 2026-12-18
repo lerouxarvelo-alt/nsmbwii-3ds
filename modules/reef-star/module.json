@@ -1,0 +1,12 @@
+{
+  "id": "reef-star",
+  "description": "Align the three reef Star Coins and their pickup sensors with the original stage.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x003358b8"
+  ]
+}

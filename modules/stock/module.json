@@ -1,0 +1,12 @@
+{
+  "id": "stock",
+  "description": "Collect and use a limited supply of items on the world map.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x00281290"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "caps",
+  "description": "Use the seventeen mushroom platforms and their grass in the first sky course.",
+  "requires": [
+    "bolt-mushrooms",
+    "flora"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiCap*.bcres",
+    "Demo/Sheets/SkyGarden.bin"
+  ],
+  "hooks": []
+}

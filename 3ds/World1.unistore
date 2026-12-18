@@ -1,0 +1,82 @@
+{
+  "storeInfo": {
+    "title": "NSMB Wii 3DS - World 1",
+    "author": "lerouxarvelo-alt",
+    "description": "World 1 preview for USA digital NSMB2 Gold Edition",
+    "file": "World1.unistore",
+    "url": "https://raw.githubusercontent.com/lerouxarvelo-alt/nsmbwii-3ds/main/3ds/World1.unistore",
+    "version": 3,
+    "revision": 1
+  },
+  "storeContent": [
+    {
+      "info": {
+        "title": "NSMB Wii 3DS - World 1",
+        "author": "lerouxarvelo-alt",
+        "version": "v0.1.0",
+        "console": [
+          "3DS"
+        ],
+        "category": [
+          "game",
+          "utility"
+        ],
+        "description": "USA digital Gold required. Wait for all parts, then boot GodMode9 with START. Choose HOME > Scripts > World1.",
+        "last_updated": "2026-12-18 at 20:30 (UTC)",
+        "wiki": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds#readme",
+        "installed_files": [
+          "sdmc:/gm9/in/World1/World1-0.1.0-01.bpm",
+          "sdmc:/gm9/in/World1/World1-0.1.0-02.bpm",
+          "sdmc:/gm9/in/World1/World1-0.1.0-03.bpm",
+          "sdmc:/gm9/in/World1/World1-0.1.0-04.bpm",
+          "sdmc:/gm9/in/World1/World1-0.1.0-05.bpm",
+          "sdmc:/gm9/scripts/World1.gm9"
+        ]
+      },
+      "Download World 1": [
+        {
+          "type": "promptMessage",
+          "message": "USA digital Gold required.\nKeep 512 MiB free. After download,\nboot with START. In GodMode9 use\nHOME > Scripts > World1."
+        },
+        {
+          "type": "mkdir",
+          "directory": "sdmc:/gm9/in/World1/"
+        },
+        {
+          "type": "mkdir",
+          "directory": "sdmc:/gm9/scripts/"
+        },
+        {
+          "type": "downloadFile",
+          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World1-0.1.0-01.bpm",
+          "output": "sdmc:/gm9/in/World1/World1-0.1.0-01.bpm"
+        },
+        {
+          "type": "downloadFile",
+          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World1-0.1.0-02.bpm",
+          "output": "sdmc:/gm9/in/World1/World1-0.1.0-02.bpm"
+        },
+        {
+          "type": "downloadFile",
+          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World1-0.1.0-03.bpm",
+          "output": "sdmc:/gm9/in/World1/World1-0.1.0-03.bpm"
+        },
+        {
+          "type": "downloadFile",
+          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World1-0.1.0-04.bpm",
+          "output": "sdmc:/gm9/in/World1/World1-0.1.0-04.bpm"
+        },
+        {
+          "type": "downloadFile",
+          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World1-0.1.0-05.bpm",
+          "output": "sdmc:/gm9/in/World1/World1-0.1.0-05.bpm"
+        },
+        {
+          "type": "downloadFile",
+          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World1.gm9",
+          "output": "sdmc:/gm9/scripts/World1.gm9"
+        }
+      ]
+    }
+  ]
+}

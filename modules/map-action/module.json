@@ -1,0 +1,10 @@
+{
+  "id": "map-action",
+  "description": "Animate patrols, castle doors, flagpoles and surrender flags.",
+  "requires": [
+    "map-motion"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

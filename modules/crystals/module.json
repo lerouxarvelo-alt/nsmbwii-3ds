@@ -1,0 +1,17 @@
+{
+  "id": "crystals",
+  "description": "Ride pivoting crystals and freeze enemies on the rotating faces in 1-2.",
+  "requires": [
+    "blocks"
+  ],
+  "inputs": [
+    "object",
+    "stage"
+  ],
+  "files": [
+    "Model/Item/WiiCrystal*.bcres"
+  ],
+  "hooks": [
+    "0x00222110"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Spin jump alone, with no RomFS changes.",
+  "features": [
+    "spin"
+  ]
+}

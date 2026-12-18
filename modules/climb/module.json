@@ -1,0 +1,10 @@
+{
+  "id": "climb",
+  "description": "Use ladder and vine climbing animations on the map.",
+  "requires": [
+    "hero-motion"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

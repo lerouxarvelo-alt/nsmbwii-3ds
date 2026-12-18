@@ -1,0 +1,12 @@
+{
+  "id": "map-hud",
+  "description": "Show course symbols, lives and collected Star Coins in Gold\u2019s native picture font.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [
+    "romfs"
+  ],
+  "files": [],
+  "hooks": []
+}

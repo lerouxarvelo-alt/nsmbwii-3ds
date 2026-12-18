@@ -1,0 +1,10 @@
+{
+  "id": "unlocks",
+  "description": "Show new paths, switch events, and flights to the next world.",
+  "requires": [
+    "map"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}

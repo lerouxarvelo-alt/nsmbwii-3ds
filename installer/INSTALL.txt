@@ -1,0 +1,30 @@
+NSMB Wii 3DS - World 1   v0.1.0
+https://github.com/lerouxarvelo-alt/nsmbwii-3ds
+
+Requires the matching USA digital Gold Edition of New Super Mario Bros. 2
+already installed, Luma3DS with game patching enabled, and GodMode9.
+Allow 512 MiB free on your SD card before copying the extracted files.
+Extract the ZIP on a computer. Copy its gm9 folder to the SD card root,
+merging folders. Keep the existing gm9 files. Never replace the whole folder.
+
+If sd:/luma/titles/0004000000137E00 exists, back it up and move the entire
+folder off that path before you start. This includes the previous Wii Power-Ups
+mod. The installer stops if there is an existing mod folder. Do not merge them.
+
+1. Insert the SD card with the console off. Hold START as you power it on.
+2. In GodMode9, use HOME > Scripts > World1. Accept the prompt. Keep the
+   console powered on until you see "World 1 installed!".
+3. Power off. Hold SELECT as you turn it on, enable "Enable game patching"
+   in Luma3DS, then press START to save and restart.
+4. Open Gold and select Wii Save. World 1 is the available campaign preview.
+
+To remove the mod, turn off the console and move its entire title folder
+away from sd:/luma/titles/0004000000137E00. Restore your previous folder
+if you had one. Keep your saves. The installer never writes to either save.
+You can remove gm9/scripts/World1.gm9 and gm9/in/World1 after installation.
+If interrupted, check gm9/out for the dated World1 temporary directory
+left by that installation. Do not share its contents.
+
+The package includes source-dependent patches with adapted resources.
+It contains no game image. Original game content belongs to its owners.
+The included MIT notices apply to the project code and SMBNext headers.

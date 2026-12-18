@@ -1,0 +1,14 @@
+{
+  "id": "objpol-draw",
+  "description": "Dispatch the common moving block renderer once.",
+  "requires": [
+    "terrain",
+    "suits"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": [
+    "0x003dd584"
+  ],
+  "group": "library"
+}

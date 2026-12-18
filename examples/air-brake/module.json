@@ -1,0 +1,11 @@
+{
+  "id": "air-brake",
+  "requires": [
+    "engine"
+  ],
+  "description": "Example extension. Hold Up to limit descent.",
+  "header": "AirBrake.hpp",
+  "callbacks": {
+    "tick": "brake::tick"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "milestones",
+  "description": "Report the World 9 Star Coin requirement and celebrate completed collections.",
+  "requires": [
+    "map-hud"
+  ],
+  "inputs": [],
+  "files": [],
+  "hooks": []
+}
