@@ -1,12 +1,14 @@
 # New Super Mario Bros. Wii on 3DS · World 1
 
-[![World 1 mod trailer. Click for the 60-second MP4.](docs/media/trailer.jpg)](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Trailer.mp4)
+[![World 1 mod trailer. Click for the 60-second MP4.](docs/media/trailer.jpg)](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Map-Remix.mp4)
 
-**[Watch the trailer](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Trailer-Mobile.mp4)** · **[Get World 1](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/tag/v0.1.0)** · **[Power-up guide](#any-item)** · **[Build or remix the code](docs/BUILDING.md)**
+**[Watch the trailer · Wii map remix](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Map-Remix-Mobile.mp4)** · **[Get World 1](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/tag/v0.1.0)** · **[Power-up guide](#any-item)** · **[Build or remix the code](docs/BUILDING.md)**
 
 Play eight courses, ride Yoshi, freeze enemies and hunt for 24 Star Coins in a fan-made **New Super Mario Bros. 2 Gold Edition** mod. Follow the roaming Goomba, rescue Toad and look for the second exit in 1-3. The preview ends at the World 1 castle.
 
 Choose **Wii Save** to play the new island. **3DS Save** opens the original Gold campaign. The two modes keep separate progress and Any Item settings.
+
+The 60-second trailer opens with an orchestral arrangement of the Wii World 1 map theme. [Full HD](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Map-Remix.mp4) · [Alternate cut with the original score](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Trailer.mp4)
 
 <p align="center"><img src="docs/media/island.jpg" alt="The World 1 route across the river" width="49%"> <img src="docs/media/crystal.jpg" alt="Ice Mario in the rotating crystal cave" width="49%"><br><img src="docs/media/yoshi.jpg" alt="Yoshi heading up to a Star Coin" width="49%"> <img src="docs/media/castle.jpg" alt="The castle gears above lava" width="49%"></p>
 

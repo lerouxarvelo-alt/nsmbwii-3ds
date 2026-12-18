@@ -25,4 +25,6 @@ Nintendo owns the original games and their characters and assets. This project i
 
 ## World 1 trailer
 
-The official mod trailer and guide use Azahar gameplay captures. The trailer's original 144 BPM score, *Cloudstep Parade*, uses programmed orchestral instruments. *Any Item* reworks the theme as a shorter pizzicato arrangement. Both are original compositions for this project. Sound effects in the footage come from the game. The music project does not include instrument banks or impulse responses.
+The trailer and Any Item guide use gameplay captured in Azahar. The sound effects come from the game.
+
+*Island Overture*, the map mix, arranges the Wii World 1 map theme for the opening and closing shots. It combines that tune with *Cloudstep Parade*, the original 144 BPM orchestral score for the trailer. The arrangement uses 31 programmed parts. The underlying Wii theme belongs to its original rights holders. The alternate cut uses *Cloudstep Parade* throughout, and the shorter guide features a pizzicato variation called *Any Item*.
