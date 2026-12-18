@@ -2,9 +2,11 @@
 
 *The Wii adventure. Now in your pocket.*
 
-[![New Super Mario Bros. Wii — 3DS Edition — World 1 Release Trailer. Select the poster for the 1080p60 video.](docs/media/world-1-3ds-edition.jpg)](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Release-Trailer.mp4)
+[![New Super Mario Bros. Wii — 3DS Edition — World 1 Release Trailer. Select the poster for the 1080p60 video.](docs/media/world-1-3ds-edition.jpg)](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World-1-Release-Trailer.mp4)
 
-**World 1 Release Trailer** · 60 seconds · [1080p60 · 95 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Release-Trailer.mp4) · [720p60 · 26 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Release-Trailer-Mobile.mp4)
+**World 1 Release Trailer** · 60 seconds · [1080p60 · 95 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World-1-Release-Trailer.mp4) · [720p60 · 26 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World-1-Release-Trailer-Mobile.mp4)
+
+Pause at **0:50** to scan. **Universal-Updater** is on the left and **FBI** is on the right.
 
 **[Get World 1](#install-on-your-3ds)** · [Release files](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/tag/v0.1.1) · **[Power-up guide](#any-item)** · **[Build or remix the code](docs/BUILDING.md)**
 
@@ -31,7 +33,7 @@ Click either QR to enlarge it.
 | [<img src="3ds/World1-QR.png" alt="Universal-Updater UniStore QR" width="245" height="245">](https://raw.githubusercontent.com/lerouxarvelo-alt/nsmbwii-3ds/main/3ds/World1-QR.png) | [<img src="3ds/World1-FBI-QR.png" alt="FBI QR for the World 1 Setup CIA" width="245" height="245">](https://raw.githubusercontent.com/lerouxarvelo-alt/nsmbwii-3ds/main/3ds/World1-FBI-QR.png) |
 | Allow 512 MiB free | Allow 768 MiB free |
 
-**Universal-Updater** · Open **Settings → Select UniStore → +** and use the QR scanner. Select **NSMB Wii 3DS - World 1 → Download World 1**. Wait for all five parts and the script. **No new HOME Menu icon appears.** Continue in GodMode9 below. The trailer QR uses this method.
+**Universal-Updater** · Open **Settings → Select UniStore → +** and use the QR scanner. Select **NSMB Wii 3DS - World 1 → Download World 1**. Wait for all five parts and the script. **No new HOME Menu icon appears.** Continue in GodMode9 below.
 
 **FBI** · Open **Remote Install → Scan QR Code** and confirm **World 1 Setup**. Open the new red flag icon on the HOME Menu. Press **A** to prepare the SD card. Wait for **Ready for GodMode9**, then press **B** to exit. The app contains the patches and script. You still play through Gold.
 
