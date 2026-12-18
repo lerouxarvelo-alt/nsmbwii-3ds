@@ -1,6 +1,6 @@
 # Credits and file ownership
 
-The project’s original C++, Python, JavaScript, installer script and documentation are available under the [MIT License](../LICENSE). Contributors keep their own copyright. Referenced tools and third-party projects retain their respective licenses.
+The project’s original C, C++, Python, JavaScript, installer script and documentation are available under the [MIT License](../LICENSE). Contributors keep their own copyright. Referenced tools and third-party projects retain their respective licenses.
 
 ## Build dependencies
 
@@ -18,6 +18,8 @@ The [NSMBW Community](https://github.com/NSMBW-Community/NSMBW-Decomp) documente
 ## 3DS installer
 
 [Universal-Updater](https://github.com/Universal-Team/Universal-Updater) downloads the patch and script. [GodMode9](https://github.com/d0k3/GodMode9) reads the installed game and applies the BPM. Its [v2.2.3 patch reader](https://github.com/d0k3/GodMode9/blob/v2.2.3/arm9/source/game/bps.c) served as a compatibility reference. [Luma3DS](https://github.com/LumaTeam/Luma3DS) loads the resulting overlay. These programs remain separate from this release.
+
+The optional World 1 Setup app uses [devkitARM](https://devkitpro.org/) and [libctru](https://github.com/devkitPro/libctru/tree/v2.7.0). [makerom](https://github.com/3DSGuy/Project_CTR) packages the CIA. [bannertool](https://github.com/carstene1ns/3ds-bannertool) by Steveice10 and carstene1ns packages the original HOME artwork and chime ([license](../installer/fbi/bannertool-LICENSE.txt)). [FBI](https://github.com/Steveice10/FBI) installs the helper. The helper source is [here](../installer/fbi).
 
 ## Game files
 

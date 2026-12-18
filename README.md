@@ -6,7 +6,7 @@
 
 **World 1 Release Trailer** · 60 seconds · [1080p60 · 95 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Release-Trailer.mp4) · [720p60 · 26 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World-1-Release-Trailer-Mobile.mp4)
 
-**[Get World 1](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/tag/v0.1.0)** · **[Power-up guide](#any-item)** · **[Build or remix the code](docs/BUILDING.md)**
+**[Get World 1](#install-on-your-3ds)** · [Release files](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/tag/v0.1.1) · **[Power-up guide](#any-item)** · **[Build or remix the code](docs/BUILDING.md)**
 
 Play eight courses, ride Yoshi, freeze enemies and hunt for 24 Star Coins in a fan-made **New Super Mario Bros. 2 Gold Edition** mod. Follow the roaming Goomba, rescue Toad and look for the second exit in 1-3. The preview ends at the World 1 castle.
 
@@ -16,19 +16,37 @@ Choose **Wii Save** to play the new island. **3DS Save** opens the original Gold
 
 ## Install on your 3DS
 
-You need the **USA digital Gold Edition** installed (title ID `0004000000137E00`), [Luma3DS](https://github.com/LumaTeam/Luma3DS), [GodMode9](https://github.com/d0k3/GodMode9/releases/tag/v2.2.3) and **512 MiB free** on the SD card. Players do not need a Wii disc or Wii files. The standard cartridge and other regions use different versions of the game.
+You need the **USA digital Gold Edition of New Super Mario Bros. 2** (title ID `0004000000137E00`), [Luma3DS](https://github.com/LumaTeam/Luma3DS) and [GodMode9](https://github.com/d0k3/GodMode9/releases/tag/v2.2.3). The standard cartridge and other regions use different game files. You don't need any Wii files.
 
-> **Already using a mod?** Back up your saves and move the entire `sd:/luma/titles/0004000000137E00` folder somewhere safe outside the active titles folder. This includes Wii Power-Ups. Leave `sd:/NSMB2-WiiSave.dat` at the SD root and keep a backup of it. The installer stops if the old mod folder is still there.
+> **Already downloaded the five World 1 parts?** In Universal-Updater, open **Settings → Select UniStore**, highlight **NSMB Wii 3DS - World 1** and press **START** to refresh. Open the store with **A**. Look for **v0.1.1** and choose **Update installer only** (about 100 KB). Then follow **Finish in GodMode9** below. This fixes the “Gold already has a Luma folder” message.
 
-<a href="https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World1-QR.png"><img src="3ds/World1-QR.png" width="294" height="294" alt="Scan in Universal-Updater to add the World 1 UniStore"></a>
+You can do the whole install on the 3DS. No FTPD, computer or SD card reader required. Both downloads use the same patches. GodMode9 applies them to your own installed game.
 
-1. In [Universal-Updater](https://universal-team.net/projects/universal-updater), open **Settings → Select UniStore → +**. Choose the QR scanner and scan the square above. This adds the mod's store.
-2. Select **NSMB Wii 3DS - World 1 → Download World 1**. Wait for all five parts and the installer script to finish.
-3. Power off. Hold **START** while powering on to open GodMode9. Choose **HOME → Scripts → World1**. Read the prompt and wait for **World 1 installed!**
-4. Power off again. Hold **SELECT** while turning the console on. Check **Enable game patching** and press **START** to save. This also activates patches for other titles.
-5. Open Gold. Choose **Wii Save** and an empty file for the opening. Existing files return to the map.
+### Choose one download
 
-**Manual SD option** · [Download the installer ZIP](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.0/World1-0.1.0-3DS.zip) and [follow the SD instructions](installer/INSTALL.txt). The ZIP contains the same patch parts and script. You still run the script in GodMode9. The release contains no base game. The patches include adapted game resources.
+Click either QR to enlarge it.
+
+| Universal-Updater | FBI |
+| :---: | :---: |
+| [<img src="3ds/World1-QR.png" alt="Universal-Updater UniStore QR" width="245" height="245">](https://raw.githubusercontent.com/lerouxarvelo-alt/nsmbwii-3ds/main/3ds/World1-QR.png) | [<img src="3ds/World1-FBI-QR.png" alt="FBI QR for the World 1 Setup CIA" width="245" height="245">](https://raw.githubusercontent.com/lerouxarvelo-alt/nsmbwii-3ds/main/3ds/World1-FBI-QR.png) |
+| Allow 512 MiB free | Allow 768 MiB free |
+
+**Universal-Updater** · Open **Settings → Select UniStore → +** and use the QR scanner. Select **NSMB Wii 3DS - World 1 → Download World 1**. Wait for all five parts and the script. **No new HOME Menu icon appears.** Continue in GodMode9 below. The trailer QR uses this method.
+
+**FBI** · Open **Remote Install → Scan QR Code** and confirm **World 1 Setup**. Open the new red flag icon on the HOME Menu. Press **A** to prepare the SD card. Wait for **Ready for GodMode9**, then press **B** to exit. The app contains the patches and script. You still play through Gold.
+
+[Download the Setup CIA · 127 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World1-Setup-0.1.1.cia) · [Checksums](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/SHA256SUMS.txt) · [Manual SD ZIP](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World1-0.1.1-3DS.zip) · [SD instructions and rollback](installer/INSTALL.txt)
+
+### Finish in GodMode9
+
+1. Turn the 3DS fully off. Hold **START** first, then tap **POWER**. Keep holding START until a menu appears. If Luma3DS lists several tools, choose **GodMode9** and press **A**.
+2. At the list of drives, press the **HOME** button. Choose **Scripts… → World1** with **A**. Press **A** to confirm. If you have an older Gold mod, the prompt shows where it will be backed up. Keep the power on until you see **World 1 installed!**
+3. Power off again. Hold **SELECT** while powering on, check **Enable game patching** in Luma3DS, then press **START** to save. This also enables patches for other titles.
+4. Launch **Gold Edition → Wii Save**. Select an empty slot for the opening or continue from the map.
+
+**What happens to my old mod?** The installer verifies all 453 new files before moving the entire previous Gold mod folder, including any cheats, to `sd:/gm9/out/Gold-backup-<date>-<time>`. It keeps the two mods separate. Your Gold save and `sd:/NSMB2-WiiSave.dat` stay in place. The mod backup does not include either save.
+
+The release includes patches with adapted game resources and requires the installed base game. [Troubleshooting](docs/PLAY.md#troubleshooting) · [Setup app source and tests](installer/fbi)
 
 ## Any Item
 
@@ -42,7 +60,7 @@ You need the **USA digital Gold Edition** installed (title ID `0004000000137E00`
 
 ## Release status
 
-Version **0.1.0** is a World 1 preview. A fresh Azahar playthrough earned all 24 Star Coins with Any Item off. A cold restart preserved the file. We checked the installer against the GodMode9 patch reader. **Physical 3DS installation of this version is still unverified.** [Read the test notes](qa/WORLD_ONE.md) or [report a bug](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/issues).
+Version **0.1.1** adds automatic mod backups to the installer. World 1 gameplay is unchanged. A fresh Azahar playthrough earned all 24 Star Coins with Any Item off. A cold restart preserved the file. We checked the installer against the GodMode9 patch reader. We also tested the FBI setup app in Azahar. **The FBI scan and complete GodMode9 installation still need a physical 3DS test.** [Read the test notes](qa/WORLD_ONE.md) or [report a bug](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/issues).
 
 ## Source
 

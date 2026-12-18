@@ -1,6 +1,6 @@
 # World 1 verification
 
-This preview targets USA digital Gold, title `0004000000137E00`. The campaign ends at the World 1 castle. The original campaign still uses the 3DS Save entry. All sessions here used disposable Azahar profiles in Old 3DS mode using the same verified 453-file overlay identified in [the release record](release.json). This revision still needs testing on a physical 3DS.
+This preview targets USA digital Gold, title `0004000000137E00`. The campaign ends at the World 1 castle. The original campaign still uses the 3DS Save entry. All gameplay sessions here used disposable Azahar profiles in Old 3DS mode using the same verified 453-file overlay identified in [the release record](release.json). This revision still needs testing on a physical 3DS.
 
 The map uses projected terrain and separate animation layers. The Wii reference and handheld recordings have different viewports. During a camera sweep, perspective, clouds and animation phases can differ. The survey uses Select and the D-pad, with travel options on the lower screen.
 
@@ -21,7 +21,15 @@ On the old build, fresh 1-1 captures showed loose items with Any Item on. The re
 
 ## Installer verification
 
-Two local builds matched on all 453 overlay files. An independent patch decoder and the GodMode9 2.2.3 patch reader reconstructed the same files from the matching Gold input. The script parser ran against a simulated SD card and existing files. Fourteen failure scenarios stopped before activation. These checks cover the implementation on a computer. A physical QR download and install remain unverified.
+The v0.1.1 release keeps the five v0.1.0 patches. Two local builds matched on all 453 overlay files. An independent decoder and the GodMode9 2.2.3 patch reader reconstructed those files from the matching Gold input.
+
+The GodMode9 script passed 41 tests using the real parser and patch reader with simulated SD operations. Cases included a fresh install, an existing mod with extra files, cancellation, damaged parts, backup name collisions, failed moves and rollback. We checked that the script verifies the replacement before moving the old mod. These tests cannot reproduce a physical power loss on FAT.
+
+### FBI installation path
+
+We installed [World 1 Setup](../installer/fbi) in an isolated Azahar 2127.1.1 profile. The original app was tested for pause and resume on Old 3DS and repeat runs on New 3DS. In Old 3DS mode, we installed v0.1.1 over v0.1.0 with all six older files and a test mod and save present. The app reused the five parts, backed up the old script and reached **Ready for GodMode9**. We repeated setup with an empty gm9 directory and verified all six files by SHA-256. The test mod and save remained intact in both runs.
+
+The host tests passed with address and undefined behavior sanitizers. We verified the CIA contains only the five expected patches and script in RomFS. Two desktop QR readers decoded the FBI and Universal-Updater URLs at four sizes. A physical 3DS camera scan, FBI network transfer and end-to-end upgrade in GodMode9 remain unverified.
 
 ## Recheck the routes
 

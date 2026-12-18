@@ -1,29 +1,43 @@
-NSMB Wii 3DS - World 1   v0.1.0
+NSMB Wii 3DS - World 1   v0.1.1
 https://github.com/lerouxarvelo-alt/nsmbwii-3ds
 
-Requires the matching USA digital Gold Edition of New Super Mario Bros. 2
-already installed, Luma3DS with game patching enabled, and GodMode9.
-Allow 512 MiB free on your SD card before copying the extracted files.
-Extract the ZIP on a computer. Copy its gm9 folder to the SD card root,
-merging folders. Keep the existing gm9 files. Never replace the whole folder.
+Requires the installed USA digital Gold Edition of New Super Mario Bros. 2,
+Luma3DS with game patching enabled and GodMode9. Leave at least 512 MiB free
+on the SD card before copying these files. Keep the console charged.
 
-If sd:/luma/titles/0004000000137E00 exists, back it up and move the entire
-folder off that path before you start. This includes the previous Wii Power-Ups
-mod. The installer stops if there is an existing mod folder. Do not merge them.
+If you downloaded all five parts with v0.1.0, you only need the new
+gm9/scripts/World1.gm9. Universal-Updater offers "Update installer only".
+Otherwise, extract this ZIP on a computer and merge its gm9 folder into
+the one at the root of the SD card. Keep existing unrelated files.
+You can also use the Universal-Updater or FBI QR instead of this ZIP.
 
-1. Insert the SD card with the console off. Hold START as you power it on.
-2. In GodMode9, use HOME > Scripts > World1. Accept the prompt. Keep the
-   console powered on until you see "World 1 installed!".
-3. Power off. Hold SELECT as you turn it on, enable "Enable game patching"
-   in Luma3DS, then press START to save and restart.
-4. Open Gold and select Wii Save. World 1 is the available campaign preview.
+1. With the SD card inserted, turn the console completely off. Hold START
+   before pressing POWER. If Luma lists several tools, choose GodMode9.
+2. Press HOME at the drive list. Choose Scripts... > World1 and press A.
+3. Accept the installation prompt. If an older Gold mod is present, the
+   prompt gives its backup path. The installer checks the patches, the
+   original Gold files and all new files first. It then moves the whole
+   previous mod folder to sd:/gm9/out/Gold-backup-<date>-<time> and
+   activates the new folder. Leave the power on until "World 1 installed!"
+4. Power off. Hold SELECT as you power on. Check "Enable game patching"
+   in Luma3DS. Press START to save. This enables patches for other games too.
+5. Launch Gold Edition and choose Wii Save. The preview ends at World 1.
 
-To remove the mod, turn off the console and move its entire title folder
-away from sd:/luma/titles/0004000000137E00. Restore your previous folder
-if you had one. Keep your saves. The installer never writes to either save.
-You can remove gm9/scripts/World1.gm9 and gm9/in/World1 after installation.
-If interrupted, check gm9/out for the dated World1 temporary directory
-left by that installation. Do not share its contents.
+Saves stay in place. Keep your own backups of the game save and the separate
+sd:/NSMB2-WiiSave.dat. The old mod backup only contains the old Luma folder,
+including its cheats or other files. These are kept separate from World 1.
+
+Rollback
+Power off. To disable World 1, move sd:/luma/titles/0004000000137E00 away
+from the active titles folder. To restore the old mod, move its dated
+Gold-backup folder to sd:/luma/titles/0004000000137E00. Keep folders
+separate. Never merge an old mod into World 1.
+
+If activation fails with the title path vacant, the script tries to restore
+the old folder. If interrupted or if the script asks you to check the SD,
+keep the title folder, dated backup and gm9/out/World1 work folder intact
+until you confirm which is active. Do not share the work folder.
+After success, the five .bpm files and gm9/scripts/World1.gm9 are optional.
 
 The package includes source-dependent patches with adapted resources.
 It contains no game image. Original game content belongs to its owners.

@@ -6,14 +6,16 @@ import re
 from gold import Gold, TITLE, check, digest
 import beat
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
+# The installer changed. Keep these names so 0.1.0 downloads remain usable.
+PATCH_VERSION = "0.1.0"
 REPO = "lerouxarvelo-alt/nsmbwii-3ds"
 PROJECT = "https://github.com/" + REPO
 BASE = PROJECT + "/releases/download/v" + VERSION + "/"
 STORE = "https://raw.githubusercontent.com/" + REPO + "/main/3ds/World1.unistore"
-STEM = "World1-" + VERSION
+STEM = "World1-" + PATCH_VERSION
 SCRIPT = "World1.gm9"
-ZIP = STEM + "-3DS.zip"
+ZIP = "World1-" + VERSION + "-3DS.zip"
 
 ALLOWED = re.compile(r"""
     code\.bin|exheader\.bin|romfs/(?:
@@ -131,7 +133,6 @@ LICENSES = ("LICENSE", "SMBNext-LICENSE.txt")
 def us_store(parts):
     paths = [PATCH_DIR + path.name for path in parts] + [SCRIPT_SD]
     actions = [
-        {"type": "promptMessage", "message": "USA digital Gold required.\nKeep 512 MiB free. After download,\nboot with START. In GodMode9 use\nHOME > Scripts > World1."},
         {"type": "mkdir", "directory": "sdmc:/" + PATCH_DIR},
         {"type": "mkdir", "directory": "sdmc:/gm9/scripts/"},
     ]
@@ -141,17 +142,22 @@ def us_store(parts):
         "storeInfo": {
             "title": "NSMB Wii 3DS - World 1", "author": REPO.split("/")[0],
             "description": "World 1 preview for USA digital NSMB2 Gold Edition",
-            "file": "World1.unistore", "url": STORE, "version": 3, "revision": 1
+            "file": "World1.unistore", "url": STORE, "version": 3, "revision": 2
         },
         "storeContent": [{
             "info": {
                 "title": "NSMB Wii 3DS - World 1", "author": REPO.split("/")[0],
                 "version": "v" + VERSION, "console": ["3DS"], "category": ["game", "utility"],
-                "description": "USA digital Gold required. Wait for all parts, then boot GodMode9 with START. Choose HOME > Scripts > World1.",
-                "last_updated": "2026-12-18 at 20:30 (UTC)", "wiki": PROJECT + "#readme",
+                "description": "No HOME icon. After download, power off. Hold START as you power on. In GodMode9 choose HOME > Scripts > World1.",
+                "preinstall_message": ("USA digital Gold. 512 MiB free.\n"
+                                       "No HOME icon. Once downloaded,\n"
+                                       "power off. Hold START at boot.\n"
+                                       "GodMode9 > HOME > Scripts > World1"),
+                "last_updated": "2026-12-18 at 22:39 (UTC)", "wiki": PROJECT + "#readme",
                 "installed_files": ["sdmc:/" + p for p in paths]
             },
-            "Download World 1": actions
+            "Download World 1": actions,
+            "Update installer only": [actions[1], actions[-1]]
         }]
     }
 
@@ -168,12 +174,15 @@ def gm9(rows, parts):
     check(free_space(rows, parts) <= (512 << 20), "Increase SD space requirement")
     script = [
         "# NSMB Wii 3DS World 1 v" + VERSION + " by " + REPO.split("/")[0],
-        "# Writes only to a fresh SD staging folder and a previously empty Luma slot.",
+        "# Keep any existing Gold mod active until every new file is verified.",
         'set PREVIEW_MODE "NSMB Wii 3DS - World 1\\nUSA digital Gold Edition\\nSD installation"',
         'set ERRORMSG "Installation stopped. Game and saves are unchanged."',
         'set DEST "' + LUMA + '"',
         'set CONTENT "' + CONTENT + '"',
-        'set WORK "0:/gm9/out/World1-$[DATESTAMP]-$[TIMESTAMP]"',
+        'set STAMP "$[DATESTAMP]-$[TIMESTAMP]"',
+        'set WORK "0:/gm9/out/World1-$[STAMP]"',
+        'set OLD "0:/gm9/out/Gold-backup-$[STAMP]"',
+        'set SWAP "no"',
         'set SRC "$[WORK]/input"',
         'set NEW "$[WORK]/overlay"',
         'set PATCH "0:/' + PATCH_DIR + '"',
@@ -182,7 +191,17 @@ def gm9(rows, parts):
     def test(condition, destination):
         script.extend(["if " + condition, "    goto " + destination, "end"])
 
-    test('exist "$[DEST]"', "occupied")
+    script.extend([
+        'if exist "$[DEST]"',
+        '    if not isdir "$[DEST]"',
+        '        goto occupied',
+        '    end',
+        '    if exist "$[OLD]"',
+        '        goto collision',
+        '    end',
+        '    set SWAP "yes"',
+        'end',
+    ])
     test('exist "$[WORK]"', "collision")
     test('not isdir "$[CONTENT]"', "unsupported")
     script.extend([
@@ -197,11 +216,28 @@ def gm9(rows, parts):
         'next',
     ])
     test('chk "$[APP]" "none"', "unsupported")
-    test('not ask "Install World 1 on USA Gold?\\nAllow 512 MiB free before download.\\nThis takes time. Keep power on."', "done")
+    script.extend([
+        'if chk "$[SWAP]" "yes"',
+        '    if not ask "Back up the current Gold mod to\\n$[OLD]\\nand install World 1?\\nSaves stay in place. Keep power on."',
+        '        goto done',
+        '    end',
+        'else',
+        '    if not ask "Install World 1 on USA Gold?\\nAllow 512 MiB free before download.\\nThis takes time. Keep power on."',
+        '        goto done',
+        '    end',
+        'end',
+    ])
     script.append("# Check every download before extracting anything.")
     for part in parts:
         test('not sha "$[PATCH]' + part.name + '" ' + digest(part.read_bytes()).upper(), "damaged")
     test('exist "$[WORK]"', "collision")
+    script.extend([
+        'if not isdir "0:/gm9/out"',
+        '    if not mkdir "0:/gm9/out"',
+        '        goto space',
+        '    end',
+        'end',
+    ])
     test('not mkdir "$[WORK]"', "space")
     test('not mkdir "$[SRC]"', "badsource")
     test('not mkdir "$[NEW]"', "badsource")
@@ -254,17 +290,87 @@ def gm9(rows, parts):
         '    end',
         'end'
     ])
-    test('exist "$[DEST]"', "conflict")
-    test('not mv -n "$[NEW]" "$[DEST]"', "conflict")
+    # GM9 -n disables cancellation. -k skips a collision and may report
+    # success, so check both paths around each same-volume directory rename.
+    # The backup is a sibling of WORK. No cleanup can remove the backup.
+    script.extend([
+        'if chk "$[SWAP]" "yes"',
+        '    if not isdir "$[DEST]"',
+        '        goto conflict',
+        '    end',
+        '    if exist "$[OLD]"',
+        '        goto conflict',
+        '    end',
+        '    if not mv -n -k "$[DEST]" "$[OLD]"',
+        '        goto parkerror',
+        '    end',
+        '    if exist "$[DEST]"',
+        '        goto recovery',
+        '    end',
+        '    if not isdir "$[OLD]"',
+        '        goto recovery',
+        '    end',
+        'else',
+        '    if exist "$[DEST]"',
+        '        goto conflict',
+        '    end',
+        'end',
+    ])
+    test('exist "$[DEST]"', "recovery")
+    test('not mv -n -k "$[NEW]" "$[DEST]"', "undo")
+    test('exist "$[NEW]"', "undo")
+    test('not isdir "$[DEST]"', "undo")
     script.extend([
         'rm -o -s "$[WORK]"',
-        'echo "World 1 installed!\\nEnable game patching in Luma3DS.\\nOpen Gold and choose Wii Save."',
+        'if chk "$[SWAP]" "yes"',
+        '    echo "World 1 installed!\\nPrevious mod saved in\\n$[OLD]\\nOpen Gold and select Wii Save."',
+        'else',
+        '    echo "World 1 installed!\\nEnable game patching in Luma3DS.\\nOpen Gold and choose Wii Save."',
+        'end',
+        'goto done',
+        '@parkerror',
+        'if exist "$[OLD]"',
+        '    if exist "$[DEST]"',
+        '        goto recovery',
+        '    end',
+        '    goto undo',
+        'end',
+        'if not isdir "$[DEST]"',
+        '    goto recovery',
+        'end',
+        'goto conflict',
+        '@undo',
+        'if exist "$[DEST]"',
+        '    goto recovery',
+        'end',
+        'if not isdir "$[NEW]"',
+        '    goto recovery',
+        'end',
+        'if not chk "$[SWAP]" "yes"',
+        '    goto conflict',
+        'end',
+        'if not isdir "$[OLD]"',
+        '    goto recovery',
+        'end',
+        'if not mv -n -k "$[OLD]" "$[DEST]"',
+        '    goto recovery',
+        'end',
+        'if exist "$[OLD]"',
+        '    goto recovery',
+        'end',
+        'if not isdir "$[DEST]"',
+        '    goto recovery',
+        'end',
+        'echo "Activation failed.\\nYour previous Gold mod was restored.\\nSaves are unchanged."',
+        'goto cleanup',
+        '@recovery',
+        'echo "Check the SD card before retrying.\\nNo cleanup performed. Check\\n$[DEST]\\n$[OLD]\\n$[WORK]"',
         'goto done',
         '@occupied',
-        'echo "Gold already has a Luma folder.\\nBack it up and move it aside first.\\nNo files replaced."',
+        'echo "A file blocks the Gold folder.\\n$[DEST]\\nNo changes made."',
         'goto done',
         '@collision',
-        'echo "Temporary folder already exists.\\nRun the script again."',
+        'echo "A staging or backup name is in use.\\nNo changes made. Run again."',
         'goto done',
         '@unsupported',
         'echo "USA digital Gold was not found.\\nCheck your installed game."',
@@ -284,7 +390,7 @@ def gm9(rows, parts):
         'echo "Patch or output check failed.\\nNo overlay was installed."',
         'goto cleanup',
         '@conflict',
-        'echo "Could not activate the overlay.\\nCheck SD space and other mods."',
+        'echo "Could not switch mods.\\nCheck SD space and other mods."',
         '@cleanup',
         'rm -o -s "$[WORK]"',
         '@done',
