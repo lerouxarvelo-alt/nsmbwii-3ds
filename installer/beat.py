@@ -4,6 +4,7 @@ GM9 2.2.3 resolves the source and destination at the same relative path.
 Only BPM directory and modify actions are emitted. No create-file actions.
 """
 import struct
+import re
 from zlib import crc32
 from gold import check
 
@@ -41,74 +42,106 @@ def span(src, a, dst, b):
     return n
 
 
-def bps(src, dst, native):
-    """Look up aligned anchors, extending either side of a matching block.
+# The reader streams blocks. This bound applies to our complete World 1 patch.
+MAX_PATCH = 176 << 20
 
-    Use denser anchors on a native file, where unchanged code and archive
-    members often move by a few bytes. On adapted resources, favor long
-    matches over random seeks on the console's SD card.
+
+def matches(src, dst, native):
+    """Yield (output start, input start, source bytes, repeat bytes).
+
+    Matching the first all-zero anchor caused tens of thousands of 32-byte
+    seeks on a single music file. Index the longest padding run instead.
+    Treat adjacent repeats as a single span, even for very short sources.
     """
-    check(src and dst and src != dst, "Unexpected empty or unmodified file")
-    stream = bytearray(b"BPS1") + number(len(src)) + number(len(dst)) + number(0)
-    index = {}
     grain = 16 if native else 32
+    index = {}
     for i in range(0, len(src) - grain + 1, grain):
         index.setdefault(src[i:i+grain], i)
-    at = run = rel = ref = 0
-    copy = 0
-
-    def flush(end):
-        if run < end:
-            stream.extend(action(1, end - run))
-            stream.extend(dst[run:end])
-
-    # Sources with different resource headers can still share texture tables,
-    # channel headers and padding. Include short header matches at the start.
+    best = max(re.finditer(b"\0{32,}", src), key=lambda m: m.end()-m.start(), default=None)
+    pad = bytes(grain)
+    if best:
+        index[pad] = best.start()
+    at = boundary = 0
     while at < len(dst):
         if at < 256 or native:
-            step = 1
-            match = 8
+            step, match = 1, 8
         else:
-            step = 8 if at < 8192 else 16
-            match = grain
+            step, match = (8 if at < 8192 else 16), grain
         if at + match > len(dst):
             break
-        if at + match <= len(src) and dst[at:at+match] == src[at:at+match]:
+        key = dst[at:at+grain]
+        if key == pad and best:
+            pos = best.start()
+        elif at + match <= len(src) and dst[at:at+match] == src[at:at+match]:
             pos = at
         elif at < 256 and not native:
             pos = src.find(dst[at:at+match], 0, 65536)
         else:
-            pos = index.get(dst[at:at+grain], -1)
+            pos = index.get(key, -1)
         if pos < 0:
-            if at > 0 and dst[at] == dst[at-1] and dst[at-1:at+127] == dst[at:at+1] * 128:
-                size = span(dst, at-1, dst, at)
-                flush(at)
-                stream.extend(action(3, size) + signed(at - 1 - ref))
-                ref = at - 1 + size
-                at += size
-                run = at
-            else:
-                at += step
+            at += step
             continue
-        while at > run and pos > 0 and src[pos-1] == dst[at-1]:
+        # A native anchor can match fewer than 'grain' bytes near a header.
+        while at > boundary and pos > 0 and src[pos-1] == dst[at-1]:
             at -= 1
             pos -= 1
         size = span(src, pos, dst, at)
-        flush(at)
+        repeat = 0
+        if size >= 32 and at + size + 32 <= len(dst) and dst[at:at+32] == dst[at+size:at+size+32]:
+            repeat = span(dst, at, dst, at + size)
+            if repeat < 512:
+                repeat = 0
+        yield at, pos, size, repeat
+        at += size + repeat
+        boundary = at
+
+
+def bps(src, dst, native):
+    """Keep substantial source runs and coalesce small actions into literals.
+
+    Every file must reuse data from its matching, verified Gold input.
+    A file with only short matches keeps its strongest one. The BPS reader
+    can stream the intervening bytes with one command instead of many seeks.
+    """
+    check(src and dst and src != dst, "Unexpected empty or unmodified file")
+    stream = bytearray(b"BPS1") + number(len(src)) + number(len(dst)) + number(0)
+    keep = []
+    strongest = None
+    minimum = 512 if native else 2048
+    for record in matches(src, dst, native):
+        at, pos, size, repeat = record
+        if size + repeat >= minimum:
+            keep.append(record)
+        if strongest is None or size > strongest[2]:
+            strongest = record
+    check(strongest is not None, "Target has no reusable data in its Gold counterpart")
+    if not keep or strongest[2] > max(m[2] for m in keep):
+        keep.append(strongest)
+        keep.sort()
+    run = rel = ref = copied = 0
+    for at, pos, size, repeat in keep:
+        if run < at:
+            stream += action(1, at - run)
+            stream += dst[run:at]
         if at == pos:
             stream += action(0, size)
         else:
             stream += action(2, size) + signed(pos - rel)
             rel = pos + size
-        copy += size
-        at += size
-        run = at
-    flush(len(dst))
-    check(copy > 0, "Target has no reusable data in its Gold counterpart")
+        if repeat:
+            # Always behind the write cursor. GM9 repeats the seed in RAM.
+            stream += action(3, repeat) + signed(at - ref)
+            ref = at + repeat
+        copied += size
+        run = at + size + repeat
+    if run < len(dst):
+        stream += action(1, len(dst) - run)
+        stream += dst[run:]
+    check(copied > 0, "No Gold data copied")
     stream += struct.pack("<II", crc32(src), crc32(dst))
     result = finish(stream)
     check(src not in result and dst not in result, "Whole file in BPS")
-    return result, copy
+    return result, copied
 
 
 def entry(path, patch, dirs):
@@ -124,27 +157,22 @@ def entry(path, patch, dirs):
     return commands
 
 
-class Parts:
-    def __init__(self, directory, prefix, limit=32 << 20):
-        self.directory, self.prefix, self.limit = directory, prefix, limit
-        self.files = []
-        self.reset()
-
-    def reset(self):
+class Patch:
+    """Accumulate one BPM. Never silently split a release into more parts."""
+    def __init__(self, limit=MAX_PATCH):
+        self.limit = limit
         self.buf = bytearray(b"BPM1") + number(0)
         self.dirs = set()
 
     def add(self, path, patch):
-        chunk = entry(path, patch, self.dirs)
-        if len(self.buf) + len(chunk) + 4 > self.limit:
-            self.flush()
-            chunk = entry(path, patch, self.dirs)
-        check(len(self.buf) + len(chunk) + 4 <= self.limit, "Output exceeds single-part size")
+        dirs = self.dirs.copy()
+        chunk = entry(path, patch, dirs)
+        check(len(self.buf) + len(chunk) + 4 <= self.limit, "Single BPM size limit exceeded")
+        self.dirs = dirs
         self.buf += chunk
 
-    def flush(self):
-        if len(self.buf) > 5:
-            name = self.directory / (self.prefix + "-%02d.bpm" % (len(self.files) + 1))
-            name.write_bytes(finish(self.buf))
-            self.files.append(name)
-            self.reset()
+    def write(self, path):
+        check(len(self.buf) > 5, "Empty World 1 patch")
+        with path.open("xb") as out:
+            out.write(self.buf)
+            out.write(struct.pack("<I", crc32(self.buf)))

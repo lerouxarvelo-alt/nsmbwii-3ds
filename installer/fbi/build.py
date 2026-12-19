@@ -5,11 +5,11 @@ import os
 from pathlib import Path
 import shutil
 import subprocess as sp
-from prepare import prepare, HERE
+from prepare import prepare, HERE, VERSION
 
-CIA = "World1-Setup-0.1.1.cia"
+CIA = f"World1-Setup-{VERSION}.cia"
 QR = "World1-FBI-QR.png"
-URL = "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/" + CIA
+URL = f"https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v{VERSION}/{CIA}"
 TITLE = 0x000400000E721F00
 
 
@@ -68,8 +68,9 @@ def build(release, out):
         "-I.", "-isystem", sdk/"libctru/include", "-L"+str(sdk/"libctru/lib"),
         HERE/"main.c", HERE/"setup.c", HERE/"ui.c", "-o", "World1.elf",
         "-Wl,--start-group", "-lctru", "-lm", "-lc", "-lsysbase", "-lgcc", "-Wl,--end-group")
+    major, minor, micro = VERSION.split(".")
     run("makerom", "-f", "cia", "-target", "t", "-o", CIA, "-elf", "World1.elf",
-        "-rsf", HERE/"world1.rsf", "-major", "0", "-minor", "1", "-micro", "1",
+        "-rsf", HERE/"world1.rsf", "-major", major, "-minor", minor, "-micro", micro,
         "-icon", "icon.icn", "-banner", "banner.bnr")
     verify_header(out/CIA)
     print(hashlib.sha256((out/CIA).read_bytes()).hexdigest(), CIA)

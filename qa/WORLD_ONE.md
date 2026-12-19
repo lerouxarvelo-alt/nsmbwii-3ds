@@ -21,15 +21,19 @@ On the old build, fresh 1-1 captures showed loose items with Any Item on. The re
 
 ## Installer verification
 
-The v0.1.1 release keeps the five v0.1.0 patches. Two local builds matched on all 453 overlay files. An independent decoder and the GodMode9 2.2.3 patch reader reconstructed those files from the matching Gold input.
+The v0.1.2 installer uses one download and one BPM. An independent decoder and the GodMode9 2.2.3 patch reader reconstructed all 453 files from the matching Gold input. Every output matched the previous release byte for byte. The new encoding reduces the BPS operation count from 1,509,918 to 9,251, including 34,857 to 272 for `C03.bcstm`. These counts measure patch instructions. We do not yet have a hardware timing comparison.
 
-The GodMode9 script passed 41 tests using the real parser and patch reader with simulated SD operations. Cases included a fresh install, an existing mod with extra files, cancellation, damaged parts, backup name collisions, failed moves and rollback. We checked that the script verifies the replacement before moving the old mod. These tests cannot reproduce a physical power loss on FAT.
+The GodMode9 script passed 41 tests using the real parser and patch reader with simulated SD operations. Cases included a fresh install, an existing mod with extra files, cancellation, damaged input, backup name collisions, failed moves and rollback. Verification finished before the old mod moved. These tests cannot reproduce a physical power loss on FAT.
+
+### Universal-Updater
+
+The store has one download action. Its 92 MiB ZIP replaces six transfers totaling 125.5 MiB. A host check read the ZIP using libarchive and the C++ regular expression and suffix rules from Universal-Updater. It extracted only the versioned BPM and script, rejected twelve unrelated or unsafe names, and matched the two files inside the CIA. This check simulated the queue on a computer.
 
 ### FBI installation path
 
-We installed [World 1 Setup](../installer/fbi) in an isolated Azahar 2127.1.1 profile. The original app was tested for pause and resume on Old 3DS and repeat runs on New 3DS. In Old 3DS mode, we installed v0.1.1 over v0.1.0 with all six older files and a test mod and save present. The app reused the five parts, backed up the old script and reached **Ready for GodMode9**. We repeated setup with an empty gm9 directory and verified all six files by SHA-256. The test mod and save remained intact in both runs.
+We installed [World 1 Setup](../installer/fbi) in an isolated Azahar 2127.1.1 profile with the v0.1.1 script, an old patch fixture and test mod and save files. We paused copying at 6%, resumed and watched the same bar continue through verification. At **Ready for GodMode9**, the two prepared files matched the CIA. The backup matched the old script. The earlier patch fixture, test mod and save stayed intact. A second run verified both prepared files and left the original backup in place. A clean source rebuild matched the ZIP, the embedded application, both RomFS files, the icon and the banner byte for byte. Only the CIA ticket and title metadata differed.
 
-The host tests passed with address and undefined behavior sanitizers. We verified the CIA contains only the five expected patches and script in RomFS. Two desktop QR readers decoded the FBI and Universal-Updater URLs at four sizes. A physical 3DS camera scan, FBI network transfer and end-to-end upgrade in GodMode9 remain unverified.
+Host tests with address and undefined behavior sanitizers covered fresh installation, both previous scripts, reuse, conflicts, failures and restoration. Two desktop QR readers decoded both links across 36 trailer frames and scaled samples. Physical camera scans, the two on-console network routes and the complete GodMode9 installation on a 3DS still need testing for this version.
 
 ## Recheck the routes
 

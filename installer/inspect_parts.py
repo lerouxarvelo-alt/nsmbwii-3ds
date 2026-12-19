@@ -2,11 +2,12 @@
 from struct import unpack_from
 from zlib import crc32
 from gold import check, digest
+from beat import MAX_PATCH
 
 
 class Reader:
     def __init__(self, raw, magic):
-        check(9 <= len(raw) <= 32 << 20, "Invalid patch size")
+        check(9 <= len(raw) <= (MAX_PATCH if magic == b"BPM1" else 64 << 20), "Invalid patch size")
         check(raw[:4] == magic, "Wrong patch type")
         check(crc32(raw[:-4]) == unpack_from("<I", raw, len(raw) - 4)[0], "Damaged patch")
         self.buf, self.i, self.stop = raw, 4, len(raw) - 4

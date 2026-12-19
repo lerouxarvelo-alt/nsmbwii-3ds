@@ -20,7 +20,22 @@ static void show(const Screen *s) {
 static bool progress(const Screen *s) {
     if (!aptMainLoop()) { quitting=true; return false; }
     hidScanInput();
-    if (hidKeysDown() & KEY_B) return false;
+    if (hidKeysDown() & KEY_B) {
+        /* Keep the current streams, digest and byte position while paused.
+         * Exiting still unwinds the transfer to clean up its own temp file. */
+        Screen paused = *s;
+        paused.status = PAUSED;
+        show(&paused);
+        while (aptMainLoop()) {
+            hidScanInput();
+            u32 keys = hidKeysDown();
+            if (keys & (KEY_B | KEY_START)) break;
+            if (keys & KEY_A) { show(s); return true; }
+            gspWaitForVBlank();
+        }
+        quitting = true;
+        return false;
+    }
     if (previous!=s->status || osGetTime()-last_draw>=90) show(s);
     return true;
 }

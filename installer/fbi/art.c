@@ -25,8 +25,8 @@ int main(int argc, char **argv) {
         draw_sky(canvas,400,240);
         rgb("top.rgb",400,240);
         for (int n=INTRO; n<=HASH_ERROR; ++n) {
-            Screen s={.status=(Status)n,.step=71,.length=100,.file="World1-0.1.0-03.bpm",
-                      .number=3,.total=6,.free_bytes=500*MIB,.required=512*MIB,.error=5};
+            Screen s={.status=(Status)n,.done=n==COPYING?36:71,.work=100,.file="World1-0.1.2.bpm",
+                      .number=1,.total=2,.free_bytes=500*MIB,.required=512*MIB,.error=5};
             draw_menu(canvas,&s);
             char name[32];
             snprintf(name,sizeof name,"panel-%02d.rgb",n);

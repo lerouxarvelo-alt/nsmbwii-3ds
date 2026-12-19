@@ -6,14 +6,12 @@ import re
 from gold import Gold, TITLE, check, digest
 import beat
 
-VERSION = "0.1.1"
-# The installer changed. Keep these names so 0.1.0 downloads remain usable.
-PATCH_VERSION = "0.1.0"
+VERSION = "0.1.2"
 REPO = "lerouxarvelo-alt/nsmbwii-3ds"
 PROJECT = "https://github.com/" + REPO
 BASE = PROJECT + "/releases/download/v" + VERSION + "/"
 STORE = "https://raw.githubusercontent.com/" + REPO + "/main/3ds/World1.unistore"
-STEM = "World1-" + PATCH_VERSION
+PATCH_NAME = "World1-" + VERSION + ".bpm"
 SCRIPT = "World1.gm9"
 ZIP = "World1-" + VERSION + "-3DS.zip"
 
@@ -103,7 +101,7 @@ def validate_kind(name, data):
 def make_parts(overlay, gold, directory):
     names = verify_overlay(overlay)
     rows = {}
-    parts = beat.Parts(directory, STEM)
+    encoded_files = []
     for i, name in enumerate(sorted(names), 1):
         origin = original(name, gold)
         src = gold.get(origin)
@@ -114,13 +112,20 @@ def make_parts(overlay, gold, directory):
             encoded, copied = beat.bps(src, data, origin == name)
         except ValueError as error:
             raise ValueError(f"{name} from {origin}: {error}") from error
-        parts.add(name, encoded)
+        encoded_files.append((name, encoded))
         rows[name] = {"original": origin, "source": digest(src), "target": names[name],
                       "input": len(src), "output": len(data), "source_copied": copied}
         if i % 50 == 0 or i == len(names):
             print(f"Built {i}/{len(names)}", flush=True)
-    parts.flush()
-    return rows, parts.files
+    # GM9 reopens the patch for every file. On FAT a seek to the end
+    # walks the cluster chain. Put small entries first, large streams last.
+    encoded_files.sort(key=lambda pair: (len(pair[1]), pair[0]))
+    patch = beat.Patch()
+    for name, encoded in encoded_files:
+        patch.add(name, encoded)
+    filename = directory / PATCH_NAME
+    patch.write(filename)
+    return rows, [filename]
 
 PATCH_DIR = "gm9/in/World1/"
 SCRIPT_SD = "gm9/scripts/" + SCRIPT
@@ -130,34 +135,45 @@ HERE = Path(__file__).resolve().parent
 LICENSES = ("LICENSE", "SMBNext-LICENSE.txt")
 
 
+def one_patch(parts):
+    check(len(parts) == 1 and parts[0].name == PATCH_NAME, "Expected one World 1 BPM")
+    return parts[0]
+
+
 def us_store(parts):
-    paths = [PATCH_DIR + path.name for path in parts] + [SCRIPT_SD]
+    patch = PATCH_DIR + one_patch(parts).name
+    archive = "sdmc:/" + PATCH_DIR + "World1-" + VERSION + ".uu-tmp.zip"
+    # Universal-Updater appends the regex suffix to output. Match just
+    # "gm9/" and allow only the exact patch and script in the ZIP. Both
+    # are extracted in one pass, with the verified script packaged last.
+    permitted = "|".join(name[4:].replace(".", "[.]") for name in (patch, SCRIPT_SD))
     actions = [
-        {"type": "mkdir", "directory": "sdmc:/" + PATCH_DIR},
-        {"type": "mkdir", "directory": "sdmc:/gm9/scripts/"},
+        {"type": "downloadFile", "file": BASE + ZIP, "output": archive},
+        {"type": "extractFile", "file": archive, "input": "^gm9/(?=(" + permitted + ")$)",
+         "output": "sdmc:/gm9/"},
+        {"type": "deleteFile", "file": archive},
     ]
-    actions.extend({"type": "downloadFile", "file": BASE + p.split("/")[-1],
-                    "output": "sdmc:/" + p} for p in paths)
     return {
         "storeInfo": {
             "title": "NSMB Wii 3DS - World 1", "author": REPO.split("/")[0],
             "description": "World 1 preview for USA digital NSMB2 Gold Edition",
-            "file": "World1.unistore", "url": STORE, "version": 3, "revision": 2
+            "file": "World1.unistore", "url": STORE, "version": 3, "revision": 3
         },
         "storeContent": [{
             "info": {
                 "title": "NSMB Wii 3DS - World 1", "author": REPO.split("/")[0],
                 "version": "v" + VERSION, "console": ["3DS"], "category": ["game", "utility"],
-                "description": "No HOME icon. After download, power off. Hold START as you power on. In GodMode9 choose HOME > Scripts > World1.",
+                "description": "One download. Let it unpack, then hold START at power-on. GodMode9 > HOME > Scripts > World1.",
                 "preinstall_message": ("USA digital Gold. 512 MiB free.\n"
-                                       "No HOME icon. Once downloaded,\n"
-                                       "power off. Hold START at boot.\n"
+                                       "One download. No HOME icon.\n"
+                                       "Power off. Hold START at boot.\n"
                                        "GodMode9 > HOME > Scripts > World1"),
-                "last_updated": "2026-12-18 at 22:39 (UTC)", "wiki": PROJECT + "#readme",
-                "installed_files": ["sdmc:/" + p for p in paths]
+                "last_updated": "2026-12-19 at 01:08 (UTC)", "wiki": PROJECT + "#readme",
+                # UU treats ANY match as installed. Older releases share
+                # the same script path, so identify this version by its BPM.
+                "installed_files": ["sdmc:/" + patch]
             },
-            "Download World 1": actions,
-            "Update installer only": [actions[1], actions[-1]]
+            "Download World 1": actions
         }]
     }
 
@@ -171,11 +187,12 @@ def free_space(rows, parts):
 
 
 def gm9(rows, parts):
+    patch = one_patch(parts)
     check(free_space(rows, parts) <= (512 << 20), "Increase SD space requirement")
     script = [
         "# NSMB Wii 3DS World 1 v" + VERSION + " by " + REPO.split("/")[0],
         "# Keep any existing Gold mod active until every new file is verified.",
-        'set PREVIEW_MODE "NSMB Wii 3DS - World 1\\nUSA digital Gold Edition\\nSD installation"',
+        'set PREVIEW_MODE "NSMB Wii 3DS - World 1\\nUSA digital Gold Edition\\nOffline install from SD"',
         'set ERRORMSG "Installation stopped. Game and saves are unchanged."',
         'set DEST "' + LUMA + '"',
         'set CONTENT "' + CONTENT + '"',
@@ -222,14 +239,14 @@ def gm9(rows, parts):
         '        goto done',
         '    end',
         'else',
-        '    if not ask "Install World 1 on USA Gold?\\nAllow 512 MiB free before download.\\nThis takes time. Keep power on."',
+        '    if not ask "Install World 1 on USA Gold?\\nKeep power on until it finishes.\\nLarge files can take time."',
         '        goto done',
         '    end',
         'end',
     ])
-    script.append("# Check every download before extracting anything.")
-    for part in parts:
-        test('not sha "$[PATCH]' + part.name + '" ' + digest(part.read_bytes()).upper(), "damaged")
+    script.append('set PREVIEW_MODE "World 1 - Offline install\\nChecking the package on your SD.\\nKeep the power on."')
+    test('not sha "$[PATCH]' + patch.name + '" ' + digest(patch.read_bytes()).upper(), "damaged")
+    script.append('set PREVIEW_MODE "World 1 - Offline install\\nPreparing files from Gold.\\nKeep the power on."')
     test('exist "$[WORK]"', "collision")
     script.extend([
         'if not isdir "0:/gm9/out"',
@@ -272,8 +289,9 @@ def gm9(rows, parts):
         src = sources[row["original"]]
         test(f'not cp "{src}" "$[D]/{filename}"', "unmount")
     script.append("imgumount")
-    for part in parts:
-        test('not applybpm "$[PATCH]' + part.name + '" "$[SRC]" "$[NEW]"', "badpatch")
+    script.append('set PREVIEW_MODE "World 1 - Offline install\\nApplying one patch from the SD.\\nThe bar can pause on large files.\\nPress A when the patch finishes."')
+    test('not applybpm "$[PATCH]' + patch.name + '" "$[SRC]" "$[NEW]"', "badpatch")
+    script.append('set PREVIEW_MODE "World 1 - Offline install\\nChecking the installed files.\\nKeep the power on."')
     script.append("# Check every final file before exposing the overlay to Luma.")
     previous = None
     for name, row in sorted(rows.items()):
@@ -290,6 +308,7 @@ def gm9(rows, parts):
         '    end',
         'end'
     ])
+    script.append('set PREVIEW_MODE "World 1 - Offline install\\nActivating World 1.\\nKeep the power on."')
     # GM9 -n disables cancellation. -k skips a collision and may report
     # success, so check both paths around each same-volume directory rename.
     # The backup is a sibling of WORK. No cleanup can remove the backup.
@@ -322,6 +341,7 @@ def gm9(rows, parts):
     test('not isdir "$[DEST]"', "undo")
     script.extend([
         'rm -o -s "$[WORK]"',
+        'set PREVIEW_MODE "World 1 - Installed\\nOpen Gold and select Wii Save."',
         'if chk "$[SWAP]" "yes"',
         '    echo "World 1 installed!\\nPrevious mod saved in\\n$[OLD]\\nOpen Gold and select Wii Save."',
         'else',
@@ -376,7 +396,7 @@ def gm9(rows, parts):
         'echo "USA digital Gold was not found.\\nCheck your installed game."',
         'goto done',
         '@damaged',
-        'echo "Missing or damaged patch.\\nDownload all parts and try again."',
+        'echo "Missing or damaged patch.\\nRun Download World 1 or Setup again."',
         'goto done',
         '@space',
         'echo "Could not create a folder.\\nCheck the SD card and free space."',
@@ -398,6 +418,7 @@ def gm9(rows, parts):
     ])
     for name in LICENSES:
         script.extend(("# " + line).rstrip() for line in (HERE / name).read_text(encoding="ascii").splitlines())
+    check(all("\n" not in line and "\r" not in line for line in script), "Unescaped line break")
     check(all(len(line) < 240 for line in script), "Line too long")
     result = ("\n".join(script) + "\n").encode("ascii")
     check(len(result) <= 128 << 10, "Script outside tested size")
@@ -406,15 +427,19 @@ def gm9(rows, parts):
 
 def manual(path, parts, script):
     from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
-    files = {PATCH_DIR + p.name: p for p in parts}
+    patch = one_patch(parts)
+    files = {PATCH_DIR + patch.name: patch}
     files[SCRIPT_SD] = script
     files.update({name: HERE / name for name in (*LICENSES, "INSTALL.txt")})
-    with ZipFile(path, "x") as zf:
+    with ZipFile(path, "x", allowZip64=False) as zf:
         for name, source in sorted(files.items()):
-            info = ZipInfo(name, (2026, 12, 18, 0, 0, 0))
+            info = ZipInfo(name, (2026, 12, 19, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             zf.writestr(info, source.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=6)
+    check(2 * path.stat().st_size < 512 << 20 and
+          path.stat().st_size + patch.stat().st_size + (32 << 20) <= 512 << 20,
+          "ZIP exceeds Universal-Updater free space budget")
     with ZipFile(path) as zf:
         check(zf.namelist() == sorted(files), "Bad ZIP file list")
         for name, source in files.items():
@@ -454,10 +479,11 @@ def main():
     release.mkdir(parents=True)
     rows, parts = make_parts(args.overlay, gold, release)
     layout = verify(parts, rows, gold, args.overlay)
-    print("Independent byte comparisons passed for", len(rows), "files in", len(parts), "parts", flush=True)
+    print("Independent byte comparisons passed for", len(rows), "files in", len(parts), "patch", flush=True)
     write_product(args.out, rows, parts)
     summary = {
-        "files": len(rows), "parts": len(parts), "download": sum(p.stat().st_size for p in parts),
+        "files": len(rows), "parts": len(parts), "downloads": 1,
+        "download": (release / ZIP).stat().st_size, "patch_bytes": one_patch(parts).stat().st_size,
         "output": sum(r["output"] for r in rows.values()), "source": sum(r["input"] for r in rows.values()),
         "source_copied": sum(r["source_copied"] for r in rows.values()),
         "free_space_estimate": free_space(rows, parts),

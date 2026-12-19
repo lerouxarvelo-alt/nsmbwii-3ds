@@ -232,28 +232,30 @@ void draw_menu(uint8_t *p, const Screen *s) {
             if ((x^y)&16) box(x,y,16,16,0x1169b5);
     roundbox(8,12,304,170,11,INK);
     roundbox(8,8,304,170,11,0xf2fbff);
-    bool active = s->status >= CHECKING && s->status <= VERIFYING;
+    bool active = (s->status >= CHECKING && s->status <= VERIFYING) || s->status == PAUSED;
     bool problem = s->status >= COLLISION;
     Color accent = problem ? RED : s->status==READY ? GREEN : BLUE;
     char msg[64];
     const char *headline = "World 1 Setup";
+    const char *phase = "";
     const char *body[4] = {"For USA digital Gold", "1. Prepare the SD here.", "2. Run GodMode9 next.", "Your saves stay intact."};
     switch (s->status) {
-    case CHECKING: headline="Checking the SD"; break;
-    case COPYING: headline="Copying files"; break;
-    case VERIFYING: headline="Verifying files"; break;
-    case INTRO: break;
+    case CHECKING: phase="Checking your SD card"; break;
+    case COPYING: phase="Copying to your SD card"; break;
+    case VERIFYING: phase="Verifying the SD copy"; break;
+    case PAUSED: headline="Setup paused"; phase="Resume from here."; break;
+    case INTRO: headline="World 1 Setup 0.1.2"; break;
     case READY:
         headline = "Ready for GodMode9";
-        body[0] = "6 of 6 files verified";
+        body[0] = "SD setup 100% verified";
         body[1] = "Power off. Hold START";
         body[2] = "while powering on.";
         body[3] = "HOME > Scripts > World1";
         break;
     case CANCELLED:
-        headline="Setup paused";
+        headline="Setup stopped";
         body[0]="Safe to exit.";
-        body[1]="Start again to resume.";
+        body[1]="Press A to try again.";
         body[2]="Verified files stay";
         body[3]="on your SD card.";
         break;
@@ -287,23 +289,25 @@ void draw_menu(uint8_t *p, const Screen *s) {
     box(24,49,272,2,0xc4e5f5);
     if (active) {
         char label[48];
-        unsigned pct=(unsigned)(100ULL*s->step/(s->length?s->length:1));
-        snprintf(label,sizeof label,"File %u of %u    %u%%",s->number,s->total,pct);
+        unsigned pct=setup_percent(s);
+        snprintf(label,sizeof label,"Overall progress  %u%%",pct);
         line(64,label,INK);
-        line(88,s->file,BLUE);
+        if (s->number==s->total && (s->status==COPYING || s->status==VERIFYING))
+            phase="Finishing setup";
+        line(88,phase,BLUE);
         roundbox(24,113,272,20,6,INK);
         box(28,117,264,12,0xcbe2ef);
         box(28,117,264*pct/100,12,0x2ba449);
         box(28,117,264*pct/100,4,0x80e341);
-        line(146,"Keep the power on.",INK);
+        line(146,s->status==PAUSED?"Exit stops this copy.":"Keep the power on.",INK);
     } else {
         for(unsigned i=0; i<4; ++i)
             line(63+26*i,body[i],i==0?accent:(i==3 && s->status==READY?GREEN:INK));
     }
     box(0,186,w,54,INK);
     box(0,186,w,2,0x3fa1cd);
-    if (s->status==INTRO || s->status==CANCELLED) {
-        key(38,"A",s->status==INTRO?"Prepare SD":"Resume",GREEN);
+    if (s->status==INTRO || s->status==PAUSED || s->status==CANCELLED) {
+        key(38,"A",s->status==INTRO?"Prepare SD":s->status==PAUSED?"Resume":"Retry",GREEN);
         key(227,"B","Exit",RED);
     } else if (active) {
         key(126,"B","Pause",RED);

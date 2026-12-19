@@ -6,14 +6,14 @@
     "file": "World1.unistore",
     "url": "https://raw.githubusercontent.com/lerouxarvelo-alt/nsmbwii-3ds/main/3ds/World1.unistore",
     "version": 3,
-    "revision": 2
+    "revision": 3
   },
   "storeContent": [
     {
       "info": {
         "title": "NSMB Wii 3DS - World 1",
         "author": "lerouxarvelo-alt",
-        "version": "v0.1.1",
+        "version": "v0.1.2",
         "console": [
           "3DS"
         ],
@@ -21,68 +21,29 @@
           "game",
           "utility"
         ],
-        "description": "No HOME icon. After download, power off. Hold START as you power on. In GodMode9 choose HOME > Scripts > World1.",
-        "preinstall_message": "USA digital Gold. 512 MiB free.\nNo HOME icon. Once downloaded,\npower off. Hold START at boot.\nGodMode9 > HOME > Scripts > World1",
-        "last_updated": "2026-12-18 at 22:39 (UTC)",
+        "description": "One download. Let it unpack, then hold START at power-on. GodMode9 > HOME > Scripts > World1.",
+        "preinstall_message": "USA digital Gold. 512 MiB free.\nOne download. No HOME icon.\nPower off. Hold START at boot.\nGodMode9 > HOME > Scripts > World1",
+        "last_updated": "2026-12-19 at 01:08 (UTC)",
         "wiki": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds#readme",
         "installed_files": [
-          "sdmc:/gm9/in/World1/World1-0.1.0-01.bpm",
-          "sdmc:/gm9/in/World1/World1-0.1.0-02.bpm",
-          "sdmc:/gm9/in/World1/World1-0.1.0-03.bpm",
-          "sdmc:/gm9/in/World1/World1-0.1.0-04.bpm",
-          "sdmc:/gm9/in/World1/World1-0.1.0-05.bpm",
-          "sdmc:/gm9/scripts/World1.gm9"
+          "sdmc:/gm9/in/World1/World1-0.1.2.bpm"
         ]
       },
       "Download World 1": [
         {
-          "type": "mkdir",
-          "directory": "sdmc:/gm9/in/World1/"
-        },
-        {
-          "type": "mkdir",
-          "directory": "sdmc:/gm9/scripts/"
-        },
-        {
           "type": "downloadFile",
-          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World1-0.1.0-01.bpm",
-          "output": "sdmc:/gm9/in/World1/World1-0.1.0-01.bpm"
+          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.2/World1-0.1.2-3DS.zip",
+          "output": "sdmc:/gm9/in/World1/World1-0.1.2.uu-tmp.zip"
         },
         {
-          "type": "downloadFile",
-          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World1-0.1.0-02.bpm",
-          "output": "sdmc:/gm9/in/World1/World1-0.1.0-02.bpm"
+          "type": "extractFile",
+          "file": "sdmc:/gm9/in/World1/World1-0.1.2.uu-tmp.zip",
+          "input": "^gm9/(?=(in/World1/World1-0[.]1[.]2[.]bpm|scripts/World1[.]gm9)$)",
+          "output": "sdmc:/gm9/"
         },
         {
-          "type": "downloadFile",
-          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World1-0.1.0-03.bpm",
-          "output": "sdmc:/gm9/in/World1/World1-0.1.0-03.bpm"
-        },
-        {
-          "type": "downloadFile",
-          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World1-0.1.0-04.bpm",
-          "output": "sdmc:/gm9/in/World1/World1-0.1.0-04.bpm"
-        },
-        {
-          "type": "downloadFile",
-          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World1-0.1.0-05.bpm",
-          "output": "sdmc:/gm9/in/World1/World1-0.1.0-05.bpm"
-        },
-        {
-          "type": "downloadFile",
-          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World1.gm9",
-          "output": "sdmc:/gm9/scripts/World1.gm9"
-        }
-      ],
-      "Update installer only": [
-        {
-          "type": "mkdir",
-          "directory": "sdmc:/gm9/scripts/"
-        },
-        {
-          "type": "downloadFile",
-          "file": "https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.1/World1.gm9",
-          "output": "sdmc:/gm9/scripts/World1.gm9"
+          "type": "deleteFile",
+          "file": "sdmc:/gm9/in/World1/World1-0.1.2.uu-tmp.zip"
         }
       ]
     }

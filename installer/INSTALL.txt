@@ -1,24 +1,27 @@
-NSMB Wii 3DS - World 1   v0.1.1
+NSMB Wii 3DS - World 1   v0.1.2
 https://github.com/lerouxarvelo-alt/nsmbwii-3ds
 
 Requires the installed USA digital Gold Edition of New Super Mario Bros. 2,
 Luma3DS with game patching enabled and GodMode9. Leave at least 512 MiB free
 on the SD card before copying these files. Keep the console charged.
 
-If you downloaded all five parts with v0.1.0, you only need the new
-gm9/scripts/World1.gm9. Universal-Updater offers "Update installer only".
-Otherwise, extract this ZIP on a computer and merge its gm9 folder into
-the one at the root of the SD card. Keep existing unrelated files.
-You can also use the Universal-Updater or FBI QR instead of this ZIP.
+This ZIP is the entire download. If World 1 is already working, you can
+keep playing. This version only changes the installer.
+
+On a computer, extract this ZIP and merge its gm9 folder into the one at
+the root of the SD card. Keep unrelated files. If you used Universal-Updater
+or World 1 Setup instead, skip the manual copy.
 
 1. With the SD card inserted, turn the console completely off. Hold START
    before pressing POWER. If Luma lists several tools, choose GodMode9.
 2. Press HOME at the drive list. Choose Scripts... > World1 and press A.
 3. Accept the installation prompt. If an older Gold mod is present, the
-   prompt gives its backup path. The installer checks the patches, the
+   prompt gives its backup path. The installer checks the patch, the
    original Gold files and all new files first. It then moves the whole
    previous mod folder to sd:/gm9/out/Gold-backup-<date>-<time> and
-   activates the new folder. Leave the power on until "World 1 installed!"
+   activates the new folder. This is offline. Large files can take time.
+   When "Patch successfully applied" appears, press A to start the final
+   checks. Keep power on until you see "World 1 installed!"
 4. Power off. Hold SELECT as you power on. Check "Enable game patching"
    in Luma3DS. Press START to save. This enables patches for other games too.
 5. Launch Gold Edition and choose Wii Save. The preview ends at World 1.
@@ -37,7 +40,7 @@ If activation fails with the title path vacant, the script tries to restore
 the old folder. If interrupted or if the script asks you to check the SD,
 keep the title folder, dated backup and gm9/out/World1 work folder intact
 until you confirm which is active. Do not share the work folder.
-After success, the five .bpm files and gm9/scripts/World1.gm9 are optional.
+After success, World1-0.1.2.bpm and gm9/scripts/World1.gm9 are optional.
 
 The package includes source-dependent patches with adapted resources.
 It contains no game image. Original game content belongs to its owners.

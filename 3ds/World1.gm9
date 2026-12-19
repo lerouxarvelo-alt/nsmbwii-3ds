@@ -1,6 +1,6 @@
-# NSMB Wii 3DS World 1 v0.1.1 by lerouxarvelo-alt
+# NSMB Wii 3DS World 1 v0.1.2 by lerouxarvelo-alt
 # Keep any existing Gold mod active until every new file is verified.
-set PREVIEW_MODE "NSMB Wii 3DS - World 1\nUSA digital Gold Edition\nSD installation"
+set PREVIEW_MODE "NSMB Wii 3DS - World 1\nUSA digital Gold Edition\nOffline install from SD"
 set ERRORMSG "Installation stopped. Game and saves are unchanged."
 set DEST "0:/luma/titles/0004000000137E00"
 set CONTENT "A:/title/00040000/00137E00/content"
@@ -43,26 +43,15 @@ if chk "$[SWAP]" "yes"
         goto done
     end
 else
-    if not ask "Install World 1 on USA Gold?\nAllow 512 MiB free before download.\nThis takes time. Keep power on."
+    if not ask "Install World 1 on USA Gold?\nKeep power on until it finishes.\nLarge files can take time."
         goto done
     end
 end
-# Check every download before extracting anything.
-if not sha "$[PATCH]World1-0.1.0-01.bpm" BA364FDD5AAF62B27CE7CB4211E94476F913B567B90D5B5FBB9BF5357C59F481
+set PREVIEW_MODE "World 1 - Offline install\nChecking the package on your SD.\nKeep the power on."
+if not sha "$[PATCH]World1-0.1.2.bpm" 7AF8934FDEA52BEC8AC90C971FAB3D475F242130B6E36FBC5AF63DFC01B02E1C
     goto damaged
 end
-if not sha "$[PATCH]World1-0.1.0-02.bpm" D0331DD9DAADBB86A453389551F68BBFD1C6937F22EF878B6460F44A876FCECB
-    goto damaged
-end
-if not sha "$[PATCH]World1-0.1.0-03.bpm" 47A6705A279E57CAE414E58501F9610672100F95C40A648F729D6D21CA073591
-    goto damaged
-end
-if not sha "$[PATCH]World1-0.1.0-04.bpm" 1C865B0F318154B60B81D70E70729B716CF62F9E0F9F9F00318BCCE9D3872A0A
-    goto damaged
-end
-if not sha "$[PATCH]World1-0.1.0-05.bpm" 8037963FB45660C53B37CBA30CE5C7A22E9B40711AF2D54B72E40274681F74E7
-    goto damaged
-end
+set PREVIEW_MODE "World 1 - Offline install\nPreparing files from Gold.\nKeep the power on."
 if exist "$[WORK]"
     goto collision
 end
@@ -1679,21 +1668,11 @@ if not cp "$[G38]" "$[D]/S2_WC59.sarc"
     goto unmount
 end
 imgumount
-if not applybpm "$[PATCH]World1-0.1.0-01.bpm" "$[SRC]" "$[NEW]"
+set PREVIEW_MODE "World 1 - Offline install\nApplying one patch from the SD.\nThe bar can pause on large files.\nPress A when the patch finishes."
+if not applybpm "$[PATCH]World1-0.1.2.bpm" "$[SRC]" "$[NEW]"
     goto badpatch
 end
-if not applybpm "$[PATCH]World1-0.1.0-02.bpm" "$[SRC]" "$[NEW]"
-    goto badpatch
-end
-if not applybpm "$[PATCH]World1-0.1.0-03.bpm" "$[SRC]" "$[NEW]"
-    goto badpatch
-end
-if not applybpm "$[PATCH]World1-0.1.0-04.bpm" "$[SRC]" "$[NEW]"
-    goto badpatch
-end
-if not applybpm "$[PATCH]World1-0.1.0-05.bpm" "$[SRC]" "$[NEW]"
-    goto badpatch
-end
+set PREVIEW_MODE "World 1 - Offline install\nChecking the installed files.\nKeep the power on."
 # Check every final file before exposing the overlay to Luma.
 set D "$[NEW]"
 if not sha "$[D]/code.bin" 45FF741E93C6ED13771A93A86463A17CE3C0ACAD51DF8A15ADE87087ABF33029
@@ -3077,6 +3056,7 @@ if not isdir "0:/luma/titles"
         goto conflict
     end
 end
+set PREVIEW_MODE "World 1 - Offline install\nActivating World 1.\nKeep the power on."
 if chk "$[SWAP]" "yes"
     if not isdir "$[DEST]"
         goto conflict
@@ -3111,6 +3091,7 @@ if not isdir "$[DEST]"
     goto undo
 end
 rm -o -s "$[WORK]"
+set PREVIEW_MODE "World 1 - Installed\nOpen Gold and select Wii Save."
 if chk "$[SWAP]" "yes"
     echo "World 1 installed!\nPrevious mod saved in\n$[OLD]\nOpen Gold and select Wii Save."
 else
@@ -3165,7 +3146,7 @@ goto done
 echo "USA digital Gold was not found.\nCheck your installed game."
 goto done
 @damaged
-echo "Missing or damaged patch.\nDownload all parts and try again."
+echo "Missing or damaged patch.\nRun Download World 1 or Setup again."
 goto done
 @space
 echo "Could not create a folder.\nCheck the SD card and free space."

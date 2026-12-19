@@ -3,11 +3,13 @@ from pathlib import Path
 import tempfile
 import unittest
 import json
+import re
+from zipfile import ZipFile
 
 from gold import digest
 import beat
 import world1 as w
-from inspect_parts import verify
+from inspect_parts import apply_file, verify
 
 
 class Sample:
@@ -15,7 +17,7 @@ class Sample:
         self.root = directory
         self.rows = {}
         self.inputs = {}
-        self.writer = beat.Parts(directory, "World1-0.1.0", 400)
+        self.writer = beat.Patch()
         for i, name in enumerate(("code.bin", "exheader.bin", "romfs/Layout/WiiBoard.arc",
                                   "romfs/Layout/WiiWorld01.arc", "romfs/Model/Item/WiiYoshi.bcres")):
             src = bytes(range(256)) + bytes([i]) * 128
@@ -29,8 +31,8 @@ class Sample:
             path = directory / name
             path.parent.mkdir(exist_ok=True, parents=True)
             path.write_bytes(dst)
-        self.writer.flush()
-        self.parts = self.writer.files
+        self.parts = [directory / w.PATCH_NAME]
+        self.writer.write(self.parts[0])
 
     def get(self, key):
         return self.inputs[key]
@@ -46,9 +48,71 @@ class TestInstaller(unittest.TestCase):
         self.s = Sample(Path(self.work.name))
 
     def test_round_trip(self):
-        self.assertGreater(len(self.s.parts), 1)
+        self.assertEqual(len(self.s.parts), 1)
         self.assertEqual(set(self.s.read()), {p.name for p in self.s.parts})
         self.assertEqual(len(self.s.rows), 5)
+
+    def test_no_automatic_split(self):
+        writer = beat.Patch(limit=30)
+        with self.assertRaisesRegex(ValueError, "Single BPM"):
+            writer.add("romfs/small", b"x" * 31)
+        self.assertFalse(writer.dirs)
+        with self.assertRaises(ValueError):
+            writer.write(self.s.root / "empty.bpm")
+        for parts in ([], self.s.parts * 2, [Path("Other.bpm")]):
+            with self.assertRaises(ValueError):
+                w.us_store(parts)
+            with self.assertRaises(ValueError):
+                w.gm9(self.s.rows, parts)
+
+    def test_repeated_padding_and_periodic_data(self):
+        # The first matching zero run is a poor anchor. A long run and a
+        # short repeating seed should each need only a few operations.
+        src = b"x" + bytes(32) + b"a" + bytes(4096) + b"z"
+        for dst in (bytes(32768), bytes(2048) + b"x" + bytes(20480)):
+            raw, used = beat.bps(src, dst, False)
+            self.assertLess(len(raw), 80)
+            expect = dict(source=digest(src), target=digest(dst), output=len(dst), source_copied=used)
+            self.assertEqual(apply_file(raw, src, expect), dst)
+        for native in (False, True):
+            src = bytes(range(64)) + b"Z" * 12
+            dst = bytes(range(64)) * 130 + b"end"
+            raw, used = beat.bps(src, dst, native)
+            self.assertLess(len(raw), 80)
+            expect = dict(source=digest(src), target=digest(dst), output=len(dst), source_copied=used)
+            self.assertEqual(apply_file(raw, src, expect), dst)
+
+    def test_one_download(self):
+        script = self.s.root / w.SCRIPT
+        script.write_bytes(w.gm9(self.s.rows, self.s.parts))
+        archive = self.s.root / w.ZIP
+        w.manual(archive, self.s.parts, script)
+        store = w.us_store(self.s.parts)
+        [entry] = store["storeContent"]
+        self.assertEqual(set(entry), {"info", "Download World 1"})
+        fetch, extract, remove = entry["Download World 1"]
+        self.assertEqual([x["type"] for x in (fetch, extract, remove)],
+                         ["downloadFile", "extractFile", "deleteFile"])
+        self.assertEqual(fetch["file"], w.BASE + archive.name)
+        self.assertTrue(fetch["output"].endswith(".uu-tmp.zip"))
+        self.assertEqual(fetch["output"], extract["file"])
+        self.assertEqual(remove["file"], fetch["output"])
+        pattern = re.compile(extract["input"])
+        # Universal-Updater appends the unmatched suffix to the output.
+        actual = {}
+        with ZipFile(archive) as z:
+            for name in z.namelist():
+                match = pattern.search(name)
+                if match:
+                    actual[extract["output"] + name[match.end():]] = z.read(name)
+        targets = ["sdmc:/" + w.PATCH_DIR + w.PATCH_NAME, "sdmc:/" + w.SCRIPT_SD]
+        self.assertEqual(list(actual), targets)
+        self.assertEqual(actual[targets[0]], self.s.parts[0].read_bytes())
+        self.assertEqual(actual[targets[1]], script.read_bytes())
+        self.assertEqual(entry["info"]["installed_files"], targets[:1])
+        for bad in ("../" + w.SCRIPT_SD, w.SCRIPT_SD + ".old", "gm9/../boot.firm", "gm9/scripts/World1xgm9",
+                    "/gm9/scripts/World1.gm9", "gm9/in/World1/unknown.bpm", "gm9/scripts/Other.gm9"):
+            self.assertIsNone(pattern.search(bad), bad)
 
     def test_no_direct_file(self):
         with self.assertRaises(ValueError):
@@ -144,15 +208,11 @@ class TestInstaller(unittest.TestCase):
         store = w.us_store(self.s.parts)
         self.assertEqual(store["storeInfo"]["url"], w.STORE)
         entry = store["storeContent"][0]
-        actions = entry["Download World 1"]
-        self.assertEqual(store["storeInfo"]["revision"], 2)
+        self.assertEqual(store["storeInfo"]["revision"], 3)
         self.assertIn("HOME > Scripts > World1", entry["info"]["preinstall_message"])
-        self.assertEqual([a["type"] for a in actions],
-                         ["mkdir", "mkdir"] + ["downloadFile"] * (len(self.s.parts) + 1))
-        self.assertEqual(entry["Update installer only"], [actions[1], actions[-1]])
-        self.assertEqual(entry["Update installer only"][-1]["output"], "sdmc:/gm9/scripts/World1.gm9")
-        self.assertEqual([a["output"] for a in actions[2:]], entry["info"]["installed_files"])
-        self.assertEqual([a["file"] for a in actions[2:]], [w.BASE + p.name for p in self.s.parts] + [w.BASE + w.SCRIPT])
+        self.assertEqual(script.count("applybpm "), 1)
+        self.assertIn("Offline install", script)
+        self.assertTrue(all(line.count('"') % 2 == 0 for line in script.splitlines() if not line.startswith("#")))
 
     def test_live_store_has_no_queue_prompts(self):
         pairs = (w.HERE/"fbi"/"files.sha256").read_text().splitlines()
@@ -162,7 +222,7 @@ class TestInstaller(unittest.TestCase):
         self.assertEqual(w.us_store(names[:-1]), live)
         message = live["storeContent"][0]["info"]["preinstall_message"]
         self.assertIn("No HOME icon", message)
-        self.assertTrue(all(n.name.startswith("World1-0.1.0-") for n in names[:-1]))
+        self.assertEqual(names[:-1], [Path(w.PATCH_NAME)])
         self.assertEqual(w.digest((w.HERE.parent/"3ds"/w.SCRIPT).read_bytes()), pairs[-1].split()[0])
         self.assertLessEqual(max(map(len, message.splitlines())), 35)
 

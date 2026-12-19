@@ -18,13 +18,16 @@ typedef struct {
 } Entry;
 #include "payload.h"  /* Generated from checked release inputs, script last. */
 
-/* This exact public script is the only file we may move out of the way. */
-static const Entry previous = {
-    "World1.gm9", SCRIPTS "World1.gm9", 98051U,
-    "2abfacb2bccd2ffa9958ddbb6a397244f76de216b416af97a6b1503e16495852"
+/* Only these exact scripts may move to a version-specific backup. */
+static const Entry previous[] = {
+    {"World1-0.1.0.gm9", SCRIPTS "World1.gm9", 98051U,
+     "2abfacb2bccd2ffa9958ddbb6a397244f76de216b416af97a6b1503e16495852"},
+    {"World1-0.1.1.gm9", SCRIPTS "World1.gm9", 99753U,
+     "e57d28a62f3b94d3578393160e18100163ccf30af7abcd252f51bbe25a63441d"}
 };
 
 #define COUNT (sizeof(entries)/sizeof(entries[0]))
+_Static_assert(COUNT == 2, "Expected one BPM and one script");
 static uint8_t buffer[256*1024] __attribute__((aligned(64)));
 
 static int inspect(const char *path, struct stat *st) {
@@ -66,7 +69,9 @@ static bool publish(const char *src, const char *dst) {
 #endif
 }
 
-static bool verify(const char *path, const Entry *e, Screen *s, Refresh refresh) {
+/* One unit per byte when reading back a copy. Verifying an existing BPM
+ * earns both its copy and readback units. Old scripts earn no credit. */
+static bool verify(const char *path, const Entry *e, Screen *s, Refresh refresh, unsigned units) {
     SHA256 sha;
     sha_begin(&sha);
     int fd = open(path, O_RDONLY);
@@ -88,6 +93,7 @@ static bool verify(const char *path, const Entry *e, Screen *s, Refresh refresh)
         if ((uint32_t)n > e->length - s->step) { s->status = HASH_ERROR; break; }
         sha_feed(&sha, buffer, (size_t)n);
         s->step += n;
+        s->done += units * (uint32_t)n;
     }
     int error = errno;
     close(fd);
@@ -96,33 +102,32 @@ static bool verify(const char *path, const Entry *e, Screen *s, Refresh refresh)
 }
 
 /* The replacement has already been closed and verified. Recheck the old
- * script now, after potentially lengthy BPM copies. Do not pause between
+ * script now, after the potentially lengthy BPM copy. Do not pause between
  * moving it and installing the new script or attempting a rollback. */
-static bool upgrade_script(const char *tmp, Screen *s) {
+static bool upgrade_script(const char *tmp, const Entry *old, Screen *s) {
     char backup[96];
     struct stat st;
     s->status = SD_ERROR;
     for (unsigned n = 0; n < 100; ++n) {
-        snprintf(backup, sizeof(backup), PARTS "World1-0.1.0.gm9.bak%02u", n);
+        snprintf(backup, sizeof(backup), PARTS "%s.bak%02u", old->name, n);
         int found = inspect(backup, &st);
         if (found < 0) return false;
         if (found > 0) continue;
-        found = inspect(previous.path, &st);
+        found = inspect(old->path, &st);
         if (found < 0) return false;
-        if (!found || !S_ISREG(st.st_mode) || st.st_size != previous.length) {
+        if (!found || !S_ISREG(st.st_mode) || st.st_size != old->length) {
             s->status = COLLISION;
             return false;
         }
         s->status = CHECKING;
-        s->length = previous.length;
-        if (!verify(previous.path, &previous, s, NULL)) return false;
+        if (!verify(old->path, old, s, NULL, 0)) return false;
         s->status = SD_ERROR;
-        if (!publish(previous.path, backup)) return false;
-        if (publish(tmp, previous.path)) return true;
+        if (!publish(old->path, backup)) return false;
+        if (publish(tmp, old->path)) return true;
         int error = errno;
         /* Never displace a file that appeared during the swap. On failure
          * the original remains safe at the unique backup path. */
-        publish(backup, previous.path);
+        publish(backup, old->path);
         errno = error;
         return false;
     }
@@ -130,7 +135,7 @@ static bool upgrade_script(const char *tmp, Screen *s) {
     return false;
 }
 
-static bool transfer(const Entry *e, Screen *s, Refresh refresh, bool upgrade) {
+static bool transfer(const Entry *e, Screen *s, Refresh refresh, const Entry *upgrade) {
     char src[96], tmp[128];
     snprintf(src, sizeof(src), "romfs:/%s", e->name);
     int in = open(src, O_RDONLY);
@@ -164,14 +169,15 @@ static bool transfer(const Entry *e, Screen *s, Refresh refresh, bool upgrade) {
         }
         if (write(out, buffer, (size_t)n) != n) { s->status = SD_ERROR; break; }
         s->step += n;
+        s->done += n;
     }
     int error = errno;
     if (close(out)) { s->status = SD_ERROR; error = errno; }
     if (close(in)) { s->status = PACK_ERROR; error = errno; }
     if (s->status == VERIFYING) {
-        if (verify(tmp, e, s, refresh)) {
+        if (verify(tmp, e, s, refresh, 1)) {
             if (upgrade) {
-                if (upgrade_script(tmp, s)) return true;
+                if (upgrade_script(tmp, upgrade, s)) return true;
             } else {
                 struct stat st;
                 if (inspect(e->path, &st) == 0 && publish(tmp, e->path)) return true;
@@ -189,20 +195,21 @@ static bool transfer(const Entry *e, Screen *s, Refresh refresh, bool upgrade) {
 static void select_entry(Screen *s, unsigned i) {
     s->number = i + 1;
     s->file = entries[i].name;
-    s->length = entries[i].length;
     s->step = 0;
 }
 
 static Status run(Screen *s, Refresh refresh) {
     bool ready[COUNT];
-    bool upgrade = false;
+    const Entry *upgrade = NULL;
     struct stat st;
     s->total = COUNT;
     s->reused = 0;
     s->file = NULL;
 
-    /* Complete preflight before creating any SD entry. The published 512 MiB
-     * budget includes the six downloads. Credit only verified copies. */
+    /* Use one progress scale for the entire operation, including both files
+     * and both passes. Complete preflight before creating any SD entry. */
+    s->done = s->work = 0;
+    for (unsigned i=0; i<COUNT; ++i) s->work += 2ULL * entries[i].length;
     s->required = 512U*MIB;
     s->status = CHECKING;
     for (unsigned i=0; i<COUNT; ++i) {
@@ -215,7 +222,10 @@ static Status run(Screen *s, Refresh refresh) {
         if (!found) continue;
         if (!S_ISREG(st.st_mode)) return COLLISION;
         if (st.st_size == e->length) {
-            if (verify(e->path, e, s, refresh)) {
+            /* Defer script credit until its digest identifies the version,
+             * including when an older release has the same byte length. */
+            if (verify(e->path, e, s, refresh, i == 0 ? 2 : 0)) {
+                if (i != 0) s->done += 2ULL * e->length;
                 ready[i] = true;
                 s->required -= e->length;
                 ++s->reused;
@@ -223,12 +233,16 @@ static Status run(Screen *s, Refresh refresh) {
             }
             if (s->status != COLLISION) return s->status;
         }
-        if (i != COUNT-1 || strcmp(e->path, previous.path) ||
-            st.st_size != previous.length) return COLLISION;
+        if (i != COUNT-1) return COLLISION;
+        for (unsigned j=0; j<sizeof(previous)/sizeof(previous[0]); ++j) {
+            if (st.st_size == previous[j].length && !strcmp(e->path, previous[j].path)) {
+                upgrade = &previous[j];
+                break;
+            }
+        }
+        if (!upgrade) return COLLISION;
         s->status = CHECKING;
-        s->length = previous.length;
-        if (!verify(e->path, &previous, s, refresh)) return s->status;
-        upgrade = true;
+        if (!verify(e->path, upgrade, s, refresh, 0)) return s->status;
     }
     s->file = NULL;
     if (s->free_bytes < s->required) return NO_SPACE;
@@ -240,7 +254,7 @@ static Status run(Screen *s, Refresh refresh) {
     for (unsigned i=0; i<COUNT; ++i) {
         if (ready[i]) continue;
         select_entry(s, i);
-        if (!transfer(&entries[i], s, refresh, upgrade && i == COUNT-1)) return s->status;
+        if (!transfer(&entries[i], s, refresh, i == COUNT-1 ? upgrade : NULL)) return s->status;
     }
     return READY;
 }
