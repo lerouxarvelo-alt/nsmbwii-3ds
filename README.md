@@ -2,9 +2,9 @@
 
 *The Wii adventure. Now in your pocket.*
 
-[![New Super Mario Bros. Wii — 3DS Edition — World 1 Release Trailer. Select the poster for the 1080p60 video.](docs/media/world-1-3ds-edition.jpg)](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.2/World-1-Release-Trailer.mp4)
+[![New Super Mario Bros. Wii — 3DS Edition — World 1 Alpha Trailer. Select the poster for the 1080p60 video.](docs/media/world-1-3ds-edition.jpg)](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.2/World-1-Release-Trailer.mp4)
 
-**World 1 Release Trailer** · 60 seconds · [1080p60 · 95 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.2/World-1-Release-Trailer.mp4) · [720p60 · 26 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.2/World-1-Release-Trailer-Mobile.mp4)
+**World 1 Alpha Trailer** · 60 seconds · [1080p60 · 95 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.2/World-1-Release-Trailer.mp4) · [720p60 · 26 MiB](https://github.com/lerouxarvelo-alt/nsmbwii-3ds/releases/download/v0.1.2/World-1-Release-Trailer-Mobile.mp4)
 
 Pause at **0:50** to scan. **Universal-Updater** is on the left and **FBI** is on the right.
 
